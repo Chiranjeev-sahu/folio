@@ -156,17 +156,17 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
  .study-outbound .study-interface,.study-inbound .study-interface{transform:translateY(4px) rotate(var(--preview-tilt))}
 }
 
-/* Compact handwriting typography, in the portfolio's ultramarine. */
-@font-face{font-family:'Caveat';src:url('/fonts/caveat-bold-latin.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-.site-header .signature-wordmark{display:inline-flex;align-items:center;width:128px;height:44px;flex-shrink:0;color:#173bf0;line-height:1}
-.nav-signature{display:inline-flex;align-items:baseline;width:max-content;white-space:nowrap;font-family:'Caveat','Segoe Print',cursive;font-size:32px;font-weight:700;font-synthesis:none;letter-spacing:-.01em;line-height:1.35}
-.signature-letter{display:inline-block;clip-path:inset(0)}
-.signature-pending{visibility:hidden}
+/* Connected signature: its vector outline stays sharp at every navbar size. */
+.site-header .signature-wordmark{display:inline-flex;align-items:center;width:150px;height:48px;flex-shrink:0;color:#173bf0;line-height:1}
+.nav-signature{display:block;width:150px;height:auto;overflow:visible}
+.signature-stroke{stroke-dasharray:1;stroke-dashoffset:0}
 .print-art img{height:calc(100% + 72px);max-width:none;transform:translate3d(0,-36px,0)}
 @media(prefers-reduced-motion:no-preference){
- .signature-writing .signature-letter{clip-path:inset(0 100% 0 0);animation:wordmark-ink 220ms linear var(--ink-delay) forwards}
- @keyframes wordmark-ink{to{clip-path:inset(0)}}
+ .signature-writing .signature-stroke{stroke-dashoffset:1;animation:signature-write var(--ink-duration) linear var(--ink-delay) forwards}
+ .signature-writing .signature-complete{opacity:0;animation:signature-finish 100ms linear var(--ink-finish) forwards}
+ @keyframes signature-write{to{stroke-dashoffset:0}}
+ @keyframes signature-finish{to{opacity:1}}
 }
-@media(max-width:760px){.site-header .signature-wordmark{width:120px;height:42px}.nav-signature{font-size:30px}}
+@media(max-width:760px){.site-header .signature-wordmark{width:140px;height:44px}.nav-signature{width:140px}}
 @media(max-width:600px){.print-art img{height:calc(100% + 48px);transform:translate3d(0,-24px,0)}}
-@media(prefers-reduced-motion:reduce){.nav-signature .signature-letter{animation:none!important;clip-path:inset(0)!important}.signature-pending{visibility:visible}.print-art img{height:100%;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.nav-signature .signature-stroke{animation:none!important;stroke-dashoffset:0!important}.nav-signature .signature-complete{animation:none!important;opacity:1!important}.print-art img{height:100%;transform:none!important}}
