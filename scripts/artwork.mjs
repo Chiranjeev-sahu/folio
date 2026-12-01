@@ -7,4 +7,5 @@ const inbound=`<g fill="none" stroke="#387d87" stroke-width=".8" opacity=".35">$
 await fs.writeFile('public/assets/outbound-correspondence.svg',wrap('#f1c9ab',outbound));
 await fs.writeFile('public/assets/inbound-routing.svg',wrap('#c2e0df',inbound));
 await fs.writeFile('public/assets/print-grain.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><path fill="#fff" filter="url(#n)" d="M0 0h180v180H0z" opacity=".75"/></svg>`);
-console.log('Created three local vector textures.');
+await fs.writeFile('public/assets/hero-grain.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="coarse" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".23" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="3.7" intercept="-1.35"/><feFuncG type="linear" slope="3.7" intercept="-1.35"/><feFuncB type="linear" slope="3.7" intercept="-1.35"/></feComponentTransfer></filter><path filter="url(#coarse)" d="M0 0h240v240H0z"/></svg>`);
+console.log('Created local vector backgrounds and two grain scales.');
