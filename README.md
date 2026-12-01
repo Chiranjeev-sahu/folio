@@ -27,6 +27,8 @@ Deploy the contents of `dist/` to any static host. No backend, analytics, cookie
 - `public/print.css`: textured hero, original artwork, footer, and responsive name typography.
 - `public/polish.css`: rounded project cards, illustrative interface previews, tools, mobile menu and page transitions.
 - `src/visuals.mjs`: project-specific card illustrations and the minimal tools section.
+- `src/services.mjs`: shared service offerings for the homepage and Services page.
+- `scripts/artwork.mjs`: regenerates the correspondence, routing-map and grain SVGs.
 - `src/seo.mjs`: canonical origin, search metadata, structured data, sitemap and indexing rules.
 - `public/app.js`: menu, qualification example, project filters, copy-email, and section entrances.
 - `public/prototype.*`: isolated homepage-opening picker.
@@ -38,3 +40,7 @@ The canonical origin defaults to `https://chiranjeev.me`; override it with `SITE
 Regenerate the original vector identity, Apple icon and social sharing PNG with `python scripts/brand-assets.py` when Pillow and the referenced Windows fonts are installed; generated assets are committed, so normal builds need only Node.js. Card illustrations depict project capabilities and documented samples; actual project screenshots remain in the case studies.
 
 Local Lighthouse measurements are diagnostics, not production Core Web Vitals or a guarantee of search rankings.
+
+The outbound correspondence and inbound routing backgrounds are original local vector artwork. Hover previews use CSS transforms and respect reduced motion; touch layouts do not need a hover to open a case study. The bottom blur is confined to the footer artwork and does not intercept links.
+
+Tool logos are self-hosted under `public/assets/tools/`: [Claude Code](https://svgl.app/library/claude-code.svg), [Apollo.io](https://svgl.app/library/apollo-io.svg), [n8n](https://svgl.app/library/n8n.svg), and [Python](https://svgl.app/library/python.svg) from SVGL; [HubSpot](https://cdn.simpleicons.org/hubspot/FF7A59) from Simple Icons; Clay's favicon from the official [Clay website](https://www.clay.com/). Brand marks belong to their respective owners and identify tools used, without implying endorsement.
