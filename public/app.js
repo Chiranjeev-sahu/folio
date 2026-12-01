@@ -1,0 +1,107 @@
+const outcomes={
+  qualified:{email:'Verified',signal:'Found',state:'pass',outcome:'Ready for export',reason:'All four checks pass. Scoring can now rank this account.'},
+  missing:{email:'Verified',signal:'Missing',state:'hold',outcome:'Hold for more research',reason:'A good company and contact are not enough. Find a dated, sourced signal before export.'},
+  invalid:{email:'Invalid',signal:'Found',state:'fail',outcome:'Try another contact',reason:'Do not export an invalid email. Keep the failed result and research another eligible person.'}
+};
+document.addEventListener('change',event=>{
+  if(!event.target.matches('[data-scenario]'))return;
+  const component=event.target.closest('[data-qualification]');
+  const selected=outcomes[event.target.value];
+  if(!component||!selected)return;
+  component.dataset.state=selected.state;
+  for(const key of ['email','signal']){
+    const el=component.querySelector(`[data-check="${key}"]`);
+    el.textContent=selected[key];el.dataset.state=(key==='email'&&selected.state==='fail')?'fail':(key==='signal'&&selected.state==='hold')?'hold':'pass';
+  }
+  component.querySelector('[data-outcome]').textContent=selected.outcome;
+  component.querySelector('[data-outcome-icon]').textContent=selected.state==='pass'?'↗':selected.state==='hold'?'…':'↻';
+  component.querySelector('[data-reason]').textContent=selected.reason;
+});
+const header=document.querySelector('.site-header');
+const menu=document.querySelector('.menu-toggle');
+const navigation=document.querySelector('#main-nav');
+const mobileNavigation=matchMedia('(max-width:760px)');
+function setMenu(open,restoreFocus=false){
+  open=Boolean(open&&mobileNavigation.matches);
+  header?.classList.toggle('menu-open',open);
+  document.body.classList.toggle('menu-is-open',open);
+  menu?.setAttribute('aria-expanded',String(open));
+  if(menu?.querySelector('.menu-label'))menu.querySelector('.menu-label').textContent=open?'Close':'Menu';
+  if(navigation)navigation.inert=mobileNavigation.matches&&!open;
+  for(const region of document.querySelectorAll('main,.site-footer'))region.inert=open;
+  if(restoreFocus)menu?.focus();
+}
+function closeMenu(){setMenu(false);}
+menu?.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('keydown',event=>{
+  if(!header?.classList.contains('menu-open'))return;
+  if(event.key==='Escape'){event.preventDefault();setMenu(false,true);}
+  if(event.key==='Tab'){
+    const focusables=[menu,...navigation.querySelectorAll('a')];
+    const first=focusables[0],last=focusables.at(-1);
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
+});
+document.querySelector('[data-menu-dismiss]')?.addEventListener('click',()=>setMenu(false,true));
+document.addEventListener('click',event=>{if(header?.classList.contains('menu-open')&&!header.contains(event.target))closeMenu();});
+document.querySelectorAll('#main-nav a').forEach(link=>link.addEventListener('click',closeMenu));
+mobileNavigation.addEventListener('change',closeMenu);
+addEventListener('pageshow',closeMenu);
+setMenu(false);
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=button.dataset.filter;let count=0;
+  document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+  document.querySelectorAll('[data-category]').forEach(card=>{card.hidden=selected!=='all'&&card.dataset.category!==selected;if(!card.hidden)count++;});
+  document.querySelector('[data-filter-status]').textContent=`Showing ${count} ${count===1?'project':'projects'}`;
+}));
+document.querySelector('[data-copy-email]')?.addEventListener('click',async event=>{
+  const button=event.currentTarget,status=document.querySelector('[data-copy-status]');
+  try{await navigator.clipboard.writeText(button.dataset.copyEmail);status.textContent='Email copied';button.textContent='Copied';setTimeout(()=>{button.textContent='Copy email';},2200);}
+  catch{status.textContent='Copy unavailable. Use the email link to open your mail app.';}
+});
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+const footer=document.querySelector('[data-footer]');
+const footerArtwork=footer?.querySelector('.footer-art');
+const footerSignature=footer?.querySelector('.footer-signature');
+const footerMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let disposeFooterMotion=()=>{};
+function setupFooterMotion(){
+  disposeFooterMotion();
+  if(!footer||footerMotion.matches||!('IntersectionObserver'in window))return;
+  let frame=0,tracking=false;
+  const reveal=()=>footer.setAttribute('data-footer-entered','');
+  const update=()=>{
+    frame=0;
+    const rect=footer.getBoundingClientRect();
+    const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/Math.min(innerHeight,rect.height)));
+    const distance=innerWidth<600?12:24;
+    if(footerArtwork)footerArtwork.style.transform=`translate3d(0,${distance*(1-2*progress)}px,0)`;
+    if(footerSignature)footerSignature.style.transform=`translate3d(0,${20*(1-progress)}px,0)`;
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  const track=active=>{
+    if(active===tracking)return;
+    tracking=active;
+    footer.toggleAttribute('data-footer-tracking',active);
+    if(active){addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();}
+    else{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);cancelAnimationFrame(frame);frame=0;}
+  };
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){track(entry.isIntersecting);if(entry.isIntersecting)reveal();}
+  },{threshold:0.08});
+  observer.observe(footer);
+  footer.setAttribute('data-footer-motion','');
+  footer.addEventListener('focusin',reveal);
+  disposeFooterMotion=()=>{
+    observer.disconnect();track(false);cancelAnimationFrame(frame);
+    footer.removeAttribute('data-footer-motion');footer.removeAttribute('data-footer-tracking');
+    footerArtwork?.style.removeProperty('transform');footerSignature?.style.removeProperty('transform');
+    footer.removeEventListener('focusin',reveal);
+  };
+}
+setupFooterMotion();
+footerMotion.addEventListener('change',setupFooterMotion);

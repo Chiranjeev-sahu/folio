@@ -1,0 +1,40 @@
+# Chiranjeev Kumar Sahu · GTM portfolio
+
+A static portfolio with an engraved ultramarine hero and footer, white reading surfaces, three detailed case studies, supporting project notes, services, about, and email-first contact.
+
+## Run
+
+Node.js 20 or newer. There are no npm dependencies to install.
+
+```sh
+npm run dev
+```
+
+Open http://127.0.0.1:4321. Historical design comparisons remain at `/explore/` and `/colours/`; they are excluded from indexing. The main homepage uses the approved textured ultramarine direction.
+
+```sh
+npm run build
+npm run check
+```
+
+Deploy the contents of `dist/` to any static host. No backend, analytics, cookies, or external data requests are used. Contact links open the visitor's email application; the interactive qualification example works entirely in the browser.
+
+## Editing
+
+- `src/content.mjs`: project facts, case studies, supporting library, and contact destinations.
+- `scripts/build.mjs`: page templates and static generation.
+- `public/styles.css`: tokens, typography, responsive layouts, and motion.
+- `public/print.css`: textured hero, original artwork, footer, and responsive name typography.
+- `public/polish.css`: rounded project cards, illustrative interface previews, tools, mobile menu and page transitions.
+- `src/visuals.mjs`: project-specific card illustrations and the minimal tools section.
+- `src/seo.mjs`: canonical origin, search metadata, structured data, sitemap and indexing rules.
+- `public/app.js`: menu, qualification example, project filters, copy-email, and section entrances.
+- `public/prototype.*`: isolated homepage-opening picker.
+
+The fonts are self-hosted Libre Caslon Text and Plus Jakarta Sans. Font sources: Google Fonts (SIL Open Font License). The n8n and Slack images come from the user's own Notion portfolio. The armillary-sphere artwork is an original generated illustration; the Hermes reference's image assets and branding are not included. The data visualisation uses documented project sample counts. No client relationships, campaign performance, or revenue are implied.
+
+The canonical origin defaults to `https://chiranjeev.me`; override it with `SITE_URL`. See `LAUNCH.md` for domain connection and Search Console setup. The source identity for Sites is persisted in `.openai/hosting.json`. Build output is static; native browser view transitions are progressive enhancement, and reduced-motion preferences disable movement. The mobile menu supports Escape, focus wrapping, outside dismissal and resize cleanup.
+
+Regenerate the original vector identity, Apple icon and social sharing PNG with `python scripts/brand-assets.py` when Pillow and the referenced Windows fonts are installed; generated assets are committed, so normal builds need only Node.js. Card illustrations depict project capabilities and documented samples; actual project screenshots remain in the case studies.
+
+Local Lighthouse measurements are diagnostics, not production Core Web Vitals or a guarantee of search rankings.
