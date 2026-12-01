@@ -157,8 +157,8 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
 }
 
 /* Connected signature: its vector outline stays sharp at every navbar size. */
-.site-header .signature-wordmark{display:inline-flex;align-items:center;width:150px;height:48px;flex-shrink:0;color:#173bf0;line-height:1}
-.nav-signature{display:block;width:150px;height:auto;overflow:visible}
+.site-header .signature-wordmark{display:inline-flex;align-items:center;width:112.5px;height:48px;flex-shrink:0;color:#173bf0;line-height:1}
+.nav-signature{display:block;width:100%;height:auto;overflow:visible}
 .signature-stroke{stroke-dasharray:1;stroke-dashoffset:0}
 .print-art img{height:calc(100% + 72px);max-width:none;transform:translate3d(0,-36px,0)}
 @media(prefers-reduced-motion:no-preference){
@@ -167,6 +167,6 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
  @keyframes signature-write{to{stroke-dashoffset:0}}
  @keyframes signature-finish{to{opacity:1}}
 }
-@media(max-width:760px){.site-header .signature-wordmark{width:140px;height:44px}.nav-signature{width:140px}}
+@media(max-width:760px){.site-header .signature-wordmark{width:105px;height:44px}}
 @media(max-width:600px){.print-art img{height:calc(100% + 48px);transform:translate3d(0,-24px,0)}}
 @media(prefers-reduced-motion:reduce){.nav-signature .signature-stroke{animation:none!important;stroke-dashoffset:0!important}.nav-signature .signature-complete{animation:none!important;opacity:1!important}.print-art img{height:100%;transform:none!important}}

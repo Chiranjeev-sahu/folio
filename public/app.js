@@ -23,8 +23,8 @@ if(navSignature&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let shouldWrite=true;
   try{
     const reloaded=performance.getEntriesByType('navigation')[0]?.type==='reload';
-    shouldWrite=reloaded||!sessionStorage.getItem('portfolio-wordmark-written-v3');
-    sessionStorage.setItem('portfolio-wordmark-written-v3','1');
+    shouldWrite=reloaded||!sessionStorage.getItem('portfolio-wordmark-written-v4');
+    sessionStorage.setItem('portfolio-wordmark-written-v4','1');
   }catch{}
   if(shouldWrite)navSignature.classList.add('signature-writing');
 }
