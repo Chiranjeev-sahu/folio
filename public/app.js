@@ -18,6 +18,10 @@ document.addEventListener('change',event=>{
   component.querySelector('[data-reason]').textContent=selected.reason;
 });
 const header=document.querySelector('.site-header');
+document.querySelectorAll('.project-card .study-outbound,.project-card .study-inbound').forEach(preview=>{
+  const angle=(1.1+Math.random()*.9)*(Math.random()<.5?-1:1);
+  preview.style.setProperty('--preview-tilt',`${angle.toFixed(2)}deg`);
+});
 const menu=document.querySelector('.menu-toggle');
 const navigation=document.querySelector('#main-nav');
 const mobileNavigation=matchMedia('(max-width:760px)');

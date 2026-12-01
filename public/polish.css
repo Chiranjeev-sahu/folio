@@ -54,10 +54,10 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
 .study-float>strong{grid-column:1;font:18px/1.25 var(--serif);letter-spacing:-.04em;color:#55311e;margin:0}
 .study-float>small{grid-column:2;grid-row:1/3;align-self:center;max-width:110px;font-size:9px;line-height:1.6;color:#71503e}
 .inbound-float>span,.inbound-float>small{color:#345b64}.inbound-float>strong{color:#173f49}
-.study-outbound .study-interface,.study-inbound .study-interface{position:relative;inset:auto;width:100%;max-width:445px;margin-top:auto;transform:translateY(10px) rotate(1.5deg);transform-origin:center bottom;transition:transform 650ms var(--ease-interface)}
-.study-outbound .study-window,.study-inbound .study-interface{transform:translateY(10px) rotate(-1.5deg)}
-.study-inbound .study-window{box-shadow:0 28px 45px -25px #3f302b85;border:4px solid #ffffff6e;background-clip:padding-box}
-.study-inbound .study-interface{transform:translateY(10px) rotate(-1.5deg)}
+.study-outbound{--preview-tilt:1.8deg}.study-inbound{--preview-tilt:-1.6deg}
+.study-preview-mask{position:relative;width:calc(100% + 32px);max-width:477px;margin-top:auto;padding:14px 16px 18px;overflow:hidden;flex-shrink:0}
+.study-outbound .study-interface,.study-inbound .study-interface{position:relative;inset:auto;width:100%;max-width:445px;margin:0;transform:translateY(52px) rotate(var(--preview-tilt));transform-origin:center bottom;transition:transform 650ms var(--ease-interface)}
+.study-outbound .study-window,.study-inbound .study-window{transform:none;box-shadow:0 28px 45px -25px #3f302b85;border:4px solid #ffffff6e;background-clip:padding-box}
 .study-inbound .study-window{box-shadow:0 28px 45px -25px #163d4680}
 .project-visual .study-caption{z-index:4;left:20px;bottom:12px;width:auto;padding:4px 7px;border-radius:5px;background:#fdfcf6ed;color:#525565;font-size:8px}
 .study-engine .study-caption{background:#2021a9e6;color:#f4f4ff}
@@ -105,7 +105,7 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
 .viewport-blur i:nth-child(3){backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);mask-image:linear-gradient(transparent 45%,#000);-webkit-mask-image:linear-gradient(transparent 45%,#000)}
 .viewport-blur i:nth-child(4){backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);mask-image:linear-gradient(transparent 70%,#000);-webkit-mask-image:linear-gradient(transparent 70%,#000)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .project-card:hover .study-outbound .study-interface,.project-card:hover .study-inbound .study-interface{transform:translateY(-4px) rotate(0)}
+ .project-card:hover .study-outbound .study-interface,.project-card:hover .study-inbound .study-interface{transform:translateY(0) rotate(0)}
  .project-card:hover .study-engine .study-interface{transform:translateY(-14px) rotate(0)}
  .project-card:hover .study-engine .study-interface::before{transform:translateY(7px) rotate(-1deg)}
  .project-card:hover .study-engine .study-interface::after{transform:translateY(14px) rotate(-2deg)}
@@ -134,7 +134,7 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
  .reveal[data-reveal-list]{--reveal-distance:48px;--reveal-fade:900ms;--reveal-move:1200ms}
  .reveal[data-reveal-ready].is-visible{opacity:1;translate:0 0}
  .reveal[data-reveal-ready]:focus-within{opacity:1;translate:0 0;transition-duration:0s;transition-delay:0s}
- .project-card:focus-within .study-outbound .study-interface,.project-card:focus-within .study-inbound .study-interface{transform:translateY(-4px) rotate(0)}
+ .project-card:focus-within .study-outbound .study-interface,.project-card:focus-within .study-inbound .study-interface{transform:translateY(0) rotate(0)}
  .print-copy{animation:none}
  .print-copy h1{animation:hero-rise 1000ms var(--ease-interface) 80ms backwards}
  .print-copy>p{animation:hero-rise 1000ms var(--ease-interface) 220ms backwards}
@@ -149,4 +149,9 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
  .reveal[data-reveal-ready]{opacity:1;translate:none;animation:none!important;transition:none!important}
  .study-engine .study-interface::before,.study-engine .study-interface::after,.study-orbit,.evidence-table>div,.evidence-check{transition:none!important;transform:none!important}
  .print-copy h1,.print-copy>p,.print-copy .hero-actions,.print-topline,.print-baseline,.print-art{animation:none!important}
+}
+
+/* Touch reveals the complete preview without relying on a hover gesture. */
+@media(hover:none),(pointer:coarse){
+ .study-outbound .study-interface,.study-inbound .study-interface{transform:translateY(4px) rotate(var(--preview-tilt))}
 }
