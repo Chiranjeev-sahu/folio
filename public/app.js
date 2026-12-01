@@ -21,8 +21,13 @@ const header=document.querySelector('.site-header');
 const navSignature=document.querySelector('.nav-signature');
 if(navSignature&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let firstVisit=true;
-  try{firstVisit=!sessionStorage.getItem('portfolio-signature-written');sessionStorage.setItem('portfolio-signature-written','1');}catch{}
-  if(firstVisit)navSignature.classList.add('signature-writing');
+  try{firstVisit=!sessionStorage.getItem('portfolio-wordmark-written-v2');sessionStorage.setItem('portfolio-wordmark-written-v2','1');}catch{}
+  if(firstVisit){
+    navSignature.classList.add('signature-pending');
+    Promise.race([document.fonts.load('700 32px "Caveat"'),new Promise(resolve=>setTimeout(resolve,800))]).then(()=>{
+      navSignature.classList.remove('signature-pending');navSignature.classList.add('signature-writing');
+    });
+  }
 }
 document.querySelectorAll('.project-card .study-outbound,.project-card .study-inbound').forEach(preview=>{
   const angle=(1.1+Math.random()*.9)*(Math.random()<.5?-1:1);

@@ -43,12 +43,12 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
 .project-card .project-visual{min-height:410px}
 .project-card.project-feature .project-visual{min-height:450px}
 .study-outbound{background:#2525c4 url('/assets/outbound-correspondence.svg?v=ultramarine') center/cover}
-.study-inbound{background:#e7e9fc url('/assets/inbound-routing.svg?v=ultramarine') center/cover}
+.study-inbound{background:#2022be url('/assets/inbound-routing.svg?v=ultramarine-deep') center/cover}
 .project-visual::after{content:'';position:absolute;inset:0;z-index:3;background:url('/assets/print-grain.svg') repeat;opacity:.12;mix-blend-mode:multiply;pointer-events:none}
 /* Notes and UI share a normal-flow layout: neither can cover the other. */
 .project-card .study-outbound,.project-card .study-inbound{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:18px;padding:24px 24px 48px;min-height:540px}
 .study-scene-label{position:static;align-self:flex-start;font-size:9px;line-height:1.6;letter-spacing:.1em;color:#f4f3ff}
-.study-inbound .study-scene-label{color:#404979}
+.study-inbound .study-scene-label{color:#f4f3ff}
 .study-float{position:relative;width:100%;max-width:445px;display:grid;grid-template-columns:1fr auto;gap:5px 14px;padding:12px 15px;border:1px solid #fff8;border-radius:12px;background:#f8f7efed;box-shadow:0 12px 28px -25px #15154865;transform:none}
 .study-float>span{font-size:8px;letter-spacing:.1em;color:#575d79;line-height:1.5}
 .study-float>strong{grid-column:1;font:18px/1.25 var(--serif);letter-spacing:-.04em;color:#282b4e;margin:0}
@@ -156,15 +156,17 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
  .study-outbound .study-interface,.study-inbound .study-interface{transform:translateY(4px) rotate(var(--preview-tilt))}
 }
 
-/* Original handwritten navigation mark, drawn only on the first visit in a tab. */
-.site-header .signature-wordmark{display:inline-flex;align-items:center;width:174px;height:50px;flex-shrink:0;color:#1d2132;line-height:1}
-.nav-signature{display:block;width:100%;height:100%;overflow:visible}
-.signature-stroke{stroke-dasharray:1;stroke-dashoffset:0}
+/* Compact handwriting typography, in the portfolio's ultramarine. */
+@font-face{font-family:'Caveat';src:url('/fonts/caveat-bold-latin.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+.site-header .signature-wordmark{display:inline-flex;align-items:center;width:128px;height:44px;flex-shrink:0;color:#173bf0;line-height:1}
+.nav-signature{display:inline-flex;align-items:baseline;width:max-content;white-space:nowrap;font-family:'Caveat','Segoe Print',cursive;font-size:32px;font-weight:700;font-synthesis:none;letter-spacing:-.01em;line-height:1.35}
+.signature-letter{display:inline-block;clip-path:inset(0)}
+.signature-pending{visibility:hidden}
 .print-art img{height:calc(100% + 72px);max-width:none;transform:translate3d(0,-36px,0)}
 @media(prefers-reduced-motion:no-preference){
- .signature-writing .signature-stroke{stroke-dashoffset:1;animation:signature-ink var(--ink-time) linear var(--ink-delay) forwards}
- @keyframes signature-ink{to{stroke-dashoffset:0}}
+ .signature-writing .signature-letter{clip-path:inset(0 100% 0 0);animation:wordmark-ink 220ms linear var(--ink-delay) forwards}
+ @keyframes wordmark-ink{to{clip-path:inset(0)}}
 }
-@media(max-width:760px){.site-header .signature-wordmark{width:146px;height:46px}}
+@media(max-width:760px){.site-header .signature-wordmark{width:120px;height:42px}.nav-signature{font-size:30px}}
 @media(max-width:600px){.print-art img{height:calc(100% + 48px);transform:translate3d(0,-24px,0)}}
-@media(prefers-reduced-motion:reduce){.nav-signature .signature-stroke{animation:none!important;stroke-dashoffset:0!important}.print-art img{height:100%;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.nav-signature .signature-letter{animation:none!important;clip-path:inset(0)!important}.signature-pending{visibility:visible}.print-art img{height:100%;transform:none!important}}
