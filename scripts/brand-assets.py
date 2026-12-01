@@ -3,14 +3,14 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import math
 assets=Path('public/assets');assets.mkdir(exist_ok=True)
-blue='#173bf0';paper='#f8f7ef'
-svg='''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#173bf0"/><path d="M65 28C48 15 25 28 25 48C25 68 46 80 65 67" fill="none" stroke="#f8f7ef" stroke-width="9"/><path d="M65 20V36M65 59V75" stroke="#f8f7ef" stroke-width="3"/><circle cx="77" cy="73" r="5" fill="#f8f7ef"/></svg>'''
+blue='#173bf0';paper='#f8f7ef';icon_ink='#19191b'
+svg='''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#f8f7ef"/><path d="M65 28C48 15 25 28 25 48C25 68 46 80 65 67" fill="none" stroke="#19191b" stroke-width="9"/><path d="M65 20V36M65 59V75" stroke="#19191b" stroke-width="3"/><circle cx="77" cy="73" r="5" fill="#19191b"/></svg>'''
 (assets/'favicon.svg').write_text(svg,encoding='utf-8')
 def cubic(a,b,c,d,t):return ((1-t)**3*a[0]+3*(1-t)**2*t*b[0]+3*(1-t)*t*t*c[0]+t**3*d[0],(1-t)**3*a[1]+3*(1-t)**2*t*b[1]+3*(1-t)*t*t*c[1]+t**3*d[1])
-scale=8;im=Image.new('RGB',(96*scale,96*scale),blue);draw=ImageDraw.Draw(im)
-draw.arc((25*scale,21*scale,70*scale,75*scale),start=50,end=310,fill=paper,width=9*scale)
-for a,b in [((65,20),(65,36)),((65,59),(65,75))]:draw.line([(a[0]*scale,a[1]*scale),(b[0]*scale,b[1]*scale)],fill=paper,width=3*scale)
-draw.ellipse((72*scale,68*scale,82*scale,78*scale),fill=paper)
+scale=8;im=Image.new('RGB',(96*scale,96*scale),paper);draw=ImageDraw.Draw(im)
+draw.arc((25*scale,21*scale,70*scale,75*scale),start=50,end=310,fill=icon_ink,width=9*scale)
+for a,b in [((65,20),(65,36)),((65,59),(65,75))]:draw.line([(a[0]*scale,a[1]*scale),(b[0]*scale,b[1]*scale)],fill=icon_ink,width=3*scale)
+draw.ellipse((72*scale,68*scale,82*scale,78*scale),fill=icon_ink)
 im.resize((256,256),Image.Resampling.LANCZOS).save('public/favicon.ico',sizes=[(16,16),(32,32),(48,48),(64,64),(256,256)])
 im.resize((180,180),Image.Resampling.LANCZOS).save(assets/'apple-touch-icon.png')
 card=Image.new('RGB',(1200,630),'#1717bd');d=ImageDraw.Draw(card)

@@ -18,6 +18,12 @@ document.addEventListener('change',event=>{
   component.querySelector('[data-reason]').textContent=selected.reason;
 });
 const header=document.querySelector('.site-header');
+const navSignature=document.querySelector('.nav-signature');
+if(navSignature&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let firstVisit=true;
+  try{firstVisit=!sessionStorage.getItem('portfolio-signature-written');sessionStorage.setItem('portfolio-signature-written','1');}catch{}
+  if(firstVisit)navSignature.classList.add('signature-writing');
+}
 document.querySelectorAll('.project-card .study-outbound,.project-card .study-inbound').forEach(preview=>{
   const angle=(1.1+Math.random()*.9)*(Math.random()<.5?-1:1);
   preview.style.setProperty('--preview-tilt',`${angle.toFixed(2)}deg`);
@@ -142,3 +148,30 @@ function setupFooterMotion(){
 }
 setupFooterMotion();
 footerMotion.addEventListener('change',setupFooterMotion);
+
+const heroArtwork=document.querySelector('.print-art img');
+let disposeHeroParallax=()=>{};
+function setupHeroParallax(){
+  disposeHeroParallax();
+  if(!heroArtwork||footerMotion.matches||!('IntersectionObserver'in window))return;
+  const hero=heroArtwork.closest('.hero-print');
+  let frame=0,tracking=false;
+  const update=()=>{
+    frame=0;
+    const rect=hero.getBoundingClientRect();
+    const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
+    const mobile=innerWidth<600,overscan=mobile?48:72,strength=mobile?10:20;
+    heroArtwork.style.transform=`translate3d(0,${-overscan/2+(progress*2-1)*strength}px,0)`;
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  const track=active=>{
+    if(active===tracking)return;tracking=active;
+    if(active){addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();}
+    else{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);cancelAnimationFrame(frame);frame=0;}
+  };
+  const observer=new IntersectionObserver(entries=>track(entries[0].isIntersecting));
+  observer.observe(hero);
+  disposeHeroParallax=()=>{observer.disconnect();track(false);heroArtwork.style.removeProperty('transform');};
+}
+setupHeroParallax();
+footerMotion.addEventListener('change',setupHeroParallax);
