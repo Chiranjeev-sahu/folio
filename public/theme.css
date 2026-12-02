@@ -16,7 +16,7 @@
   min-height: 44px;
   padding: 10px;
   border: 1px solid var(--theme-control-border);
-  border-radius: 10px;
+  border-radius: 50%;
   background: var(--theme-control-bg);
   color: var(--theme-control-ink);
   font-size: 12px;
@@ -98,7 +98,7 @@ html[data-theme=dark] .button.primary:hover { background: #c5cfff; }
 html[data-theme=dark] .button .arrow { background: #121b3812; }
 
 /* The engraving keeps its detail; luminosity blends its ink into the midnight ground. */
-html[data-theme=dark] .hero.hero-print { background: #171d37; border: 1px solid var(--print-border); }
+html[data-theme=dark] .hero.hero-print { background: #171d37; box-shadow: inset 0 0 0 1px var(--print-border); }
 html[data-theme=dark] .print-art { background: #171d37; }
 html[data-theme=dark] .print-art img { mix-blend-mode: luminosity; opacity: .65; }
 html[data-theme=dark] .hero-print::before { background: linear-gradient(90deg, #11162deb, #11162d80 47%, #11162d0d 85%); }

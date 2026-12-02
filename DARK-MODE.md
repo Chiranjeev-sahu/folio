@@ -17,7 +17,7 @@ The header's 44px sun/moon button switches between light and dark. It uses the [
 | Area | Dark treatment |
 | --- | --- |
 | Header and navigation | Light signature ink, current-page accents, outlined contact action, focus rings, mobile menu, and darker scrim. Toggle stays available inside the open menu's keyboard focus boundary. |
-| Engraved hero | Original engraving blended into a midnight ground; directional overlay preserves reading contrast and image detail. Paper-colored action stays distinct. |
+| Engraved hero | Original engraving blended into a midnight ground; directional overlay preserves reading contrast and image detail. An inset ring preserves the exact light-mode geometry. Paper-colored action stays distinct. |
 | Selected projects | Separate card, chrome, nested interface, annotation, and artwork surfaces; adjusted evidence states, tags, routing fields, arrows, and hover elevation. |
 | Work index and library | Selected and unselected filter states, clear link accents, restrained separators, and readable project notes. |
 | Services | Six homepage services, all six detail sections, jump links, problem statements, delivery notes, and the three-step process. |
@@ -43,5 +43,7 @@ Dark SVGs and poster covers are committed. Regenerate them with `npm run assets:
 `npm run check:toggle` tests the diamond animation itself in both directions at mobile and desktop sizes, using 150% device scaling. It captures the midpoint of the actual view transition, verifies its origin at the button, checks isolation from page-navigation animations and cleanup, and exercises rapid input, keyboard activation, persistence, the open mobile menu, reduced motion, and the unsupported-browser fallback.
 
 `npm run check:theme-default` verifies the first painted frame is light on every public page with both light and dark system settings. It also checks saved dark preferences, navigation, cleared or invalid preferences, and storage denial.
+
+`npm run check:hero` compares the hero, engraving, text, and controls before and after both theme switches at six viewport widths, with normal and reduced motion at 150% device scaling. Their positions and dimensions must remain identical. It also verifies the toggle is circular.
 
 The browser suite checks 10 routes in both appearances at 320, 390, 768, 1024, and 1440px, saves desktop/mobile screenshots to `output/theme-review/`, and exercises the light default regardless of system appearance, theme persistence, tab synchronization, the mobile menu, keyboard activation, all interactive samples, filters, video controls, copy feedback, storage denial, print styles, reduced motion, and JavaScript-disabled content. Video embedding is intercepted during tests so the test does not contact Loom.
