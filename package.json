@@ -17,6 +17,7 @@
     "typecheck": "tsc --noEmit",
     "check:visual": "node scripts/compare-visuals.mjs",
     "check:motion": "node scripts/check-motion.mjs",
+    "check:fonts": "node scripts/check-font-loading.mjs",
     "check:a11y": "node scripts/check-accessibility.mjs",
     "check:performance": "node scripts/check-performance.mjs"
   },

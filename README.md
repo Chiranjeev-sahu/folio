@@ -33,7 +33,7 @@ The static site is in `out/`. No application server, database, analytics tracker
 - `public/theme-init.js`, `theme.js`: light first paint, saved preferences, diamond transition, storage sync and quiet sound. Initialization runs before styles; interactive scripts run after hydration.
 - `scripts/`: asset tools, static preview, export checks, browser comparisons and performance checks.
 
-Native anchors preserve document navigation and signature replay. Images retain approved responsive sources, dimensions, crops, hero priority and lazy loading. Fonts remain self-hosted with the original Unicode ranges, regular Caslon preload and `font-display: swap`. Preoptimized image bytes are retained instead of requiring a runtime image service.
+Native anchors preserve document navigation and signature replay. Images retain approved responsive sources, dimensions, crops, hero priority and lazy loading. Fonts remain self-hosted with the original Unicode ranges and `font-display: swap`; their definitions are bundled into the main stylesheet, and the primary Caslon and Jakarta files are preloaded. Preoptimized image bytes are retained instead of requiring a runtime image service.
 
 `SITE_URL` sets the canonical origin at build time, defaulting to `https://chiranjeev.me`. `GOOGLE_SITE_VERIFICATION` optionally supplies the Search Console token. See [LAUNCH.md](LAUNCH.md). The eventual host must support or translate the security and caching declarations in `_headers`.
 
@@ -47,10 +47,11 @@ npm run check:theme-default
 npm run check:toggle
 npm run check:hero
 npm run check:sound
+npm run check:fonts
 npm run check:a11y
 ```
 
-`check:visual` and `check:motion` additionally require a frozen original at `BASELINE_URL` (default port 4324). `PREVIEW_URL` defaults to port 4323. Reports and screenshots go into ignored `output/`. `VISUAL_WIDTHS`, `VISUAL_ROUTES` and `VISUAL_OUTPUT` customize comparisons. `PLAYWRIGHT_MODULE` selects an existing Playwright runtime. `check:performance` runs three cold mobile Lighthouse measurements per build; run it while other browser checks are idle.
+`check:visual` and `check:motion` additionally require a frozen original at `BASELINE_URL` (default port 4324). `PREVIEW_URL` defaults to port 4323. Reports and screenshots go into ignored `output/`. `VISUAL_WIDTHS`, `VISUAL_ROUTES` and `VISUAL_OUTPUT` customize comparisons. `PLAYWRIGHT_MODULE` selects an existing Playwright runtime. `check:performance` runs five alternating cold mobile Lighthouse measurements per build and rejects failed page or resource loads; run it while other browser checks are idle. `PERFORMANCE_RUNS` and `PERFORMANCE_OUTPUT` customize the measurement count and report directory.
 
 ## Assets and credits
 
