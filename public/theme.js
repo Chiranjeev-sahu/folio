@@ -1,6 +1,5 @@
 const root = document.documentElement;
 const toggle = document.querySelector('[data-theme-toggle]');
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let preference;
 try { preference = localStorage.getItem('portfolio-theme'); } catch {}
 
@@ -56,16 +55,13 @@ if (toggle) {
   toggle.hidden = false;
   toggle.addEventListener('click', toggleTheme);
 }
-systemTheme.addEventListener('change', () => {
-  if (preference !== 'dark' && preference !== 'light') applyTheme(systemTheme.matches ? 'dark' : 'light');
-});
 addEventListener('storage', event => {
   if (event.key !== 'portfolio-theme' && event.key !== null) return;
   preference = event.key === null ? null : event.newValue;
-  applyTheme(preference === 'dark' || preference === 'light' ? preference : systemTheme.matches ? 'dark' : 'light');
+  applyTheme(preference === 'dark' ? 'dark' : 'light');
 });
 // Reconcile documents restored from the back/forward cache with other tabs.
 addEventListener('pageshow', () => {
   try { preference = localStorage.getItem('portfolio-theme'); } catch {}
-  applyTheme(preference === 'dark' || preference === 'light' ? preference : systemTheme.matches ? 'dark' : 'light');
+  applyTheme(preference === 'dark' ? 'dark' : 'light');
 });

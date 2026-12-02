@@ -42,26 +42,26 @@ async function capture(name) {
 
 try {
   await visit('/');
-  await assertTheme('dark');
+  await assertTheme('light');
   await page.emulateMedia({ colorScheme: 'light' });
   await assertTheme('light');
   await page.emulateMedia({ colorScheme: 'dark' });
-  await assertTheme('dark');
+  await assertTheme('light');
   await toggle().click();
-  await assertTheme('light');
+  await assertTheme('dark');
   await page.reload();
-  await assertTheme('light');
+  await assertTheme('dark');
   await visit('/about/');
-  await assertTheme('light');
+  await assertTheme('dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.emulateMedia({ colorScheme: 'dark' });
-  await assertTheme('light');
+  await assertTheme('dark');
   const otherTab = await context.newPage();
   await otherTab.goto(origin + '/contact/');
   await otherTab.getByRole('button', { name: 'Dark theme' }).click();
-  await assertTheme('dark');
+  await assertTheme('light');
   await otherTab.close();
-  report.push('System appearance, explicit preference, reload, navigation, and cross-tab sync pass.');
+  report.push('Light default regardless of system appearance, explicit preference, reload, navigation, and cross-tab sync pass.');
 
   const routes = [...publicRoutes, '/explore/', '/missing/'];
   for (const mode of ['dark', 'light']) {
@@ -161,14 +161,14 @@ try {
   assert.equal(await toggle().evaluate(el => getComputedStyle(el).transitionDuration), '0s');
   report.push('Copy-email feedback survives theme changes; print uses white paper; reduced motion disables toggle motion.');
 
-  const blocked = await browser.newContext({ colorScheme: 'dark' });
+  const blocked = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await blocked.addInitScript(() => {
     Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new DOMException('Storage unavailable', 'SecurityError'); };
   });
   const blockedPage = await blocked.newPage();
   await blockedPage.goto(origin);
   await blockedPage.getByRole('button', { name: 'Dark theme' }).click();
-  assert.equal(await blockedPage.locator('html').getAttribute('data-theme'), 'light');
+  assert.equal(await blockedPage.locator('html').getAttribute('data-theme'), 'dark');
   await blocked.close();
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   const noJsPage = await noJs.newPage();

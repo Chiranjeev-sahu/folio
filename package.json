@@ -9,6 +9,7 @@
     "check": "node scripts/check.mjs",
     "check:theme": "node scripts/check-theme.mjs",
     "check:toggle": "node scripts/check-theme-toggle.mjs",
+    "check:theme-default": "node scripts/check-theme-default.mjs",
     "assets:dark": "node scripts/dark-artwork.mjs"
   },
   "engines": { "node": ">=20" }
