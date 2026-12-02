@@ -180,3 +180,17 @@ function setupHeroParallax(){
 }
 setupHeroParallax();
 footerMotion.addEventListener('change',setupHeroParallax);
+
+for (const cover of document.querySelectorAll('.case-player-cover')) {
+  cover.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = `https://www.loom.com/embed/${cover.dataset.loomId}?autoplay=1`;
+    player.title = cover.dataset.videoTitle;
+    player.allow = 'autoplay; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    cover.replaceWith(player);
+    player.focus();
+  });
+}

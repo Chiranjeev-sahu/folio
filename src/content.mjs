@@ -22,7 +22,7 @@ export const projects = [
     result: 'The frozen 2 November sample examined 36 accounts and exported 30 leads. The highest-ranked ten received an account brief, three email drafts, a LinkedIn note, and a call opener. The output also preserves accounts that were pending or excluded, with reasons.',
     limits: 'This was an assessment build, not a paid client deployment. Research is agent-operated; Python alone does not discover prospects. Outreach was not sent. The 100-lead monthly capacity and cost figures in the original planning model were projections, not measured production results.',
     decisions: ['Keep missing evidence as an explicit gap.', 'Preserve failed attempts and conflicting verdicts.', 'Export reproducibly from a fixed record and date.'],
-    source: '', video: '',
+    source: '', video: 'https://www.loom.com/share/14e7b4919c004608b7c2f4c739772b7b',
     steps: ['Discover signals', 'Screen accounts', 'Confirm people', 'Verify email', 'Qualify & export']
   },
   {
@@ -43,7 +43,8 @@ export const projects = [
     result: 'The finished sample contains 32 verified founder contacts with fact-based openers and full email drafts, connected to 32 companies in HubSpot. One invalid address was quarantined and two thin-evidence drafts were withheld.',
     limits: 'The 34/35 verification result belongs to this sample. This build prepared drafts and CRM records; it did not run a live campaign or measure replies or revenue. Sandbox Deal amounts are test values.',
     decisions: ['Audit source data before enrichment spend.', 'Require a company fact before writing an opener.', 'Withhold weak records instead of lowering the bar.'],
-    source: 'https://www.notion.so/3eee6193e43981a4bee4fe5904419b8c', video: '',
+    source: 'https://lake-afternoon-ad1.notion.site/3eee6193e43981a4bee4fe5904419b8c',
+    video: 'https://www.loom.com/share/b126349cd29a4f8187c9ae0c4026efe0',
     steps: ['Source ICP', 'Enrich context', 'Find founders', 'Verify email', 'Draft & sync']
   },
   {
@@ -64,7 +65,7 @@ export const projects = [
     result: 'The documented sandbox run exercised intake, enrichment, scoring, CRM associations, Slack dispatch, and both decision paths. Duplicate company and contact submissions update existing records. The campaign enrollment step was demonstrated with sending paused.',
     limits: 'This is a sandbox demonstration. It does not establish an SLA or a production conversion lift. The campaign has no connected mailbox, and no outreach was sent.',
     decisions: ['Keep routing rules deterministic.', 'Sign the identifier used by Slack actions.', 'Keep CRM processing independent of Slack notification failures.'],
-    source: 'https://www.notion.so/3d0e6193e43981bc94a5cad4bb61c7ad',
+    source: 'https://lake-afternoon-ad1.notion.site/3d0e6193e43981bc94a5cad4bb61c7ad',
     video: 'https://www.loom.com/share/169a2f7969f341288ce2e619f10b8f09',
     steps: ['Capture form', 'Enrich company', 'Score & route', 'Write CRM', 'Decide in Slack']
   }
