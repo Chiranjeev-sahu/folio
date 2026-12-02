@@ -8,7 +8,7 @@ const root=process.cwd(),dist=path.join(root,'dist');
 const port=Number(process.env.PORT||4321);
 async function rebuild(){const mod=await import(pathToFileURL(path.join(root,'scripts/build.mjs')).href+'?t='+Date.now());await mod.build();}
 await rebuild();
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.wav':'audio/wav','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 http.createServer(async(req,res)=>{
   try{
     const requested=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

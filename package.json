@@ -11,6 +11,7 @@
     "check:toggle": "node scripts/check-theme-toggle.mjs",
     "check:theme-default": "node scripts/check-theme-default.mjs",
     "check:hero": "node scripts/check-hero-theme.mjs",
+    "check:sound": "node scripts/check-toggle-sound.mjs",
     "assets:dark": "node scripts/dark-artwork.mjs"
   },
   "engines": { "node": ">=20" }

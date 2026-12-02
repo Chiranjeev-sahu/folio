@@ -10,6 +10,8 @@ The header's 44px sun/moon button switches between light and dark. It uses the [
 
 `public/theme-init.js` runs in the document head before stylesheets to avoid a light flash when a dark preference was saved. `public/theme.js` manages the button, cross-tab storage events, and back/forward restoration. The native color scheme, browser theme color, and scrollbar appearance follow the selected theme.
 
+Each accepted toggle activation plays a quiet 75ms padded click, including keyboard activation. The original 3.6KB WAV is self-hosted and silently preloaded for immediate feedback. Playback failures leave theme switching available. Generate the committed sound again with `python scripts/toggle-sound.py`; validate playback with `npm run check:sound`.
+
 `public/theme.css` holds the dark palette and component treatments. The reading ground is midnight charcoal with silver text and a lighter interpretation of the site's ultramarine. Existing typography, content, and layouts are shared between appearances.
 
 ## Section and asset review

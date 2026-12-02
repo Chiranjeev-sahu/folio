@@ -14,9 +14,23 @@ function applyTheme(theme) {
 }
 
 applyTheme(root.dataset.theme);
+let toggleAudio;
+try {
+  toggleAudio = new Audio('/assets/theme-toggle.wav');
+  toggleAudio.preload = 'auto';
+} catch {}
+function playToggleSound() {
+  try {
+    if (toggleAudio) {
+      toggleAudio.currentTime = 0;
+      toggleAudio.play().catch(() => {});
+    }
+  } catch {}
+}
 // Magic UI's diamond reveal, adapted to the site's native theme controller.
 async function toggleTheme() {
   if (root.hasAttribute('data-theme-transition')) return;
+  playToggleSound();
   preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('portfolio-theme', preference); } catch {}
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
