@@ -20,6 +20,18 @@ const email = `mailto:${person.email}`;
 const stamps = p=>`<div class="tags">${p.stack.map(x=>`<span>${e(x)}</span>`).join('')}</div>`;
 function caseExample(project) {
   const {title, intro, checks, scenarios} = caseExamples[project.theme];
+  const checkValues = checks.map((_, column) => {
+    // Share identical values so unaffected rows don't briefly fade.
+    const samplesByValue = new Map();
+    scenarios.forEach(([, values], index) => {
+      const value = values[column];
+      if (!samplesByValue.has(value)) samplesByValue.set(value, []);
+      samplesByValue.get(value).push(index);
+    });
+    return [...samplesByValue].map(([value, samples]) =>
+      `<span data-samples="${samples.join(' ')}">${e(value)}</span>`
+    ).join('');
+  });
   return `<section class="case-cover" aria-label="${e(project.title)} interactive example">
     <div class="scenario-lab">
       <div class="scenario-intro">
@@ -28,18 +40,22 @@ function caseExample(project) {
         <p>${e(intro)}</p>
         <fieldset class="scenario-options">
           <legend>Choose a sample</legend>
-          ${scenarios.map(([name], index)=>`<label><input class="sr-only" type="radio" name="case-scenario" value="${index}" ${index===0?'checked':''}><span>${e(name)}</span></label>`).join('')}
+          <div class="scenario-choices">
+            ${scenarios.map(([name], index)=>`<label><input class="sr-only" type="radio" name="case-scenario" value="${index}" ${index===0?'checked':''}><span>${e(name)}</span></label>`).join('')}
+          </div>
         </fieldset>
         <p class="scenario-disclosure">Illustrative scenarios using sample data.</p>
       </div>
       <div class="scenario-panels">
-        ${scenarios.map(([, values, state, decision, explanation], index)=>`<div class="scenario-panel" data-case-panel="${index}">
-          <dl class="scenario-checks">${checks.map((check, i)=>`<div><dt>${e(check)}</dt><dd>${e(values[i])}</dd></div>`).join('')}</dl>
-          <div class="scenario-outcome" data-state="${state}">
-            <span aria-hidden="true" class="scenario-symbol">${{pass:'✓', hold:'…', stop:'↳'}[state]}</span>
-            <div><h3>${e(decision)}</h3><p>${e(explanation)}</p></div>
+        <dl class="scenario-checks">${checks.map((check, i)=>`<div><dt>${e(check)}</dt><dd class="scenario-stack">${checkValues[i]}</dd></div>`).join('')}</dl>
+        <div class="scenario-outcome">
+          <div class="scenario-stack" aria-hidden="true">
+            ${scenarios.map(([, , state], index)=>`<span class="scenario-symbol" data-state="${state}" data-samples="${index}">${{pass:'✓', hold:'…', stop:'↳'}[state]}</span>`).join('')}
           </div>
-        </div>`).join('')}
+          <div class="scenario-stack">
+            ${scenarios.map(([, , , decision, explanation], index)=>`<div class="scenario-answer" data-samples="${index}"><h3>${e(decision)}</h3><p>${e(explanation)}</p></div>`).join('')}
+          </div>
+        </div>
       </div>
       <p class="sr-only" aria-live="polite" data-scenario-status></p>
     </div>

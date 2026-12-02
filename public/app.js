@@ -198,12 +198,44 @@ for (const cover of document.querySelectorAll('.case-player-cover')) {
 const caseStudy = document.querySelector('.case-study');
 if (caseStudy) {
   const lab = caseStudy.querySelector('.scenario-lab');
+  const choices = lab.querySelector('.scenario-choices');
+  const indicator = document.createElement('span');
+  indicator.className = 'scenario-indicator';
+  indicator.setAttribute('aria-hidden', 'true');
+  const variants = [...lab.querySelectorAll('[data-samples]')];
+  const status = lab.querySelector('[data-scenario-status]');
+  function positionIndicator() {
+    const label = choices.querySelector(':checked').closest('label');
+    const origin = choices.getBoundingClientRect();
+    const rect = label.getBoundingClientRect();
+    indicator.style.transform = `translate(${rect.left - origin.left}px, ${rect.top - origin.top}px)`;
+    indicator.style.width = `${rect.width}px`;
+    indicator.style.height = `${rect.height}px`;
+  }
+  function showScenario(announce = false) {
+    const selected = choices.querySelector(':checked').value;
+    positionIndicator();
+    for (const value of variants) {
+      value.setAttribute('aria-hidden', String(!value.dataset.samples.split(' ').includes(selected)));
+    }
+    if (announce) {
+      const answer = lab.querySelector(`.scenario-answer[data-samples="${selected}"]`);
+      status.textContent = `${answer.querySelector('h3').textContent}. ${answer.querySelector('p').textContent}`;
+    }
+  }
+  showScenario();
+  choices.prepend(indicator);
+  choices.classList.add('has-indicator');
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(positionIndicator);
+    observer.observe(choices);
+    choices.querySelectorAll('label').forEach(label => observer.observe(label));
+  } else {
+    addEventListener('resize', positionIndicator);
+  }
+  addEventListener('pageshow', () => showScenario());
   lab.addEventListener('change', ({target}) => {
-    if (!target.matches('input[name="case-scenario"]')) return;
-    const panel = lab.querySelector(`[data-case-panel="${target.value}"] .scenario-outcome`);
-    const decision = panel.querySelector('h3').textContent;
-    const explanation = panel.querySelector('p').textContent;
-    lab.querySelector('[data-scenario-status]').textContent = `${decision}. ${explanation}`;
+    if (target.matches('input[name="case-scenario"]')) showScenario(true);
   });
 
   const toc = caseStudy.querySelector('.case-toc');
@@ -229,73 +261,4 @@ if (caseStudy) {
   addEventListener('resize', scheduleSpy);
   addEventListener('pageshow', scheduleSpy);
   updateCaseLocation();
-}
-
-if (footerSignature) {
-  let pressure = 0;
-  let stretch = 0;
-  let velocity = 0;
-  let frame = 0;
-  let lastTime = 0;
-  let wheelRelease;
-  let fingerY;
-  const atBottom = () => {
-    const page = document.scrollingElement;
-    return page.scrollHeight - page.clientHeight - page.scrollTop <= 2;
-  };
-  function tick(now) {
-    const dt = Math.min((now - lastTime) / 1000, 0.032);
-    lastTime = now;
-    const target = 0.19 * (1 - Math.exp(-pressure / 75));
-    velocity += ((target - stretch) * 450 - velocity * 36) * dt;
-    stretch += velocity * dt;
-    if (Math.abs(stretch - target) < 0.001 && Math.abs(velocity) < 0.01) {
-      stretch = target;
-      velocity = 0;
-      frame = 0;
-    } else {
-      frame = requestAnimationFrame(tick);
-    }
-    footer.style.setProperty('--footer-stretch', stretch.toFixed(4));
-  }
-  function moveSpring(amount) {
-    pressure = amount;
-    if (frame) return;
-    lastTime = performance.now();
-    frame = requestAnimationFrame(tick);
-  }
-  addEventListener('wheel', event => {
-    if (footerMotion.matches || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (event.deltaY <= 0 || !atBottom()) {
-      if (pressure) moveSpring(0);
-      return;
-    }
-    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-    moveSpring(Math.min(220, pressure + Math.min(pixels, 40)));
-    clearTimeout(wheelRelease);
-    wheelRelease = setTimeout(() => moveSpring(0), 65);
-  }, {passive: true});
-  addEventListener('touchstart', event => {
-    fingerY = event.touches.length === 1 ? event.touches[0].clientY : undefined;
-  }, {passive: true});
-  addEventListener('touchmove', event => {
-    if (footerMotion.matches || fingerY === undefined || event.touches.length !== 1) return;
-    const y = event.touches[0].clientY;
-    if (atBottom() && (pressure || fingerY > y)) {
-      moveSpring(Math.max(0, Math.min(220, pressure + fingerY - y)));
-    }
-    fingerY = y;
-  }, {passive: true});
-  for (const event of ['touchend', 'touchcancel']) {
-    addEventListener(event, () => {
-      fingerY = undefined;
-      if (pressure) moveSpring(0);
-    }, {passive: true});
-  }
-  footerMotion.addEventListener('change', () => {
-    clearTimeout(wheelRelease);
-    cancelAnimationFrame(frame);
-    frame = pressure = velocity = stretch = 0;
-    footer.style.removeProperty('--footer-stretch');
-  });
 }
