@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "check:theme": "node scripts/check-theme.mjs",
+    "check:toggle": "node scripts/check-theme-toggle.mjs",
+    "assets:dark": "node scripts/dark-artwork.mjs"
   },
   "engines": { "node": ">=20" }
 }

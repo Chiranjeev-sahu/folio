@@ -1,6 +1,6 @@
 # Chiranjeev Kumar Sahu · GTM portfolio
 
-A static portfolio with an engraved ultramarine hero and footer, white reading surfaces, three detailed case studies, supporting project notes, services, about, and email-first contact.
+A static portfolio with an engraved ultramarine hero and footer, light and dark appearances, three detailed case studies, supporting project notes, services, about, and email-first contact. The header's sun/moon control switches themes with a diamond reveal and remembers the visitor's choice. See `DARK-MODE.md` for the appearance system and its checks.
 
 ## Run
 

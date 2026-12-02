@@ -38,6 +38,6 @@ const social=await fs.readFile(path.join(dist,'assets/social-card.png'));
 assert.equal(social.readUInt32BE(16),1200);assert.equal(social.readUInt32BE(20),630);
 const css=await fs.readFile(path.join(dist,'styles.css'),'utf8');
 assert(css.includes('prefers-reduced-motion'),'Reduced motion alternative required');
-const totalJs=(await Promise.all(['app.js','prototype.js'].map(async f=>(await fs.stat(path.join(dist,f))).size))).reduce((a,b)=>a+b,0);
+const totalJs=(await Promise.all(['app.js','prototype.js','theme.js','theme-init.js'].map(async f=>(await fs.stat(path.join(dist,f))).size))).reduce((a,b)=>a+b,0);
 assert(totalJs<20000,'Client JavaScript exceeded the intended small budget');
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log(`${htmlFiles.length} HTML documents checked; ${localLinks} local references resolve; ${totalJs} bytes of client JavaScript across main site and explorer.`);

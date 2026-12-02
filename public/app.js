@@ -52,7 +52,7 @@ document.addEventListener('keydown',event=>{
   if(!header?.classList.contains('menu-open'))return;
   if(event.key==='Escape'){event.preventDefault();setMenu(false,true);}
   if(event.key==='Tab'){
-    const focusables=[menu,...navigation.querySelectorAll('a')];
+    const focusables=[...header.querySelectorAll('a[href],button:not([hidden])')];
     const first=focusables[0],last=focusables.at(-1);
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}

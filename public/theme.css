@@ -1,0 +1,273 @@
+/* Appearance is separate from layout: both themes share the same content and geometry. */
+:root {
+  --theme-control-bg: #f5f6fa;
+  --theme-control-border: #d7dce8;
+  --theme-control-ink: #343d59;
+  --theme-control-hover: #e9edfa;
+}
+.site-header nav { margin-left: auto; }
+.header-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--theme-control-border);
+  border-radius: 10px;
+  background: var(--theme-control-bg);
+  color: var(--theme-control-ink);
+  font-size: 12px;
+  line-height: 1;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.theme-toggle { position: relative; }
+.theme-toggle svg { position: absolute; width: 20px; height: 20px; transition: opacity 180ms ease, transform 240ms var(--ease-interface); }
+.theme-toggle .theme-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+.theme-toggle .theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+.theme-toggle[aria-pressed=true] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
+.theme-toggle[aria-pressed=true] .theme-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+.theme-toggle:hover { background: var(--theme-control-hover); border-color: var(--accent); }
+.theme-toggle:active { transform: scale(.96); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip-link { z-index: 50; }
+
+/* Keep navigation transitions separate from the full-viewport theme snapshot. */
+html[data-theme-transition] main,
+html[data-theme-transition] .site-header { view-transition-name: none; }
+html[data-theme-transition]::view-transition-group(root) { animation-duration: 400ms; }
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-theme-transition]::view-transition-old(root) { z-index: 1; }
+html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: var(--theme-clip-from); }
+
+/* Midnight ink, silver paper, and the original ultramarine translated for low light. */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #101218;
+  --page: #171b24;
+  --blue: #1a2034;
+  --citron: #232c45;
+  --ink: #f0f0ed;
+  --muted: #b3bbcc;
+  --accent: #a8b8ff;
+  --line: #343e52;
+  --surface-raised: #1c2230;
+  --surface-inset: #141923;
+  --line-strong: #63728f;
+  --accent-solid: #a8b8ff;
+  --on-accent: #121b38;
+  --positive: #a1d6b7;
+  --positive-wash: #20392e;
+  --warning: #efca91;
+  --warning-wash: #3b3020;
+  --negative: #f0b2bf;
+  --negative-wash: #402632;
+  --print-blue: #171d37;
+  --print-paper: #eeeee9;
+  --print-border: #3a4562;
+  --color-bg-page: var(--paper);
+  --color-bg-section: var(--page);
+  --color-bg-hero: var(--blue);
+  --color-bg-emphasis: var(--citron);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--muted);
+  --color-accent-text: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-border: var(--line);
+  --theme-control-bg: var(--surface-raised);
+  --theme-control-border: var(--line);
+  --theme-control-ink: var(--ink);
+  --theme-control-hover: #28334b;
+  background: var(--paper);
+  scrollbar-color: #63728f var(--paper);
+}
+html[data-theme=dark] body { background: var(--paper); color: var(--ink); }
+html[data-theme=dark] ::selection { background: #495f9d; color: #fff; }
+html[data-theme=dark] :is(a, button, select, summary, input):focus-visible { outline-color: var(--accent); }
+html[data-theme=dark] .skip-link { background: var(--accent-solid); color: var(--on-accent); }
+html[data-theme=dark] :is(.site-header .signature-wordmark, .site-header .wordmark, .wordmark-dot,
+  .site-header nav>a[aria-current=page], .site-header nav>a[aria-current=page] .nav-number) { color: var(--accent); }
+html[data-theme=dark] .site-header nav>a:not(.nav-contact)::after { background: var(--accent); }
+html[data-theme=dark] .site-header .nav-contact { color: var(--accent); border-color: var(--line-strong); }
+html[data-theme=dark] .site-header .nav-contact:hover { background: var(--accent-solid); color: var(--on-accent); border-color: var(--accent-solid); }
+html[data-theme=dark] .button.primary { background: var(--accent-solid); color: var(--on-accent); }
+html[data-theme=dark] .button.primary:hover { background: #c5cfff; }
+html[data-theme=dark] .button .arrow { background: #121b3812; }
+
+/* The engraving keeps its detail; luminosity blends its ink into the midnight ground. */
+html[data-theme=dark] .hero.hero-print { background: #171d37; border: 1px solid var(--print-border); }
+html[data-theme=dark] .print-art { background: #171d37; }
+html[data-theme=dark] .print-art img { mix-blend-mode: luminosity; opacity: .65; }
+html[data-theme=dark] .hero-print::before { background: linear-gradient(90deg, #11162deb, #11162d80 47%, #11162d0d 85%); }
+html[data-theme=dark] .hero-print::after { opacity: .16; }
+html[data-theme=dark] .hero-print :is(h1, h1 em, .print-topline, .print-copy>p, .text-link) { color: var(--print-paper); }
+html[data-theme=dark] .hero-print .button.primary { background: var(--print-paper); color: #18213e; }
+html[data-theme=dark] .hero-print .button.primary:hover { background: #fff; }
+html[data-theme=dark] .hero-print .button .arrow { background: transparent; }
+html[data-theme=dark] .print-baseline>a { border-color: #b0bce47a; }
+html[data-theme=dark] .section-title h2 { color: var(--ink); }
+html[data-theme=dark] :is(.section-title h2 em, .large-initial, .large-initial span) { color: var(--accent); }
+
+/* Project artwork and its nested interfaces use their own surface hierarchy. */
+html[data-theme=dark] .project-card { background: var(--page); border-color: var(--line); box-shadow: 0 4px 20px #00000018; }
+html[data-theme=dark] .project-card:focus-within { outline-color: var(--accent); }
+html[data-theme=dark] .project-card h3 .arrow { border-color: var(--line-strong); }
+html[data-theme=dark] .project-card .tags span,
+html[data-theme=dark] .tags span { background: var(--surface-raised); color: #c4ccdc; border-color: var(--line); }
+html[data-theme=dark] .study-engine { background: #20294b; }
+html[data-theme=dark] .study-engine::before { opacity: .45; }
+html[data-theme=dark] .study-orbit { border-color: #a8b8ff40; box-shadow: 0 0 0 24px #a8b8ff08, 0 0 0 58px #a8b8ff05; }
+html[data-theme=dark] .study-outbound { background: #252c45 url('/assets/outbound-correspondence-dark.svg') center/cover; }
+html[data-theme=dark] .study-inbound { background: #202c42 url('/assets/inbound-routing-dark.svg') center/cover; }
+html[data-theme=dark] .study-scene-label { color: #d1d7eb; }
+html[data-theme=dark] .project-visual::after { mix-blend-mode: soft-light; opacity: .2; }
+html[data-theme=dark] .study-float { background: #1b2234f2; border-color: #63728f; box-shadow: 0 12px 28px -16px #090d1a66; }
+html[data-theme=dark] .study-float>strong { color: var(--ink); }
+html[data-theme=dark] :is(.study-float>span, .study-float>small) { color: #bec8de; }
+html[data-theme=dark] .study-window { background: var(--surface-inset); color: #e5e9f2; border-color: #576580; box-shadow: 0 24px 44px -20px #070b1866; }
+html[data-theme=dark] :is(.study-outbound .study-window, .study-inbound .study-window) { border-color: #63728f80; box-shadow: 0 24px 44px -20px #070b1880; }
+html[data-theme=dark] .study-chrome { background: #202737; border-color: var(--line); color: #bbc5d9; }
+html[data-theme=dark] :is(.study-mark, .study-metrics b, .study-bottom>span:last-child, .outbound-stages b,
+  .source-tag, .draft-sheet>p>span, .draft-footer>span:last-child) { color: var(--accent); }
+html[data-theme=dark] :is(.study-dots, .study-eyebrow, .study-metrics>span, .evidence-table small,
+  .study-bottom, .outbound-stages>span, .outbound-stages i, .draft-label, .withheld-note,
+  .handoff-title small, .handoff-fields, .routing-line i) { color: var(--muted); }
+html[data-theme=dark] :is(.study-heading>strong, .draft-sheet>p, .withheld-note strong, .handoff-fields b) { color: #e1e7f4; }
+html[data-theme=dark] :is(.evidence-table>div, .study-bottom) { border-color: var(--line); }
+html[data-theme=dark] .evidence-check { color: var(--accent); background: #28365a; }
+html[data-theme=dark] :is(.evidence-status, .draft-footer>span:first-child) { color: var(--positive); }
+html[data-theme=dark] :is(.draft-sheet, .handoff-sheet) { background: #1b2231; border-color: #46526a; }
+html[data-theme=dark] .draft-lines i { background: #46526a; }
+html[data-theme=dark] .routing-line span { background: #252d41; border-color: #4a5874; }
+html[data-theme=dark] .handoff-symbol { background: #2a3656; color: var(--accent); }
+html[data-theme=dark] .handoff-dot { background: var(--positive); }
+html[data-theme=dark] .handoff-actions>span { border-color: var(--line-strong); }
+html[data-theme=dark] .handoff-actions>span:first-child { color: var(--on-accent); background: var(--accent-solid); border-color: var(--accent-solid); }
+html[data-theme=dark] .study-engine .study-interface::before,
+html[data-theme=dark] .study-engine .study-interface::after { background: #788dcc1f; border-color: #a8b8ff45; }
+
+/* Work index, services, tools, and the about page. */
+html[data-theme=dark] :is(.filter-bar button, .service-jump a) { background: transparent; color: var(--muted); border-color: var(--line-strong); }
+html[data-theme=dark] .filter-bar button:hover,
+html[data-theme=dark] .service-jump a:hover { background: var(--citron); color: var(--ink); }
+html[data-theme=dark] .filter-bar button[aria-pressed=true] { background: var(--accent-solid); color: var(--on-accent); border-color: var(--accent-solid); }
+html[data-theme=dark] .services-home { background: var(--page); }
+html[data-theme=dark] :is(.service-row, .services-footnote, .service-catalog .service-detail,
+  .service-catalog .service-delivery, .about-story .about-note, .tools-section, .tools-list li) { border-color: var(--line); }
+html[data-theme=dark] .service-row>.arrow { color: var(--accent); border-color: var(--line-strong); }
+html[data-theme=dark] :is(.service-summary, .services-footnote p, .service-situation .page-label,
+  .service-catalog .service-delivery, .tools-heading>p:last-child, .tool-index, .tool-role,
+  .about-story .about-note) { color: var(--muted); }
+html[data-theme=dark] :is(.service-situation>p:last-child, .service-index) { color: var(--accent); }
+html[data-theme=dark] .tool-icon { background: #f0f0ed; border-radius: 8px; height: 36px; width: 36px; padding: 4px; }
+html[data-theme=dark] .tool-icon img { width: 26px; height: 26px; }
+html[data-theme=dark] .about-letter { background: #202941; color: var(--accent); border: 1px solid var(--line); }
+html[data-theme=dark] .about-letter::after { mix-blend-mode: soft-light; }
+html[data-theme=dark] .copy-email { color: var(--on-accent); background: var(--accent-solid); }
+html[data-theme=dark] .copy-email:hover { background: #c5cfff; }
+
+/* All three case studies, including every sample, outcome, and supporting artifact. */
+html[data-theme=dark] .case-study { --case-line: var(--line); --case-wash: #1c2538; }
+html[data-theme=dark] .case-study .case-cover { background: #1d253c url('/assets/print-grain-dark.svg'); border: 1px solid var(--line); }
+html[data-theme=dark] .scenario-lab { background: var(--surface-inset); box-shadow: 0 14px 38px #00000020; }
+html[data-theme=dark] :is(.scenario-intro>p:not(.page-label), .scenario-outcome p, .case-toc a, .case-facts dt) { color: var(--muted); }
+html[data-theme=dark] .scenario-options label span { border-color: var(--line-strong); }
+html[data-theme=dark] .scenario-options input:checked+span { color: var(--on-accent); background: var(--accent-solid); border-color: var(--accent-solid); }
+html[data-theme=dark] .scenario-choices.has-indicator input:checked+span { background: transparent; border-color: transparent; }
+html[data-theme=dark] .scenario-indicator { background: var(--accent-solid); }
+html[data-theme=dark] .scenario-options input:focus-visible+span { outline-color: var(--accent); }
+html[data-theme=dark] :is(.scenario-checks dd, .case-toc a[aria-current=location], .case-toc a:hover,
+  .case-facts dd, .case-study .flow-number, .case-study .approach-step>span, .decision-notes li span,
+  .case-player-link) { color: var(--accent); }
+html[data-theme=dark] .scenario-outcome { background: var(--surface-inset); }
+html[data-theme=dark] .scenario-symbol { color: var(--positive); background: var(--positive-wash); }
+html[data-theme=dark] .scenario-symbol[data-state=hold] { color: var(--warning); background: var(--warning-wash); }
+html[data-theme=dark] .scenario-symbol[data-state=stop] { color: var(--negative); background: var(--negative-wash); }
+html[data-theme=dark] :is(.case-study .case-facts div, .case-study .flow li, .decision-notes li) { background: var(--page); }
+html[data-theme=dark] .case-player { background: #1c2540; border: 1px solid var(--line); }
+html[data-theme=dark] .case-play-icon { background: var(--print-paper); color: #18213e; }
+.case-player-cover .poster-dark { display: none; }
+html[data-theme=dark] .case-player-cover .poster-light { display: none; }
+html[data-theme=dark] .case-player-cover .poster-dark { display: block; }
+html[data-theme=dark] .real-proof { border: 1px solid var(--line); background: var(--surface-raised); }
+/* Project screenshots are primary evidence: retain their original pixels and colors. */
+html[data-theme=dark] .real-proof img { background: #fff; }
+html[data-theme=dark] .next-project { background: #1f2840; border-block: 1px solid var(--line); }
+html[data-theme=dark] .next-project:hover { background: #293653; }
+
+/* Footer artwork is recolored at source instead of inverting the rendered content. */
+html[data-theme=dark] .site-footer { background: #161c32; color: var(--print-paper); border-top: 1px solid var(--line); }
+html[data-theme=dark] .footer-art { background-image: url('/assets/footer-engraving-dark.svg'); opacity: .7; }
+html[data-theme=dark] .site-footer::after { background: linear-gradient(180deg, #12172b22, #101526d9); }
+html[data-theme=dark] :is(.footer-question em, .footer-contact>p, .footer-bottom, .site-footer a) { color: var(--print-paper); }
+html[data-theme=dark] .footer-bottom { border-color: #a8b8ff50; }
+html[data-theme=dark] .footer-signature { color: #b8c4ed70; }
+
+/* The archived homepage comparison uses the same appearance and state colors. */
+html[data-theme=dark] :is(.hero-eyebrow, .hero-description, .visual-caption, .engine-rule,
+  .outbound-path i, .image-caption) { color: var(--muted); }
+html[data-theme=dark] .hero:not(.hero-print) h1 { color: var(--ink); }
+html[data-theme=dark] :is(.qualification, .engine-record) { background: var(--surface-inset); border-color: var(--line); }
+html[data-theme=dark] :is(.qual-top, .qual-bottom) { background: var(--surface-raised); }
+html[data-theme=dark] .qualification select { background: var(--surface-inset); border-color: var(--line-strong); }
+html[data-theme=dark] .qual-checks>div>span:last-child { color: var(--positive); background: var(--positive-wash); }
+html[data-theme=dark] .qual-checks>div>span[data-state=hold] { color: var(--warning); background: var(--warning-wash); }
+html[data-theme=dark] .qual-checks>div>span[data-state=fail] { color: var(--negative); background: var(--negative-wash); }
+html[data-theme=dark] .qualification[data-state=hold] .qual-outcome { background: var(--warning-wash); color: var(--warning); }
+html[data-theme=dark] .qualification[data-state=fail] .qual-outcome { background: var(--negative-wash); color: var(--negative); }
+html[data-theme=dark] .mini-ledger { background: var(--surface-raised); }
+html[data-theme=dark] .proto-picker-item { color: #bec5d6; }
+
+@media (hover:hover) and (pointer:fine) {
+  html[data-theme=dark] .project-card:hover { border-color: #697b9f; box-shadow: 0 20px 42px -20px #00000066; }
+  html[data-theme=dark] .project-card:hover h3 .arrow { background: var(--accent-solid); color: var(--on-accent); border-color: var(--accent-solid); }
+  html[data-theme=dark] .project-card:hover .evidence-table>div { background: #222d45; }
+  html[data-theme=dark] .project-card:hover .evidence-check { background: #384d7b; }
+  html[data-theme=dark] .project-card:hover .study-engine .study-window { box-shadow: 0 28px 54px -20px #060a1880; }
+}
+@media (max-width:760px) {
+  .site-header { gap: 12px; }
+  .site-header nav { margin: 0; }
+  .header-controls { margin-left: auto; gap: 8px; }
+  html[data-theme=dark] .menu-toggle { background: var(--surface-raised); border-color: var(--line); }
+  html[data-theme=dark] .site-header nav { background: var(--page); border-color: var(--line); box-shadow: 0 24px 64px -20px #00000099; }
+  html[data-theme=dark] .site-header nav>a { border-color: var(--line); }
+  html[data-theme=dark] .nav-number { color: var(--muted); }
+  html[data-theme=dark] .site-header .nav-contact { background: var(--surface-raised); }
+  html[data-theme=dark] .site-header .nav-contact:hover { background: var(--accent-solid); }
+  html[data-theme=dark] .nav-scrim { background: #05071099; }
+}
+@media (max-width:460px) {
+  .theme-toggle { width: 44px; min-width: 44px; padding: 10px; }
+  .theme-toggle [data-theme-label] { display: none; }
+  html[data-theme=dark] .tool-icon { width: 29px; height: 29px; padding: 3px; border-radius: 6px; }
+  html[data-theme=dark] .tool-icon img { width: 23px; height: 23px; }
+}
+@media (max-width:600px) {
+  html[data-theme=dark] .hero-print::before { background: linear-gradient(90deg, #11162de6, #11162d99); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .theme-toggle, .theme-toggle svg { transition: none; }
+}
+@media (forced-colors:active) {
+  .theme-toggle { border: 1px solid ButtonText; }
+  .scenario-options input:checked+span { outline: 2px solid Highlight; }
+}
+/* A paper copy stays readable regardless of the selected screen appearance. */
+@media print {
+  html[data-theme], html[data-theme] body { background: white !important; color: #181818 !important; color-scheme: light; }
+  html[data-theme] :is(.site-header, .nav-scrim, .viewport-blur, .header-controls, .footer-art, .footer-signature, .print-art, .proto-picker, .project-image-link) { display: none !important; }
+  html[data-theme] :is(.hero, .site-footer, .project-card, .services-home, .process-section, .principles,
+    .case-cover, .scenario-lab, .scenario-panels, .scenario-outcome, .case-facts div, .flow li,
+    .decision-notes li, .boundaries, .next-project, .about-letter, .real-proof) { background: white !important; border-color: #aaa !important; box-shadow: none !important; }
+  html[data-theme] :is(main, .site-footer) :is(h1,h2,h3,p,a,span,dt,dd,strong,em,li,figcaption) { color: #181818 !important; }
+  html[data-theme] .hero-print::before, html[data-theme] .hero-print::after, html[data-theme] .site-footer::after { display: none; }
+  html[data-theme] .reveal { opacity: 1 !important; translate: none !important; transform: none !important; }
+  html[data-theme] .scenario-options input:checked+span { background: #eee !important; border-color: #181818 !important; }
+  html[data-theme] .scenario-indicator { background: #eee !important; }
+  html[data-theme] .study-window, html[data-theme] .study-float { background: #fff !important; }
+  html[data-theme] .project-card .project-visual { print-color-adjust: exact; }
+}
