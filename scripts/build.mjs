@@ -21,7 +21,7 @@ const stamps = p=>`<div class="tags">${p.stack.map(x=>`<span>${e(x)}</span>`).jo
 function caseExample(project) {
   const {title, intro, checks, scenarios} = caseExamples[project.theme];
   return `<section class="case-cover" aria-label="${e(project.title)} interactive example">
-    <div class="scenario-lab" data-case-fade>
+    <div class="scenario-lab">
       <div class="scenario-intro">
         <p class="page-label">Try the workflow</p>
         <h2>${e(title)}</h2>
@@ -48,7 +48,7 @@ function caseExample(project) {
 function walkthrough(project) {
   const recording = project.video?.match(/^https:\/\/www\.loom\.com\/share\/([a-f0-9]{32})$/);
   if (!recording) return '';
-  return `<section class="case-walkthrough" id="walkthrough" data-case-fade>
+  return `<section class="case-walkthrough" id="walkthrough">
     <h2>Watch the walkthrough</h2>
     <div class="case-player">
       <a class="case-player-cover" href="${e(project.video)}" data-loom-id="${recording[1]}" data-video-title="${e(project.title)} walkthrough" aria-label="Play ${e(project.title)} walkthrough">
@@ -69,7 +69,7 @@ function qualification(id='hero'){return `<div class="qualification" data-qualif
 function hero(kind='editorial'){ if(kind==='workbench')return `<section class="hero hero-workbench"><div class="hero-kicker"><span>Chiranjeev Kumar Sahu</span><span>GTM engineering</span></div><h1>From first signal<br>to <em>next action.</em></h1><div class="workbench-layout"><div class="workbench-copy"><p>I build custom GTM applications, outbound systems, and AI research tools for startup founders.</p>${link('/work/','Explore the work','button primary')}<span class="workbench-aside">A system should know what to do.<br>And when to ask a person.</span></div>${qualification('workbench')}</div></section>`;
 return `<section class="hero hero-editorial"><div class="hero-text"><p class="hero-eyebrow"><span class="hero-name">Chiranjeev Kumar Sahu</span>Independent GTM engineer</p><h1>Less busywork.<br><em>More GTM.</em></h1><p class="hero-description">Custom applications, outbound systems, and AI research tools. Built for the way your team actually works.</p><div class="hero-actions">${link('/work/','Explore the work','button primary')}${link('/contact/','Let’s talk','text-link')}</div></div><div class="hero-object"><div class="object-note">A little less guesswork.<br><em>A lot more evidence.</em></div>${qualification('editorial')}</div></section>`;}
 
-function flow(p){return `<ol class="flow" data-case-fade aria-label="${e(p.title)} workflow">${p.steps.map((s,i)=>`<li><span class="flow-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span>${e(s)}</span></li>`).join('')}</ol>`;}
+function flow(p){return `<ol class="flow" aria-label="${e(p.title)} workflow">${p.steps.map((s,i)=>`<li><span class="flow-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span>${e(s)}</span></li>`).join('')}</ol>`;}
 function printHero(){return `<section class="hero hero-print" aria-label="Introduction"><picture class="print-art" aria-hidden="true"><source media="(max-width: 640px)" srcset="/assets/ultramarine-engraving-960.webp"><img src="/assets/ultramarine-engraving-1440.webp" width="1440" height="720" alt="" fetchpriority="high" decoding="async"></picture><div class="print-topline"><span>Independent GTM engineer</span><span>Research. Systems. Applications.</span></div><div class="print-copy"><h1>Chiranjeev.</h1><p>I build custom GTM applications, outbound systems, and AI research tools for startup founders.</p><div class="hero-actions">${link('/work/','Explore the work','button primary')}${link('/contact/','Let’s talk','text-link')}</div></div><div class="print-baseline"><p>Less busywork.<br><em>More GTM.</em></p><a href="#work">Selected work below <span class="down-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></span></a></div></section>`;}
 function projectCard(p,i){return `<article class="project-card reveal ${i===0?'project-feature':''}" data-category="${p.theme}">${link('/work/'+p.slug+'/',cardVisual(p),'project-image-link')}<div class="project-card-copy"><span class="project-category">${e(p.category)}</span><h3>${link('/work/'+p.slug+'/',e(p.title))}</h3><p>${e(p.description)}</p>${stamps(p)}</div></article>`;}
 function selected(){return `<section class="section selected-work" id="work"><div class="section-title reveal"><h2>Proof, in<br><em>the projects.</em></h2><p>Built, tested, and documented.<br>A closer look at what I can do.</p></div><div class="project-grid">${projects.map(projectCard).join('')}</div>${link('/work/','All projects','text-link all-projects')}</section>`;}
@@ -88,7 +88,7 @@ function detail(p, index) {
   return shell({
     route: '/work/' + p.slug + '/', title: p.title, active: 'Work', description: p.description,
     body: `<article class="case-study">
-      <section class="case-intro" data-case-fade>
+      <section class="case-intro">
         <a class="back-link" href="/work/">← Selected work</a>
         <p class="page-label">${e(p.category)}</p><h1>${e(p.title)}</h1>
         <p class="case-deck">${e(p.short)}</p>${stamps(p)}<p class="scope">${e(p.scope)}</p>
@@ -99,34 +99,34 @@ function detail(p, index) {
           <nav aria-label="Case study sections">${sections.map(([id, label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>
         </aside>
         <div class="case-body">
-          <p class="case-lead" data-case-fade>${e(p.intro)}</p>
-          <dl class="case-facts" data-case-fade>${p.facts.map(([value,label])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
+          <p class="case-lead">${e(p.intro)}</p>
+          <dl class="case-facts">${p.facts.map(([value,label])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
           ${walkthrough(p)}
-          <section id="problem" data-case-fade><h2>The problem</h2><p>${e(p.problem)}</p></section>
+          <section id="problem"><h2>The problem</h2><p>${e(p.problem)}</p></section>
           <section id="approach">
-            <h2 data-case-fade>How I built it</h2>${flow(p)}
-            <ol class="approach-list">${p.approach.map(([title,copy],i)=>`<li class="approach-step" data-case-fade>
+            <h2>How I built it</h2>${flow(p)}
+            <ol class="approach-list">${p.approach.map(([title,copy],i)=>`<li class="approach-step">
               <span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${e(title)}</h3><p>${e(copy)}</p></div>
             </li>`).join('')}</ol>
-            ${p.theme==='inbound'? `<figure class="real-proof case-workflow" data-case-fade>
+            ${p.theme==='inbound'? `<figure class="real-proof case-workflow">
               <img src="/assets/inbound-workflow.webp" srcset="/assets/inbound-workflow-800.webp 800w, /assets/inbound-workflow.webp 1761w" sizes="(max-width: 760px) 90vw, 720px" alt="The n8n workflow, from form intake to the Slack decision handler" width="1761" height="552" loading="lazy" decoding="async">
               <figcaption>Actual n8n workflow, from intake to handoff.</figcaption>
-            </figure><figure class="real-proof" data-case-fade>
+            </figure><figure class="real-proof">
               <img src="/assets/slack-handoff.webp" alt="Actual Slack lead decision card from the sandbox demonstration" width="586" height="657" loading="lazy" decoding="async">
               <figcaption>Slack decision card from the project demonstration.</figcaption>
             </figure>` : ''}
           </section>
           <section id="results">
-            <div class="case-result" data-case-fade><h2>What it demonstrates</h2><p>${e(p.result)}</p></div>
-            <ul class="decision-notes" aria-label="Design decisions">${p.decisions.map(text=>`<li data-case-fade><span aria-hidden="true">↳</span>${e(text)}</li>`).join('')}</ul>
+            <div class="case-result"><h2>What it demonstrates</h2><p>${e(p.result)}</p></div>
+            <ul class="decision-notes" aria-label="Design decisions">${p.decisions.map(text=>`<li><span aria-hidden="true">↳</span>${e(text)}</li>`).join('')}</ul>
           </section>
-          <section id="boundaries" class="boundaries" data-case-fade>
+          <section id="boundaries" class="boundaries">
             <h2>Scope & boundaries</h2><p>${e(p.limits)}</p>
             ${p.source?link(p.source,'Read the full project notes','text-link'):''}
           </section>
         </div>
       </div>
-      <a class="next-project" data-case-fade href="/work/${next.slug}/"><span>Next project</span><h2>${e(next.title)}</h2>${arrow}</a>
+      <a class="next-project" href="/work/${next.slug}/"><span>Next project</span><h2>${e(next.title)}</h2>${arrow}</a>
     </article>`
   });
 }

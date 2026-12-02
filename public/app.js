@@ -80,7 +80,8 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
   const listGroups=[
     ['.project-grid','article'],['.service-rows','a'],['.tools-list','li'],
     ['.library-grid','a'],['.process-grid','div'],['.principles>div','article'],
-    ['.service-detail ul','li']
+    ['.service-detail ul','li'],['.case-study .flow','li'],['.case-study .case-facts','div'],
+    ['.case-study .decision-notes','li'],['.case-study .approach-list','.approach-step']
   ];
   for(const [selector,itemSelector] of listGroups){
     document.querySelectorAll(selector).forEach(group=>{
@@ -205,23 +206,6 @@ if (caseStudy) {
     lab.querySelector('[data-scenario-status]').textContent = `${decision}. ${explanation}`;
   });
 
-  if (!footerMotion.matches && 'IntersectionObserver' in window) {
-    const reveal = element => {
-      element.classList.add('case-fade-in');
-      fadeObserver.unobserve(element);
-    };
-    const fadeObserver = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (isIntersecting) reveal(target);
-      }
-    }, {threshold: 0.08});
-    for (const element of caseStudy.querySelectorAll('[data-case-fade]')) {
-      element.setAttribute('data-case-fade-ready', '');
-      element.addEventListener('focusin', () => reveal(element), {once: true});
-      fadeObserver.observe(element);
-    }
-  }
-
   const toc = caseStudy.querySelector('.case-toc');
   const caseNav = toc.querySelector('nav');
   const sections = [...caseNav.querySelectorAll('a')].map(link => ({
@@ -267,8 +251,8 @@ if (footerSignature) {
   function tick(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.032);
     lastTime = now;
-    const target = 0.23 * (1 - Math.exp(-pressure / 75));
-    velocity += ((target - stretch) * 180 - velocity * 17) * dt;
+    const target = 0.19 * (1 - Math.exp(-pressure / 75));
+    velocity += ((target - stretch) * 450 - velocity * 36) * dt;
     stretch += velocity * dt;
     if (Math.abs(stretch - target) < 0.001 && Math.abs(velocity) < 0.01) {
       stretch = target;
@@ -277,7 +261,7 @@ if (footerSignature) {
     } else {
       frame = requestAnimationFrame(tick);
     }
-    footerSignature.style.setProperty('--footer-stretch', (1 + stretch).toFixed(4));
+    footer.style.setProperty('--footer-stretch', stretch.toFixed(4));
   }
   function moveSpring(amount) {
     pressure = amount;
@@ -294,7 +278,7 @@ if (footerSignature) {
     const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
     moveSpring(Math.min(220, pressure + Math.min(pixels, 40)));
     clearTimeout(wheelRelease);
-    wheelRelease = setTimeout(() => moveSpring(0), 95);
+    wheelRelease = setTimeout(() => moveSpring(0), 65);
   }, {passive: true});
   addEventListener('touchstart', event => {
     fingerY = event.touches.length === 1 ? event.touches[0].clientY : undefined;
@@ -317,6 +301,6 @@ if (footerSignature) {
     clearTimeout(wheelRelease);
     cancelAnimationFrame(frame);
     frame = pressure = velocity = stretch = 0;
-    footerSignature.style.removeProperty('--footer-stretch');
+    footer.style.removeProperty('--footer-stretch');
   });
 }
