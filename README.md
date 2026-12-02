@@ -20,7 +20,7 @@ npm run typecheck
 npm run preview
 ```
 
-The static site is in `out/`. No application server, database, analytics tracker or remote font service is required. Loom loads only when a walkthrough is opened. Historical studies remain at `/explore/` and `/colours/`, excluded from indexing.
+The static site is in `out/`. No application server, database or remote font service is required. Google Analytics 4 uses stream `G-E2ZQYPBKNE` on production pages, loads after browser idle, disables advertising signals, and honors Do Not Track. Local previews and archived studies do not send analytics. Loom loads only when a walkthrough is opened. Historical studies remain at `/explore/` and `/colours/`, excluded from indexing.
 
 ## Structure
 

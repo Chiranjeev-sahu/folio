@@ -2,7 +2,7 @@
 
 The static build is configured for **https://chiranjeev.me**. `SITE_URL` overrides that origin when building for another canonical domain. `GOOGLE_SITE_VERIFICATION` optionally adds the Search Console verification meta tag; never use a Google password or API credential as that value.
 
-Run `npm ci`, `npm run build`, then `npm run check`. The checks validate local assets, document language, page headings, structured-data syntax, canonical URLs and sitemap membership. Next.js produces the static site in `out/`. The site has no database, email-sending backend or analytics tracker.
+Run `npm ci`, `npm run build`, then `npm run check`. The checks validate local assets, document language, page headings, structured-data syntax, canonical URLs and sitemap membership. Next.js produces the static site in `out/`. The site has no database or email-sending backend. Production pages use Google Analytics 4 stream `G-E2ZQYPBKNE`.
 
 ## Domain connection
 
