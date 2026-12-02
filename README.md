@@ -2,6 +2,27 @@
 
 A static portfolio with an engraved ultramarine hero and footer, white reading surfaces, three detailed case studies, supporting project notes, services, about, and email-first contact.
 
+## Repository status
+
+This is the current portfolio for **https://chiranjeev.me**. It replaces the previous Next.js portfolio in this repository. The old application is retained in Git history; its `app/`, `components/`, Next.js configuration, and pnpm dependencies are no longer used.
+
+The current site is a static application generated with Node.js ES modules and enhanced with plain browser JavaScript and CSS. It has no runtime framework or npm dependencies. Production pages and assets are generated in `dist/`, which is excluded from Git.
+
+## Main pages
+
+- `/`: introduction, selected projects, services, tools, and contact.
+- `/work/`: project index with filters and three detailed case studies.
+- `/services/`, `/about/`, and `/contact/`: service details, personal background, and contact information.
+- `/sitemap.xml` and `/robots.txt`: generated search discovery files.
+
+## Deployment
+
+The public domain currently uses **Sites hosting**. GitHub stores the source: merging or pushing here does **not** automatically publish to Sites. A live Sites update requires building and publishing a saved version to the existing project in `.openai/hosting.json`; see [LAUNCH.md](LAUNCH.md).
+
+For **Vercel**, import this repository with the root directory set to the repository root. `vercel.json` selects the static build: framework **Other**, build command `npm run build`, and output directory `dist`. Remove any old project-level Next.js overrides if Vercel still uses them. The former Next.js application is not the deployment target. Connecting the custom domain to Vercel would be a separate hosting change; it is not required for the current Sites deployment.
+
+For other static hosts, run `npm run build` with Node.js 20+ and serve `dist/`. Keep directory-style URLs such as `/work/` working and use `404.html` for unknown pages. No environment variables are required for the normal production build; optional metadata settings are documented in [LAUNCH.md](LAUNCH.md).
+
 ## Run
 
 Node.js 20 or newer. There are no npm dependencies to install.
