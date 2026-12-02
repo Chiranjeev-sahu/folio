@@ -221,11 +221,6 @@ if (caseStudy) {
     activeLink = current;
     if (!current) return;
     current.setAttribute('aria-current', 'location');
-    const navBounds = caseNav.getBoundingClientRect();
-    const linkBounds = current.getBoundingClientRect();
-    if (linkBounds.left < navBounds.left || linkBounds.right > navBounds.right) {
-      caseNav.scrollLeft += linkBounds.left - navBounds.left - (navBounds.width - linkBounds.width) / 2;
-    }
   }
   const scheduleSpy = () => {
     if (spyFrame === undefined) spyFrame = requestAnimationFrame(updateCaseLocation);

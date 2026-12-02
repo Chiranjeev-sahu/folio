@@ -413,27 +413,8 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
 .case-study .case-workflow img { width: 100%; height: auto; }
 .case-study .next-project { border-radius: var(--case-radius); }
 
-@media (max-width: 900px) {
-  .case-study { --case-anchor-offset: 66px; }
-  .case-study .case-toc {
-    position: sticky;
-    top: 8px;
-    padding: 5px;
-    border: 1px solid var(--case-line);
-    border-radius: 13px;
-    background: #fff;
-    box-shadow: 0 6px 18px #242e5410;
-  }
-  .case-study .case-toc > span { display: none; }
-  .case-study .case-toc nav {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    margin: 0;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    overscroll-behavior-x: contain;
-  }
-  .case-toc a { flex: none; white-space: nowrap; }
+@media (max-width: 800px) {
+  .case-study .case-toc { display: none; }
 }
 @media (max-width: 680px) {
   .scenario-lab { grid-template-columns: 1fr; }
