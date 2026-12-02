@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 const {person, projects, library} = await import('../src/content.mjs?t='+Date.now());
 const {cardVisual,toolsSection}=await import('../src/visuals.mjs?t='+Date.now());
 const {serviceOfferings}=await import('../src/services.mjs?t='+Date.now());
+const {caseExamples}=await import('../src/case-examples.mjs?t='+Date.now());
 const {handwrittenWordmark}=await import('../src/signature.mjs?t='+Date.now());
 const {seoHead,sitemap,robots}=await import('../src/seo.mjs?t='+Date.now());
 const root = process.cwd();
@@ -17,10 +18,37 @@ const arrow = '<span aria-hidden="true" class="arrow"><svg viewBox="0 0 24 24" f
 const link = (url,text,cls='')=>`<a class="${cls}" href="${url}">${text}${arrow}</a>`;
 const email = `mailto:${person.email}`;
 const stamps = p=>`<div class="tags">${p.stack.map(x=>`<span>${e(x)}</span>`).join('')}</div>`;
+function caseExample(project) {
+  const {title, intro, checks, scenarios} = caseExamples[project.theme];
+  return `<section class="case-cover" aria-label="${e(project.title)} interactive example">
+    <div class="scenario-lab" data-case-fade>
+      <div class="scenario-intro">
+        <p class="page-label">Try the workflow</p>
+        <h2>${e(title)}</h2>
+        <p>${e(intro)}</p>
+        <fieldset class="scenario-options">
+          <legend>Choose a sample</legend>
+          ${scenarios.map(([name], index)=>`<label><input class="sr-only" type="radio" name="case-scenario" value="${index}" ${index===0?'checked':''}><span>${e(name)}</span></label>`).join('')}
+        </fieldset>
+        <p class="scenario-disclosure">Illustrative scenarios using sample data.</p>
+      </div>
+      <div class="scenario-panels">
+        ${scenarios.map(([, values, state, decision, explanation], index)=>`<div class="scenario-panel" data-case-panel="${index}">
+          <dl class="scenario-checks">${checks.map((check, i)=>`<div><dt>${e(check)}</dt><dd>${e(values[i])}</dd></div>`).join('')}</dl>
+          <div class="scenario-outcome" data-state="${state}">
+            <span aria-hidden="true" class="scenario-symbol">${{pass:'✓', hold:'…', stop:'↳'}[state]}</span>
+            <div><h3>${e(decision)}</h3><p>${e(explanation)}</p></div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <p class="sr-only" aria-live="polite" data-scenario-status></p>
+    </div>
+  </section>`;
+}
 function walkthrough(project) {
   const recording = project.video?.match(/^https:\/\/www\.loom\.com\/share\/([a-f0-9]{32})$/);
   if (!recording) return '';
-  return `<section class="case-walkthrough" id="walkthrough">
+  return `<section class="case-walkthrough" id="walkthrough" data-case-fade>
     <h2>Watch the walkthrough</h2>
     <div class="case-player">
       <a class="case-player-cover" href="${e(project.video)}" data-loom-id="${recording[1]}" data-video-title="${e(project.title)} walkthrough" aria-label="Play ${e(project.title)} walkthrough">
@@ -41,9 +69,8 @@ function qualification(id='hero'){return `<div class="qualification" data-qualif
 function hero(kind='editorial'){ if(kind==='workbench')return `<section class="hero hero-workbench"><div class="hero-kicker"><span>Chiranjeev Kumar Sahu</span><span>GTM engineering</span></div><h1>From first signal<br>to <em>next action.</em></h1><div class="workbench-layout"><div class="workbench-copy"><p>I build custom GTM applications, outbound systems, and AI research tools for startup founders.</p>${link('/work/','Explore the work','button primary')}<span class="workbench-aside">A system should know what to do.<br>And when to ask a person.</span></div>${qualification('workbench')}</div></section>`;
 return `<section class="hero hero-editorial"><div class="hero-text"><p class="hero-eyebrow"><span class="hero-name">Chiranjeev Kumar Sahu</span>Independent GTM engineer</p><h1>Less busywork.<br><em>More GTM.</em></h1><p class="hero-description">Custom applications, outbound systems, and AI research tools. Built for the way your team actually works.</p><div class="hero-actions">${link('/work/','Explore the work','button primary')}${link('/contact/','Let’s talk','text-link')}</div></div><div class="hero-object"><div class="object-note">A little less guesswork.<br><em>A lot more evidence.</em></div>${qualification('editorial')}</div></section>`;}
 
-function flow(p){return `<ol class="flow" aria-label="${e(p.title)} workflow">${p.steps.map((s,i)=>`<li><span class="flow-number">${String(i+1).padStart(2,'0')}</span><span>${e(s)}</span></li>`).join('')}</ol>`;}
+function flow(p){return `<ol class="flow" data-case-fade aria-label="${e(p.title)} workflow">${p.steps.map((s,i)=>`<li><span class="flow-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span>${e(s)}</span></li>`).join('')}</ol>`;}
 function printHero(){return `<section class="hero hero-print" aria-label="Introduction"><picture class="print-art" aria-hidden="true"><source media="(max-width: 640px)" srcset="/assets/ultramarine-engraving-960.webp"><img src="/assets/ultramarine-engraving-1440.webp" width="1440" height="720" alt="" fetchpriority="high" decoding="async"></picture><div class="print-topline"><span>Independent GTM engineer</span><span>Research. Systems. Applications.</span></div><div class="print-copy"><h1>Chiranjeev.</h1><p>I build custom GTM applications, outbound systems, and AI research tools for startup founders.</p><div class="hero-actions">${link('/work/','Explore the work','button primary')}${link('/contact/','Let’s talk','text-link')}</div></div><div class="print-baseline"><p>Less busywork.<br><em>More GTM.</em></p><a href="#work">Selected work below <span class="down-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></span></a></div></section>`;}
-function projectVisual(p){if(p.theme==='outbound')return `<div class="project-visual visual-outbound" aria-label="Documented sample: 46 sourced companies, 38 founders found, 35 emails found, 34 valid, 32 fact-based drafts"><div class="visual-caption">A tighter list. A stronger opener.</div><div class="outbound-path"><span><b>46</b><small>companies</small></span><i aria-hidden="true">→</i><span><b>34</b><small>valid emails</small></span><i aria-hidden="true">→</i><span><b>32</b><small>fact-based drafts</small></span></div><div class="mini-ledger"><span>Company context</span><strong>Fact cited</strong><span>Contact</span><strong>Founder verified</strong><span>Weak evidence</span><strong>Withheld</strong></div></div>`;if(p.theme==='inbound')return `<div class="project-visual visual-inbound"><img src="/assets/inbound-workflow.webp" srcset="/assets/inbound-workflow-800.webp 800w, /assets/inbound-workflow.webp 1761w" sizes="(max-width: 600px) calc(100vw - 80px), (max-width: 900px) 70vw, 1150px" width="1761" height="552" loading="lazy" decoding="async" alt="The real n8n Speed-to-Lead workflow, including intake and the Slack callback handler"><span class="image-caption">The actual workflow · intake to handoff</span></div>`;return `<div class="project-visual visual-engine"><span class="visual-caption">Evidence, not just another spreadsheet.</span><div class="engine-record"><span class="record-label">The qualification contract</span><span>Right company <i>01</i></span><span>Right person <i>02</i></span><span>Verified email <i>03</i></span><span>Recent signal <i>04</i></span></div><span class="engine-rule">Four requirements. One qualified next step.</span></div>`;}
 function projectCard(p,i){return `<article class="project-card reveal ${i===0?'project-feature':''}" data-category="${p.theme}">${link('/work/'+p.slug+'/',cardVisual(p),'project-image-link')}<div class="project-card-copy"><span class="project-category">${e(p.category)}</span><h3>${link('/work/'+p.slug+'/',e(p.title))}</h3><p>${e(p.description)}</p>${stamps(p)}</div></article>`;}
 function selected(){return `<section class="section selected-work" id="work"><div class="section-title reveal"><h2>Proof, in<br><em>the projects.</em></h2><p>Built, tested, and documented.<br>A closer look at what I can do.</p></div><div class="project-grid">${projects.map(projectCard).join('')}</div>${link('/work/','All projects','text-link all-projects')}</section>`;}
 function servicesBlock(){return `<section class="section services-home"><div class="services-intro reveal"><div><p class="page-label">WHERE I CAN HELP</p><h2>What’s the<br><em>bottleneck?</em></h2></div><p>From finding the right accounts to getting the next handoff right. Pick the part that’s slowing you down.</p></div><div class="service-rows">${serviceOfferings.map(o=>`<a class="service-row reveal" href="/services/#${o.id}"><div><h3>${o.title}</h3><p>${o.problem}</p><span class="service-summary">${o.detail}</span></div>${arrow}</a>`).join('')}</div><div class="services-footnote"><p>Not sure where the problem starts?<br>Tell me how the work gets done today.</p>${link('/contact/','Let’s figure it out','text-link')}</div></section>`;}
@@ -53,7 +80,56 @@ function home(){return shell({title:'GTM systems, built around your work',descri
 
 function work(){return shell({route:'/work/',title:'GTM Engineering Projects',active:'Work',description:'Explore GTM engineering projects across account research, outbound systems, enrichment, and inbound routing.',body:`<section class="page-intro"><p class="page-label">Selected work</p><h1>Systems with<br><em>something to show.</em></h1><p>Three projects in depth, plus a few more things I’ve built. Each starts with a real workflow problem.</p></section><section class="section work-index"><h2 class="sr-only">Featured projects</h2><div class="filter-bar" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work</button><button data-filter="engine" aria-pressed="false">Research</button><button data-filter="outbound" aria-pressed="false">Outbound</button><button data-filter="inbound" aria-pressed="false">Inbound</button></div><p class="sr-only" data-filter-status aria-live="polite">Showing all 3 projects</p><div class="project-grid">${projects.map(projectCard).join('')}</div></section><section class="section project-library"><h2>More from<br><em>the workbench.</em></h2><p>Supporting builds and experiments, documented in Notion.</p><div class="library-grid">${library.map(([title,copy,id])=>`<a href="https://www.notion.so/${id}" target="_blank" rel="noopener noreferrer"><h3>${e(title)}${arrow}</h3><p>${e(copy)}</p><span>Open project notes</span></a>`).join('')}</div></section>`});}
 
-function detail(p,index){return shell({route:'/work/'+p.slug+'/',title:p.title,active:'Work',description:p.description,body:`<article class="case-study"><section class="case-intro"><a class="back-link" href="/work/">← Selected work</a><p class="page-label">${e(p.category)}</p><h1>${e(p.title)}</h1><p class="case-deck">${e(p.short)}</p>${stamps(p)}<p class="scope">${e(p.scope)}</p></section><section class="case-cover ${p.theme}">${p.theme==='engine'?qualification('case'):projectVisual(p)}</section><div class="case-layout"><aside class="case-toc"><span>Inside the build</span><nav aria-label="Case study sections">${p.video?'<a href="#walkthrough">Walkthrough</a>':''}<a href="#problem">The problem</a><a href="#approach">How I built it</a><a href="#results">What it demonstrates</a><a href="#boundaries">Scope & boundaries</a></nav></aside><div class="case-body"><p class="case-lead">${e(p.intro)}</p><div class="case-facts">${p.facts.map(([value,label])=>`<div><strong>${e(value)}</strong><span>${e(label)}</span></div>`).join('')}</div>${walkthrough(p)}<section id="problem"><h2>The problem</h2><p>${e(p.problem)}</p></section><section id="approach"><h2>How I built it</h2>${flow(p)}${p.approach.map(([title,copy],i)=>`<div class="approach-step"><span>${String(i+1).padStart(2,'0')}</span><div><h3>${e(title)}</h3><p>${e(copy)}</p></div></div>`).join('')}${p.theme==='inbound'?`<figure class="real-proof"><img src="/assets/slack-handoff.webp" alt="Actual Slack lead decision card from the sandbox demonstration" width="586" height="657" loading="lazy" decoding="async"><figcaption>Slack decision card from the project demonstration.</figcaption></figure>`:''}</section><section id="results"><h2>What it demonstrates</h2><p>${e(p.result)}</p><div class="decision-notes">${p.decisions.map(s=>`<p>${e(s)}</p>`).join('')}</div></section><section id="boundaries" class="boundaries"><h2>Scope & boundaries</h2><p>${e(p.limits)}</p>${p.source?link(p.source,'Read the full project notes','text-link'):''}</section></div></div><a class="next-project" href="/work/${projects[(index+1)%projects.length].slug}/"><span>Next project</span><h2>${e(projects[(index+1)%projects.length].title)}</h2>${arrow}</a></article>`});}
+const caseSections = [['walkthrough', 'Walkthrough'], ['problem', 'The problem'], ['approach', 'How I built it'], ['results', 'What it demonstrates'], ['boundaries', 'Scope & boundaries']];
+
+function detail(p, index) {
+  const next = projects[(index + 1) % projects.length];
+  const sections = caseSections.filter(([id]) => id !== 'walkthrough' || p.video);
+  return shell({
+    route: '/work/' + p.slug + '/', title: p.title, active: 'Work', description: p.description,
+    body: `<article class="case-study">
+      <section class="case-intro" data-case-fade>
+        <a class="back-link" href="/work/">← Selected work</a>
+        <p class="page-label">${e(p.category)}</p><h1>${e(p.title)}</h1>
+        <p class="case-deck">${e(p.short)}</p>${stamps(p)}<p class="scope">${e(p.scope)}</p>
+      </section>
+      ${caseExample(p)}
+      <div class="case-layout">
+        <aside class="case-toc"><span>Inside the build</span>
+          <nav aria-label="Case study sections">${sections.map(([id, label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>
+        </aside>
+        <div class="case-body">
+          <p class="case-lead" data-case-fade>${e(p.intro)}</p>
+          <dl class="case-facts" data-case-fade>${p.facts.map(([value,label])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
+          ${walkthrough(p)}
+          <section id="problem" data-case-fade><h2>The problem</h2><p>${e(p.problem)}</p></section>
+          <section id="approach">
+            <h2 data-case-fade>How I built it</h2>${flow(p)}
+            <ol class="approach-list">${p.approach.map(([title,copy],i)=>`<li class="approach-step" data-case-fade>
+              <span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${e(title)}</h3><p>${e(copy)}</p></div>
+            </li>`).join('')}</ol>
+            ${p.theme==='inbound'? `<figure class="real-proof case-workflow" data-case-fade>
+              <img src="/assets/inbound-workflow.webp" srcset="/assets/inbound-workflow-800.webp 800w, /assets/inbound-workflow.webp 1761w" sizes="(max-width: 760px) 90vw, 720px" alt="The n8n workflow, from form intake to the Slack decision handler" width="1761" height="552" loading="lazy" decoding="async">
+              <figcaption>Actual n8n workflow, from intake to handoff.</figcaption>
+            </figure><figure class="real-proof" data-case-fade>
+              <img src="/assets/slack-handoff.webp" alt="Actual Slack lead decision card from the sandbox demonstration" width="586" height="657" loading="lazy" decoding="async">
+              <figcaption>Slack decision card from the project demonstration.</figcaption>
+            </figure>` : ''}
+          </section>
+          <section id="results">
+            <div class="case-result" data-case-fade><h2>What it demonstrates</h2><p>${e(p.result)}</p></div>
+            <ul class="decision-notes" aria-label="Design decisions">${p.decisions.map(text=>`<li data-case-fade><span aria-hidden="true">↳</span>${e(text)}</li>`).join('')}</ul>
+          </section>
+          <section id="boundaries" class="boundaries" data-case-fade>
+            <h2>Scope & boundaries</h2><p>${e(p.limits)}</p>
+            ${p.source?link(p.source,'Read the full project notes','text-link'):''}
+          </section>
+        </div>
+      </div>
+      <a class="next-project" data-case-fade href="/work/${next.slug}/"><span>Next project</span><h2>${e(next.title)}</h2>${arrow}</a>
+    </article>`
+  });
+}
 
 function services(){return shell({route:'/services/',title:'How I can help',active:'Services',description:'Custom GTM applications, outbound, AI research, account sourcing, data enrichment, and inbound CRM workflows for startup founders.',body:`<section class="page-intro"><p class="page-label">How I can help</p><h1>Bring the problem.<br><em>We’ll build from there.</em></h1><p>Research taking too long? Data you can’t trust? Handoffs that keep slipping? Here’s where I can get involved.</p></section><nav class="service-jump section" aria-label="Explore services">${serviceOfferings.map(o=>`<a href="#${o.id}">${o.title}</a>`).join('')}</nav><div class="service-catalog">${serviceOfferings.map(o=>`<section class="section service-detail reveal" id="${o.id}"><div class="service-situation"><p class="page-label">THE STARTING POINT</p><p>${o.problem}</p></div><div><h2>${o.title}</h2><p>${o.copy}</p><ul>${o.items.map(x=>`<li>${x}</li>`).join('')}</ul><p class="service-delivery">${o.detail}</p>${link(o.proof,o.proofLabel,'text-link')}</div></section>`).join('')}</div><section class="section process-section"><h2>Start small.<br><em>Make it useful.</em></h2><div class="process-grid"><div><span>Understand</span><h3>Map the workflow</h3><p>Walk through the task, the tools you use, and where the work gets stuck.</p></div><div><span>Build</span><h3>Make the useful part</h3><p>Agree on a focused scope and make the core workflow tangible.</p></div><div><span>Hand over</span><h3>Make it dependable</h3><p>Test the failure cases and document how to run and maintain the system.</p></div></div>${link('/contact/','Tell me about the problem','text-link')}</section>`});}
 

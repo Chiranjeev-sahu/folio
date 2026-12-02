@@ -80,8 +80,7 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
   const listGroups=[
     ['.project-grid','article'],['.service-rows','a'],['.tools-list','li'],
     ['.library-grid','a'],['.process-grid','div'],['.principles>div','article'],
-    ['.service-detail ul','li'],['.flow','li'],['.case-facts','div'],
-    ['.decision-notes','p'],['.case-body #approach','.approach-step']
+    ['.service-detail ul','li']
   ];
   for(const [selector,itemSelector] of listGroups){
     document.querySelectorAll(selector).forEach(group=>{
@@ -192,5 +191,132 @@ for (const cover of document.querySelectorAll('.case-player-cover')) {
     player.allowFullscreen = true;
     cover.replaceWith(player);
     player.focus();
+  });
+}
+
+const caseStudy = document.querySelector('.case-study');
+if (caseStudy) {
+  const lab = caseStudy.querySelector('.scenario-lab');
+  lab.addEventListener('change', ({target}) => {
+    if (!target.matches('input[name="case-scenario"]')) return;
+    const panel = lab.querySelector(`[data-case-panel="${target.value}"] .scenario-outcome`);
+    const decision = panel.querySelector('h3').textContent;
+    const explanation = panel.querySelector('p').textContent;
+    lab.querySelector('[data-scenario-status]').textContent = `${decision}. ${explanation}`;
+  });
+
+  if (!footerMotion.matches && 'IntersectionObserver' in window) {
+    const reveal = element => {
+      element.classList.add('case-fade-in');
+      fadeObserver.unobserve(element);
+    };
+    const fadeObserver = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) reveal(target);
+      }
+    }, {threshold: 0.08});
+    for (const element of caseStudy.querySelectorAll('[data-case-fade]')) {
+      element.setAttribute('data-case-fade-ready', '');
+      element.addEventListener('focusin', () => reveal(element), {once: true});
+      fadeObserver.observe(element);
+    }
+  }
+
+  const toc = caseStudy.querySelector('.case-toc');
+  const caseNav = toc.querySelector('nav');
+  const sections = [...caseNav.querySelectorAll('a')].map(link => ({
+    link, section: document.getElementById(link.hash.slice(1)),
+  }));
+  let activeLink, spyFrame;
+  function updateCaseLocation() {
+    spyFrame = undefined;
+    const guide = Math.max(104, Math.min(200, innerHeight * 0.23));
+    const current = sections.findLast(({section}) => section.getBoundingClientRect().top <= guide)?.link;
+    if (current === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    activeLink = current;
+    if (!current) return;
+    current.setAttribute('aria-current', 'location');
+    const navBounds = caseNav.getBoundingClientRect();
+    const linkBounds = current.getBoundingClientRect();
+    if (linkBounds.left < navBounds.left || linkBounds.right > navBounds.right) {
+      caseNav.scrollLeft += linkBounds.left - navBounds.left - (navBounds.width - linkBounds.width) / 2;
+    }
+  }
+  const scheduleSpy = () => {
+    if (spyFrame === undefined) spyFrame = requestAnimationFrame(updateCaseLocation);
+  };
+  addEventListener('scroll', scheduleSpy, {passive: true});
+  addEventListener('resize', scheduleSpy);
+  addEventListener('pageshow', scheduleSpy);
+  updateCaseLocation();
+}
+
+if (footerSignature) {
+  let pressure = 0;
+  let stretch = 0;
+  let velocity = 0;
+  let frame = 0;
+  let lastTime = 0;
+  let wheelRelease;
+  let fingerY;
+  const atBottom = () => {
+    const page = document.scrollingElement;
+    return page.scrollHeight - page.clientHeight - page.scrollTop <= 2;
+  };
+  function tick(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.032);
+    lastTime = now;
+    const target = 0.23 * (1 - Math.exp(-pressure / 75));
+    velocity += ((target - stretch) * 180 - velocity * 17) * dt;
+    stretch += velocity * dt;
+    if (Math.abs(stretch - target) < 0.001 && Math.abs(velocity) < 0.01) {
+      stretch = target;
+      velocity = 0;
+      frame = 0;
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
+    footerSignature.style.setProperty('--footer-stretch', (1 + stretch).toFixed(4));
+  }
+  function moveSpring(amount) {
+    pressure = amount;
+    if (frame) return;
+    lastTime = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  addEventListener('wheel', event => {
+    if (footerMotion.matches || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.deltaY <= 0 || !atBottom()) {
+      if (pressure) moveSpring(0);
+      return;
+    }
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    moveSpring(Math.min(220, pressure + Math.min(pixels, 40)));
+    clearTimeout(wheelRelease);
+    wheelRelease = setTimeout(() => moveSpring(0), 95);
+  }, {passive: true});
+  addEventListener('touchstart', event => {
+    fingerY = event.touches.length === 1 ? event.touches[0].clientY : undefined;
+  }, {passive: true});
+  addEventListener('touchmove', event => {
+    if (footerMotion.matches || fingerY === undefined || event.touches.length !== 1) return;
+    const y = event.touches[0].clientY;
+    if (atBottom() && (pressure || fingerY > y)) {
+      moveSpring(Math.max(0, Math.min(220, pressure + fingerY - y)));
+    }
+    fingerY = y;
+  }, {passive: true});
+  for (const event of ['touchend', 'touchcancel']) {
+    addEventListener(event, () => {
+      fingerY = undefined;
+      if (pressure) moveSpring(0);
+    }, {passive: true});
+  }
+  footerMotion.addEventListener('change', () => {
+    clearTimeout(wheelRelease);
+    cancelAnimationFrame(frame);
+    frame = pressure = velocity = stretch = 0;
+    footerSignature.style.removeProperty('--footer-stretch');
   });
 }
