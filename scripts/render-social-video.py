@@ -5,6 +5,7 @@ Requires Pillow, PyMuPDF, and FFmpeg. The site build uses the rendered MP4.
 """
 
 import argparse
+import json
 from math import hypot
 from pathlib import Path
 import re
@@ -31,7 +32,8 @@ def stroke_points(path, progress):
 
 
 def render(output):
-    source = Path("src/signature.mjs").read_text(encoding="utf-8")
+    component = Path("src/components/wordmark.tsx").read_text(encoding="utf-8")
+    source = json.loads(re.search(r'^const artwork = (".*");$', component, re.M)[1])
     outline = re.search(r'id="signature-lettering" d="([^"]+)"', source)[1]
     strokes = [
         (attrs["d"], int(delay), int(duration), int(attrs.get("stroke-width", 22)))

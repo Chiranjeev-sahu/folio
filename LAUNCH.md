@@ -2,7 +2,7 @@
 
 The static build is configured for **https://chiranjeev.me**. `SITE_URL` overrides that origin when building for another canonical domain. `GOOGLE_SITE_VERIFICATION` optionally adds the Search Console verification meta tag; never use a Google password or API credential as that value.
 
-`npm run check` builds and checks local assets, document language, page headings, structured-data syntax, canonical URLs, sitemap membership and sharing-image dimensions. Production output is `dist/`. The site has no database, email-sending backend or analytics tracker.
+Run `npm ci`, `npm run build`, then `npm run check`. The checks validate local assets, document language, page headings, structured-data syntax, canonical URLs and sitemap membership. Next.js produces the static site in `out/`. The site has no database, email-sending backend or analytics tracker.
 
 ## Domain connection
 
@@ -21,5 +21,7 @@ Prototype pages under `/explore/` and `/colours/` are excluded from the sitemap,
 Sources: [Google SEO guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Search Console verification](https://support.google.com/webmasters/answer/9008080).
 
 ## Publishing future changes
+
+The Next.js migration is isolated on `codex/nextjs-port`. Do not merge or publish it until the user explicitly approves the migration. GitHub tag `pre-nextjs-v22` and branch `backup/pre-nextjs-v22` preserve the production source before migration.
 
 Retain the existing project ID. Follow the Sites source helper workflow to push a source commit, package the matching build and deploy that saved version. Use the current audience from Sites. Never put temporary source credentials in the repository, a shell command or a file.

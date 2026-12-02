@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4322';
+const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4323';
 const browser = await chromium.launch({ headless: true });
 try {
   const wave = await fs.readFile(new URL('../public/assets/theme-toggle.wav', import.meta.url));

@@ -197,47 +197,6 @@ for (const cover of document.querySelectorAll('.case-player-cover')) {
 
 const caseStudy = document.querySelector('.case-study');
 if (caseStudy) {
-  const lab = caseStudy.querySelector('.scenario-lab');
-  const choices = lab.querySelector('.scenario-choices');
-  const indicator = document.createElement('span');
-  indicator.className = 'scenario-indicator';
-  indicator.setAttribute('aria-hidden', 'true');
-  const variants = [...lab.querySelectorAll('[data-samples]')];
-  const status = lab.querySelector('[data-scenario-status]');
-  function positionIndicator() {
-    const label = choices.querySelector(':checked').closest('label');
-    const origin = choices.getBoundingClientRect();
-    const rect = label.getBoundingClientRect();
-    indicator.style.transform = `translate(${rect.left - origin.left}px, ${rect.top - origin.top}px)`;
-    indicator.style.width = `${rect.width}px`;
-    indicator.style.height = `${rect.height}px`;
-  }
-  function showScenario(announce = false) {
-    const selected = choices.querySelector(':checked').value;
-    positionIndicator();
-    for (const value of variants) {
-      value.setAttribute('aria-hidden', String(!value.dataset.samples.split(' ').includes(selected)));
-    }
-    if (announce) {
-      const answer = lab.querySelector(`.scenario-answer[data-samples="${selected}"]`);
-      status.textContent = `${answer.querySelector('h3').textContent}. ${answer.querySelector('p').textContent}`;
-    }
-  }
-  showScenario();
-  choices.prepend(indicator);
-  choices.classList.add('has-indicator');
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(positionIndicator);
-    observer.observe(choices);
-    choices.querySelectorAll('label').forEach(label => observer.observe(label));
-  } else {
-    addEventListener('resize', positionIndicator);
-  }
-  addEventListener('pageshow', () => showScenario());
-  lab.addEventListener('change', ({target}) => {
-    if (target.matches('input[name="case-scenario"]')) showScenario(true);
-  });
-
   const toc = caseStudy.querySelector('.case-toc');
   const caseNav = toc.querySelector('nav');
   const sections = [...caseNav.querySelectorAll('a')].map(link => ({

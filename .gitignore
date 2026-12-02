@@ -6,3 +6,10 @@ outputs/
 *.log
 .sites-runtime/
 .sites-checkout*/
+
+.next/
+out/
+.migration-baseline/
+playwright-report/
+test-results/
+*.tsbuildinfo

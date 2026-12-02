@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { publicRoutes } from '../src/seo.mjs';
-import { projects } from '../src/content.mjs';
+import { publicRoutes } from '../src/data/site.ts';
+import { projects } from '../src/data/content.ts';
 
 // Use a locally available Playwright installation; no browser code ships to visitors.
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4322';
+const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4323';
 const browser = await chromium.launch({ headless: true });
 const errors = [], report = [];
 await fs.mkdir('output/theme-review', { recursive: true });
@@ -175,8 +175,22 @@ try {
   await noJsPage.goto(origin);
   assert.equal(await noJsPage.locator('h1').isVisible(), true);
   assert.equal(await noJsPage.locator('[data-theme-toggle]').isVisible(), false);
+  for (const project of projects) {
+    await noJsPage.goto(origin + `/work/${project.slug}/`);
+    await noJsPage.locator('.scenario-options label').nth(2).click();
+    const answer = noJsPage.locator('.scenario-answer[data-samples="2"]');
+    assert.equal(await answer.isVisible(), true);
+    assert.equal(await answer.getAttribute('aria-hidden'), null);
+  }
   await noJs.close();
-  report.push('Blocked storage preserves a working toggle; JavaScript-disabled pages retain readable content and hide the inactive toggle.');
+  await visit('/work/ai-gtm-engine/');
+  await page.locator('.scenario-options label').nth(2).click();
+  await page.goto(origin + '/about/');
+  await page.goBack();
+  await page.locator('.scenario-choices.has-indicator').waitFor();
+  const restored = await page.locator('.scenario-options input:checked').inputValue();
+  assert.equal(await page.locator(`.scenario-answer[data-samples="${restored}"]`).getAttribute('aria-hidden'), 'false');
+  report.push('Blocked storage, JavaScript-disabled content and case samples, and browser-history restoration pass.');
 
   assert.deepEqual(errors, [], 'Browser errors or missing local assets');
   report.push('No uncaught browser errors or missing local assets.');

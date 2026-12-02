@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { publicRoutes } from '../src/seo.mjs';
+import { publicRoutes } from '../src/data/site.ts';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4322';
+const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4323';
 const browser = await chromium.launch({ headless: true });
 try {
   for (const colorScheme of ['light', 'dark']) {

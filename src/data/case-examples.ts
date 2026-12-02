@@ -1,3 +1,5 @@
+import type { CaseExample, ProjectTheme } from './types';
+
 export const caseExamples = {
   engine: {
     title: 'Would this lead make the shortlist?',
@@ -29,4 +31,4 @@ export const caseExamples = {
       ['Disqualified lead', ['Enriched', 'Outside criteria', 'Disqualify'], 'stop', 'End the follow-up path', 'Keep the CRM record for reference and skip campaign enrollment.'],
     ],
   },
-};
+} satisfies Record<ProjectTheme, CaseExample>;

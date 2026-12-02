@@ -1,3 +1,5 @@
+import type { Project } from './types';
+
 export const person = {
   name: 'Chiranjeev Kumar Sahu', email: 'chiranjeevsahu1904@gmail.com',
   linkedin: 'https://www.linkedin.com/in/chiranjeev-sahu/'
@@ -69,7 +71,7 @@ export const projects = [
     video: 'https://www.loom.com/share/169a2f7969f341288ce2e619f10b8f09',
     steps: ['Capture form', 'Enrich company', 'Score & route', 'Write CRM', 'Decide in Slack']
   }
-];
+] satisfies Project[];
 
 export const library = [
   ['Waterfall Enrichment', 'Email enrichment with a strict CRM gateway.', '3efe6193e43981e49b59d93198feec9b'],

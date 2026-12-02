@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { projects, person } from '../src/content.mjs';
+import { projects, person } from '../src/data/content.ts';
 
 // Preserve the original engraved paths; translate only their ink and paper colors.
 const palettes = {

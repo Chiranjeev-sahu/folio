@@ -4,5 +4,11 @@
   try { preference = localStorage.getItem('portfolio-theme'); } catch {}
   const theme = preference === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101218' : '#ffffff';
+  let color = document.querySelector('meta[name="theme-color"]');
+  if (!color) {
+    color = document.createElement('meta');
+    color.name = 'theme-color';
+    document.head.append(color);
+  }
+  color.content = theme === 'dark' ? '#101218' : '#ffffff';
 })();
