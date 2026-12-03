@@ -14,8 +14,8 @@ try {
       await page.evaluate(() => document.fonts.ready);
       if (reducedMotion === 'no-preference') await page.waitForTimeout(1800);
       const measure = () => page.evaluate(() => Object.fromEntries([
-        '.hero-print', '.print-art', '.print-art img', '.print-topline', '.print-copy',
-        '.print-copy h1', '.print-copy>p', '.hero-actions', '.print-baseline'
+        '.bp-hero', '.bp-original-art', '.bp-original-art img', '.bp-top', '.bp-copy',
+        '.bp-copy h1', '.bp-copy>p', '.bp-actions', '.bp-bottom'
       ].map(selector => {
         const rect = document.querySelector(selector).getBoundingClientRect();
         return [selector, [rect.x, rect.y, rect.width, rect.height]];

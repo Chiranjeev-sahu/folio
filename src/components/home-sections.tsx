@@ -1,11 +1,10 @@
+import { ConnectionHero } from './connection-hero';
 import { projects } from '@/data/content';
 import { serviceOfferings } from '@/data/services';
 import { SiteLink, Arrow } from './primitives';
 import { ProjectCard } from './project-card';
 
-export function Hero() {
-  return <section className="hero hero-print" aria-label="Introduction"><picture className="print-art" aria-hidden="true"><source media="(max-width: 640px)" srcSet="/assets/ultramarine-engraving-960.webp" /><img src="/assets/ultramarine-engraving-1440.webp" width="1440" height="720" alt="" fetchPriority="high" decoding="async" /></picture><div className="print-topline"><span>Independent GTM engineer</span><span>Research. Systems. Applications.</span></div><div className="print-copy"><h1>Chiranjeev.</h1><p>I build custom GTM applications, outbound systems, and AI research tools for startup founders.</p><div className="hero-actions"><SiteLink href="/work/" className="button primary">Explore the work</SiteLink><SiteLink href="/contact/" className="text-link">Let’s talk</SiteLink></div></div><div className="print-baseline"><p>Less busywork.<br /><em>More GTM.</em></p><a href="#work">Selected work below <span className="down-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14m-5-5 5 5 5-5" /></svg></span></a></div></section>;
-}
+export function Hero(){ return <ConnectionHero />; }
 export function ExpertiseLine() {
   return <div className="expertise-line"><span>Research that carries evidence.</span><span>Data that earns its place.</span><span>Handoffs with a next step.</span></div>;
 }
