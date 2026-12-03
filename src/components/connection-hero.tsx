@@ -193,7 +193,7 @@ export function ConnectionHero(){
             <circle r="6" fill="#f8f6eb" />
             <circle r="76" stroke="#c6d4ff" strokeOpacity=".22" stroke-dasharray="1 5" />
           </g>
-          <a className="bp-map-card" href="/work/ai-gtm-engine/" aria-label="Explore evidence and qualification decisions">
+          <a className="bp-map-card" href="/work/ai-gtm-engine/">
             <g transform="translate(440 150) rotate(7 84 100)" filter="url(#bp-shadow)">
               <g className="bp-card-surface">
                 <rect width="162" height="213" rx="3" fill="url(#bp-paper)" />

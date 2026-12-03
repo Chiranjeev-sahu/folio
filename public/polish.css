@@ -457,3 +457,5 @@ html{scrollbar-gutter:stable}body{overflow-x:clip}.site-header{position:relative
 @media (max-width: 680px) {
   .scenario-lab { grid-template-columns: 1fr; }
 }
+
+.case-next-step{margin-top:42px;padding-top:30px;border-top:1px solid var(--line)}.case-next-step ul{padding-left:20px;margin:20px 0 24px}.case-next-step li{margin:8px 0}.case-next-step li a{text-decoration:underline;text-underline-offset:4px}.case-next-step li a:hover{color:var(--accent)}
