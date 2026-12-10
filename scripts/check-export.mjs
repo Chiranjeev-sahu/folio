@@ -14,7 +14,7 @@ for (const route of routes) {
   for (const json of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json[1]);
   assert(html.includes('application/ld+json'), `Missing structured data: ${route}`);
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
-    await fs.access(path.join('out', url, url.endsWith('/') ? 'index.html' : ''));
+    await fs.access(path.join('out', decodeURIComponent(url), url.endsWith('/') ? 'index.html' : ''));
     references++;
   }
 }

@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North.cloud · Buying Signal Intelligence</title>
+<style>:root {
+  color-scheme: light;
+  font: 100%/1.55 system-ui, sans-serif;
+  --paper: #f1f3ed;
+  --ink: #172520;
+  --muted: #4d6258;
+  --line: #c9d4cb;
+  --accent: #185441;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { width: min(100% - 2.5rem, 64rem); margin: 0 auto; padding: 3rem 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #246a52; outline-offset: 3px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font: 500 clamp(2.5rem, 7vw, 5rem)/1.03 Georgia, serif; letter-spacing: -.05em; margin: .5rem 0 1rem; }
+h2 { font: 500 clamp(1.55rem, 3vw, 2.25rem)/1.1 Georgia, serif; letter-spacing: -.03em; }
+h3 { font-size: .83rem; margin-top: 1rem; }
+small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.intro p { max-width: 70ch; }
+.intro p + p { margin-top: .35rem; color: var(--muted); }
+.context, .count { font-size: .8rem; color: var(--muted); }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 2rem 0; border-block: 1px solid var(--line); }
+.metrics div { display: flex; flex-direction: column-reverse; padding: .9rem; min-width: 0; }
+.metrics div + div { border-inline-start: 1px solid var(--line); }
+.metrics dt { font-size: .8rem; color: var(--muted); }
+.metrics dd { font: 500 2.5rem/1.1 Georgia, serif; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, .38fr); gap: .75rem; }
+label { display: block; font-size: .8rem; font-weight: 650; margin-bottom: .35rem; }
+input, select { width: 100%; min-height: 2.65rem; padding: .45rem .65rem; color: inherit; font: inherit; border: 1px solid #829589; border-radius: .25rem; background: #fff; }
+.count { margin: .8rem 0; }
+.feed { display: grid; gap: .85rem; }
+.opportunity { background: #fff; border: 1px solid var(--line); border-inline-start: 4px solid #8e9a92; padding: clamp(1rem, 4vw, 2rem); }
+.opportunity[data-status="recommend"] { border-inline-start-color: var(--accent); }
+.opportunity[data-status="investigate"] { border-inline-start-color: #98681a; }
+.account { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .7rem; }
+.account p { color: var(--muted); font-size: .86rem; margin-top: .3rem; }
+.status { display: inline-block; padding: .16rem .55rem; border-radius: .2rem; font-size: .76rem; background: #e8ece9; font-weight: 650; }
+[data-status="recommend"] .status { background: #d9eee3; color: #184532; }
+[data-status="investigate"] .status { background: #fae9cb; color: #61420c; }
+.summary { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.3rem; }
+.summary p, article > p { max-width: 70ch; }
+.followup { margin-top: 1rem; border-inline-start: 2px solid var(--line); padding-inline-start: .75rem; }
+.followup h3 { margin-top: 0; }
+details { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .75rem; }
+details p { margin-top: .55rem; }
+summary { cursor: pointer; color: var(--accent); font-size: .86rem; font-weight: 650; }
+.timeline, .history { padding: 0; list-style: none; }
+.history > li { padding: .75rem 0; border-top: 1px solid var(--line); }
+.event { display: grid; grid-template-columns: 7.1rem 1fr; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.event:target { background: var(--paper); }
+.event time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.event ul { padding-left: 1.15rem; }
+.coverage { margin: -1rem 0 1.25rem; }
+.coverage li + li { margin-top: 1rem; }
+.coverage p { white-space: pre-line; }
+@media (max-width: 35rem) {
+  main { padding-top: 1.75rem; }
+  .summary, .event { grid-template-columns: 1fr; gap: 0; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metrics div:nth-child(3) { border-inline-start: 0; }
+  .metrics div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .filters { grid-template-columns: 1fr; }
+}
+</style>
+<script src="/theme-init.js"></script><link rel="stylesheet" href="/demos/portfolio-theme.css"></head>
+<body><a class="portfolio-return" href="/work/buying-signal-engine/">← Back to the project</a><main>
+  <header class="intro">
+    <p class="context"><a href="https://north.cloud/">North.cloud</a> / Live discovery / <time datetime="2026-12-07">2026-12-07</time></p>
+    <h1>Buying Signal Intelligence</h1>
+    <p>Organizations with a current need to account for cloud or AI spend, prompted by a migration, a new FinOps mandate, a cost change, or a procurement milestone.</p>
+  </header>
+  <dl class="metrics"><div><dt>Worth approaching</dt><dd>11</dd></div><div><dt>Investigate further</dt><dd>8</dd></div><div><dt>Dismissed</dt><dd>11</dd></div><div><dt>Follow-ups due</dt><dd>0</dd></div></dl>
+  <details class="coverage">
+    <summary>Research coverage · 2 runs</summary>
+    <ul><li><strong>2026-12-07 · Discovery</strong>
+                         <p>Organizations with a current need to account for cloud or AI spend, prompted by a migration, a new FinOps mandate, a cost change, or a procurement milestone.</p><p>Hiring. Searched September through December 7 public ATS and careers pages by FinOps leadership, engineering and analyst titles, cloud economics and infrastructure finance, cloud spend allocation, AI token economics, and commitment management. Used Greenhouse, Ashby, SmartRecruiters, Workday, Lever, iCIMS, Oracle, employer career sites, and FinOps industry listings for discovery. Checked employer-board original dates or employer-published dates where recoverable, including public Ashby feeds and Firecrawl ATS date fields, and discounted late syndication dates and older results such as Syllo. Checked North&#x27;s public customer references and looked for named incumbent platforms, internal workflows, and cloud economics. Excluded generic platform roles, pure consulting roles, weak dated results, and other accounts that lacked a material new opportunity signal. Provider spend, incumbent scope, and active commercial evaluation are generally private.
+
+Engineering. Searched September through December 7, 2026 using variants for AWS, Google Cloud and Azure migrations, consolidation, workload modernization, cost allocation, chargebacks and commitments. Checked buyer engineering and company sites, including Japanese-language engineering posts, plus AWS, Google Cloud, Microsoft, CNCF and technical partner publications. Verified North.cloud&#x27;s supported providers and checked its published customer stories and account-specific matches. First-party sources showed current cost work at STMN and kickflow. HealthEdge&#x27;s remaining spend by provider and current FinOps tooling remain unclear. GlobalFoundries, BMW and DO &amp; CO have documented solutions for the cost workflows at issue. ANZ and Cognizant OrderServ had material technical changes, but the reviewed publications did not show an active gap in cost allocation or commitment management. Other results were anonymous, outside the preferred window, product announcements, or already completed cases with no visible remaining cost work. Public sources do not establish private tooling, contract terms or buying intent.
+
+Disclosures. Searched SEC EDGAR, issuer investor sites, company engineering and trust materials across fiscal margin changes, public-cloud migrations, AWS/GCP/Azure commitments and expiring agreements, model rollout economics, fintech, developer platforms, cybersecurity, digital media, learning, and enterprise SaaS. Opened primary filings and searched named candidates for incumbents or in-house tooling. Reviewed but did not advance Guidewire, SentinelOne, Pinterest, Zoom, and Dropbox because their public materials did not prove a comparably distinct uncovered spend workflow, an addressable provider change, or a timely reason to approach. Public disclosures cannot establish buying interest, access terms, or complete vendor usage. An independent incumbent check found Blackbaud&#x27;s ApptioOne and Cloudability roadmap and reversed its initial outreach recommendation.
+
+Procurement. Public procurement lane checked cloud financial management requests for information, multi-cloud platform tenders, and incumbent awards in UK and US public-sector portals. One live buyer notice matched North&#x27;s current offering. Iowa State&#x27;s platform RFP had already passed its submission deadline, and the original attachment page required portal login. A DEFRA Cloudability award surfaced on award indexes and was excluded from outreach; supplier records did not establish an opening. A separate look at AI vendors&#x27; launches and model-routing docs mainly surfaced their own technical cost controls, without clear buyer-side tooling evaluation.</p></li><li><strong>2026-12-07 · Discovery</strong>
+                         <p>Cloud-dependent software and internet infrastructure companies with a current reason to change how they allocate public-cloud spend, explain unit costs, or manage commitments across AWS, Azure, and GCP.</p><p>Started with North&#x27;s product and customer pages and searched recent public hiring, earnings, filings, and engineering disclosures without a supplied account list. Opened employer postings and investor disclosures, checked public North customer references and existing FinOps practices or cloud economics, and looked at Supabase and Entain as additional hiring leads. Public sources leave spend by provider, current FinOps tooling, and purchase budgets largely unconfirmed.</p></li></ul>
+  </details>
+  <div class="filters">
+    <div><label for="search">Search accounts</label><input id="search" type="search" placeholder="Company or business change"></div>
+    <div><label for="status">Decision</label><select id="status"><option value="">All decisions</option><option value="recommend">Worth approaching</option><option value="investigate">Investigate further</option><option value="dismissed">Dismissed</option></select></div>
+  </div>
+  <p id="result-count" class="count" role="status">30 accounts</p>
+  <div class="feed">
+      <article class="opportunity" data-status="recommend" data-search="aci worldwide aciworldwide.com aci is hiring two adjacent leaders to define and operate finops and platform guardrails across its azure-first and aws estate. the cloud finops role will establish cost per transaction and evaluate third-party tooling.">
+        <header class="account">
+          <div><h2>ACI Worldwide</h2><p>aciworldwide.com</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>ACI is hiring two adjacent leaders to define and operate FinOps and platform guardrails across its Azure-first and AWS estate. The Cloud FinOps role will establish cost per transaction and evaluate third-party tooling.</p>
+        <h3>Decision</h3><p>The November requisitions show where tooling evaluation and the design of the cost model sit. A focused conversation about Azure and AWS allocation by transaction or product fits that mandate. ACI&#x27;s Microsoft relationship and the role&#x27;s examples of cost tools make current tooling and contract scope material questions.</p>
+        <small>Assessed 2026-12-07</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North&#x27;s Coststreams can allocate eligible Azure and AWS costs to products or teams and use transaction volumes supplied by ACI to report cloud cost per transaction. Start with a single product and its public-cloud billing and transaction data.</p></section>
+          <section><h3>Conversation angle</h3><p>As you define cost per transaction, where is allocating shared Azure and AWS spend across products still manual or hard to reconcile?</p>
+            <small>Cloud FinOps leadership · Cloud Platform Engineering · Infrastructure Finance</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Which existing native or third-party tools already cover both clouds and the proposed cost-per-transaction metric?</li><li>Is tooling evaluation underway, and what billing and transaction data can be shared with a third-party platform?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The November requisitions show where tooling evaluation and the design of the cost model sit. A focused conversation about Azure and AWS allocation by transaction or product fits that mandate. ACI&#x27;s Microsoft relationship and the role&#x27;s examples of cost tools make current tooling and contract scope material questions.</p>
+          <small><a href="#event-aci-cloud-finops-director-requisition-2026-11-20">ACI Worldwide publishes a Cloud FinOps director requisition</a> · <a href="#event-aci-cloud-platform-leadership-requisition-2026-11-20">ACI Worldwide publishes a Head of Cloud Platform Engineering requisition</a></small>
+          <small>Counterevidence · <a href="#event-aci-microsoft-azure-collaboration-2019-11-19">ACI Worldwide announces strategic collaboration with Microsoft Azure</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-aci-cloud-finops-director-requisition-2026-11-20">
+      <time datetime="2026-11-20">2026-11-20</time>
+      <div><strong>ACI Worldwide publishes a Cloud FinOps director requisition</strong><ul><li>
+          <p>The role will build and mature FinOps for an Azure-primary and AWS-secondary estate. Its mandate includes evaluating third-party cloud cost platforms, establishing cost per transaction, customer and product, and working with Finance and Procurement on cloud commitments and renewals. The same posting lists Cloudability, CloudHealth, and Azure Cost Management as examples of useful experience.</p>
+          <a href="https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20445">ACI Worldwide Careers — Dir Cloud FinOps, requisition 20445</a>
+          <small>Published 2026-11-20 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-aci-cloud-platform-leadership-requisition-2026-11-20">
+      <time datetime="2026-11-20">2026-11-20</time>
+      <div><strong>ACI Worldwide publishes a Head of Cloud Platform Engineering requisition</strong><ul><li>
+          <p>The platform leader will own tooling and guardrails for teams deploying on Azure, AWS, and ACI data centers, with predictable cost as an objective and Cloud FinOps among the partner functions.</p>
+          <a href="https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20443">ACI Worldwide Careers — Head of Cloud Platform Engineering, requisition 20443</a>
+          <small>Published 2026-11-20 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-aci-microsoft-azure-collaboration-2019-11-19">
+      <time datetime="2019-11-19">2019-11-19</time>
+      <div><strong>ACI Worldwide announces strategic collaboration with Microsoft Azure</strong><ul><li>
+          <p>ACI announced a strategic Microsoft collaboration in November 2019 to support payments technology deployed in the public cloud.</p>
+          <a href="https://investor.aciworldwide.com/news-releases/news-release-details/aci-worldwide-deliver-universal-payments-technology-microsoft">ACI Worldwide to Deliver Universal Payments Technology Via Microsoft Azure</a>
+          <small>Published 2019-11-19 · Researched 2026-12-07</small>
+        </li><li>
+          <p>ACI says it takes an Azure-first approach for its own managed services and hosts key customer solutions on ACI-owned Azure subscriptions. The partner page describes an established relationship and leaves ACI&#x27;s FinOps software and commercial terms unspecified.</p>
+          <a href="https://www.aciworldwide.com/about-aci/partners/microsoft">ACI and Microsoft</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="broadridge broadridge.com broadridge reports that its aws resale agreement through presidio expires on december 31, with no minimum purchase commitment remaining as of september 30.">
+        <header class="account">
+          <div><h2>Broadridge</h2><p>broadridge.com</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>Broadridge reports that its AWS resale agreement through Presidio expires on December 31, with no minimum purchase commitment remaining as of September 30.</p>
+        <h3>Decision</h3><p>The confirmed near-term AWS contract milestone supports an exploratory question about baselining eligible public-cloud usage before or after the transition. It gives no evidence that a replacement is being evaluated or that the commercial decision remains open. Scope the conversation to public AWS usage and check reseller access and existing tools first.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North.cloud can help establish an AWS usage and cost baseline and model eligible usage patterns when the buyer can grant billing-data access. The enterprise reseller agreement and private-cloud obligations are outside this provisional fit.</p></section>
+          <section><h3>Conversation angle</h3><p>As the current AWS reseller term ends, how are you using the last year of AWS usage to check the new cost baseline and track it after December?</p>
+            <small>Technology Procurement · Cloud FinOps · Cloud Platform</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Has the next AWS agreement already been signed, and does it give Broadridge direct access to relevant billing exports?</li><li>Which AWS visibility and commitment services are included in the successor agreement or existing tools?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2026-12-22</h3>
+          <p>Has Broadridge disclosed a replacement or extension for the Presidio AWS agreement, and what proof exists that public-cloud baseline work remains open?</p><small>Check Broadridge investor relations and SEC filings, along with public Presidio partnership releases.</small>
+          <small>Disclosed expiration of the current AWS resale agreement on December 31, 2026.</small>
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The confirmed near-term AWS contract milestone supports an exploratory question about baselining eligible public-cloud usage before or after the transition. It gives no evidence that a replacement is being evaluated or that the commercial decision remains open. Scope the conversation to public AWS usage and check reseller access and existing tools first.</p>
+          <small><a href="#event-broadridge-aws-resale-expiry-disclosed-2026-11-03">Broadridge discloses December expiry of AWS resale agreement with Presidio</a></small>
+          <small>Counterevidence · <a href="#event-broadridge-private-cloud-contract-disclosed-2026-11-03">Broadridge separately discloses continuing managed private-cloud obligations</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-broadridge-aws-resale-expiry-disclosed-2026-11-03">
+      <time datetime="2026-11-03">2026-11-03</time>
+      <div><strong>Broadridge discloses December expiry of AWS resale agreement with Presidio</strong><ul><li>
+          <p>The filing says Broadridge&#x27;s AWS cloud resale agreement through Presidio expires December 31, 2026 and that no minimum purchase commitment remained as of September 30. AWS services under that agreement support its distributed products and platforms.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1383312/000162828026069260/br-20260930.htm">Broadridge Form 10-Q for the quarter ended September 30, 2026</a>
+          <small>Published 2026-11-03 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-broadridge-private-cloud-contract-disclosed-2026-11-03">
+      <time datetime="2026-11-03">2026-11-03</time>
+      <div><strong>Broadridge separately discloses continuing managed private-cloud obligations</strong><ul><li>
+          <p>Broadridge&#x27;s Kyndryl agreement for private cloud has a separate term through March 2030. It is distinct from public AWS capacity procured through Presidio.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1383312/000162828026069260/R25.htm">Broadridge commitments and contingencies: private and public cloud contracts</a>
+          <small>Published 2026-11-03 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="daylight security daylight.ai daylight advertised its first finops owner to establish team and customer showback for an aws and kubernetes estate. it subsequently raised $80 million to support expansion and further platform development.">
+        <header class="account">
+          <div><h2>Daylight Security</h2><p>daylight.ai</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>Daylight advertised its first FinOps owner to establish team and customer showback for an AWS and Kubernetes estate. It subsequently raised $80 million to support expansion and further platform development.</p>
+        <h3>Decision</h3><p>There is a defined reporting workflow to build during a period of growth. Its existing engineering stack can help operate and optimize infrastructure, and the role still expressly calls for a finance-facing cost allocation layer.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North&#x27;s AWS cost allocation can support a first showback view organized around teams and customer environments. Start with one well-understood shared EKS workload and verify which billing and usage data can be tied to customer consumption.</p></section>
+          <section><h3>Conversation angle</h3><p>As you set up the first customer and team showback, which shared EKS or data costs are hardest to assign to the customers using them?</p>
+            <small>Infrastructure Engineering · Production Engineering · Finance</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Which team or customer allocation views already exist in the observability or billing stack?</li><li>Who owns the first FinOps deliverables while the role is open?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>There is a defined reporting workflow to build during a period of growth. Its existing engineering stack can help operate and optimize infrastructure, and the role still expressly calls for a finance-facing cost allocation layer.</p>
+          <small><a href="#event-daylight-first-finops-engineer-2026-09-22">Daylight opens its first dedicated FinOps position</a> · <a href="#event-daylight-series-b-platform-expansion-2026-11-10">Daylight raises $80 million and plans to accelerate platform development</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-daylight-series-b-platform-expansion-2026-11-10">
+      <time datetime="2026-11-10">2026-11-10</time>
+      <div><strong>Daylight raises $80 million and plans to accelerate platform development</strong><ul><li>
+          <p>Daylight announced an $80 million Series B and said funding will support expansion in the United States and faster development of its platform.</p>
+          <a href="https://daylight.ai/blog/as-ai-threats-surge-daylight-raises-80m-led-by-goldman-sachs-alternatives">Daylight — Series B announcement</a>
+          <small>Published 2026-11-10 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-daylight-first-finops-engineer-2026-09-22">
+      <time datetime="2026-09-22">2026-09-22</time>
+      <div><strong>Daylight opens its first dedicated FinOps position</strong><ul><li>
+          <p>The employer&#x27;s Greenhouse board dates this role to September 22 and listed it on December 7. Daylight says this will be its first dedicated FinOps owner. The role will set up cost allocation standards, showback by team and customer, budgets, anomalies, and dashboards across AWS, Kubernetes, and data and observability systems. The posting identifies Terraform, ArgoCD, EKS and Karpenter as existing infrastructure tooling.</p>
+          <a href="https://job-boards.greenhouse.io/daylightsecurity/jobs/4409284009">Daylight Security — Cloud FinOps Engineer</a>
+          <small>Published 2026-09-22 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="digital health and care wales dhcw.nhs.wales the nhs wales digital authority has opened market engagement for a cloud and ai cost-management platform. the questionnaire is due 11 december and the buyer operates both azure and google cloud.">
+        <header class="account">
+          <div><h2>Digital Health and Care Wales</h2><p>dhcw.nhs.wales</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>The NHS Wales digital authority has opened market engagement for a cloud and AI cost-management platform. The questionnaire is due 11 December and the buyer operates both Azure and Google Cloud.</p>
+        <h3>Decision</h3><p>The buyer is actively inviting supplier input on the exact problem North addresses. Its internal audit shows that it already has dashboards and allocation processes, so the relevant conversation is what a platform must add as migrations scale. The engagement is preliminary and the buyer has specified the eTenderWales channel.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North can bring eligible Azure and Google Cloud billing into one allocation view, with budget and reporting by business unit. Confirm the required cloud, AI, data residency and supplier requirements in the questionnaire.</p></section>
+          <section><h3>Conversation angle</h3><p>Which Azure and Google Cloud cost-allocation and AI spend requirements need to improve beyond your current reporting as the migration scales?</p>
+            <small>Cloud finance and FinOps · Cloud Transition Programme · Procurement via eTenderWales PQQ_33960</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>What supplier eligibility, data residency, or integration requirements are set out in the detailed questionnaire?</li><li>Which current dashboards or native tools should any proposed platform complement?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2026-12-10</h3>
+          <p>Is PQQ_33960 still open on the stated terms, and are any eligibility or submission amendments public?</p><small>Check The official Sell2Wales P992 notice and eTenderWales questionnaire listing.</small>
+          <small>Published supplier engagement deadline on 11 December 2026.</small>
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The buyer is actively inviting supplier input on the exact problem North addresses. Its internal audit shows that it already has dashboards and allocation processes, so the relevant conversation is what a platform must add as migrations scale. The engagement is preliminary and the buyer has specified the eTenderWales channel.</p>
+          <small><a href="#event-dhcw-cloud-finops-market-engagement-2026-11-26">DHCW opens supplier engagement on cloud and AI cost management</a> · <a href="#event-dhcw-cloud-transition-audit-2026-09-28">DHCW signs off on findings from its Azure and GCP cloud transition audit</a></small>
+          <small>Counterevidence · <a href="#event-dhcw-cloud-transition-audit-2026-09-28">DHCW signs off on findings from its Azure and GCP cloud transition audit</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-dhcw-cloud-finops-market-engagement-2026-11-26">
+      <time datetime="2026-11-26">2026-11-26</time>
+      <div><strong>DHCW opens supplier engagement on cloud and AI cost management</strong><ul><li>
+          <p>Digital Health and Care Wales published a preliminary market engagement notice for a platform covering financial visibility, governance, and optimisation across cloud and AI services. It directs suppliers to questionnaire PQQ_33960 and lists 11 December 2026 as the deadline. A possible tender publication on 28 January 2027 is an estimate.</p>
+          <a href="https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=NOV681939">Sell2Wales — Cloud Financial Management, AI Cost Management and Optimisation Platform</a>
+          <small>Published 2026-11-26 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-dhcw-cloud-transition-audit-2026-09-28">
+      <time datetime="2026-09-28">2026-09-28</time>
+      <div><strong>DHCW signs off on findings from its Azure and GCP cloud transition audit</strong><ul><li>
+          <p>The report signed off on 28 September and presented to the October audit committee says the Azure landing zone went live in June, GCP already supports the National Data Resource, and more GCP migrations were planned for the 2027–28 wave. DHCW had developed financial controls including consumption dashboards, cost allocation and anomaly detection. With migration only beginning during fieldwork, the auditors had limited evidence of how those controls worked at scale.</p>
+          <a href="https://dhcw.nhs.wales/files/corporate-governance-files/audit-and-assurance-6th-october-2026/4-2iii-dhc-2627-12-final-cloud-transition-internal-audit-report-pdf/#page=7">DHCW — Cloud Transition Final Internal Audit Report</a>
+          <small>Published 2026-10-06 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="egain egain.com egain&#x27;s legacy hosting costs stayed largely fixed as legacy revenue declined, while the company just expanded its own aws-hosted ai knowledge hub.">
+        <header class="account">
+          <div><h2>eGain</h2><p>egain.com</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>eGain&#x27;s legacy hosting costs stayed largely fixed as legacy revenue declined, while the company just expanded its own AWS-hosted AI Knowledge Hub.</p>
+        <h3>Decision</h3><p>The timing creates a specific question about mapping AWS costs to legacy and new services, especially where older minimums or idle capacity could obscure the economics of the new product. The AWS announcements confirm the eGain-hosted footprint only. AWS inference billed to eGain customers falls outside this conversation.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North.cloud can report eligible AWS costs by workload and identify which parts of eGain&#x27;s own AWS spend respond to changes in usage or commitment coverage.</p></section>
+          <section><h3>Conversation angle</h3><p>How are you attributing your own AWS bill between the new Knowledge Hub workloads and legacy services as those product lines shift in opposite directions?</p>
+            <small>Cloud Operations · Finance · Platform Engineering</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>What portion of older hosting costs is contractually fixed or incurred outside AWS?</li><li>How does eGain currently allocate its own AWS hosting costs between its legacy products and the AI Knowledge Hub?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The timing creates a specific question about mapping AWS costs to legacy and new services, especially where older minimums or idle capacity could obscure the economics of the new product. The AWS announcements confirm the eGain-hosted footprint only. AWS inference billed to eGain customers falls outside this conversation.</p>
+          <small><a href="#event-egain-fixed-cloud-cost-margin-2026-11-13">eGain reports higher cloud costs and fixed hosting pressure on SaaS margins</a> · <a href="#event-egain-aws-hosted-knowledge-expansion-2026-11-30">eGain expands its AWS-hosted AI Knowledge Hub integration</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-egain-aws-hosted-knowledge-expansion-2026-11-30">
+      <time datetime="2026-11-30">2026-11-30</time>
+      <div><strong>eGain expands its AWS-hosted AI Knowledge Hub integration</strong><ul><li>
+          <p>eGain says its Knowledge Hub and hosted MCP server operate on AWS. The hosted server is available to its customers and now connects to Amazon Quick and can be used by agents on Amazon Bedrock.</p>
+          <a href="https://www.egain.com/company/news/press-releases/egain-brings-trusted-knowledge-to-amazon-quick-and-amazon-bedrock/">eGain brings its AI Knowledge Hub to Amazon Quick and Amazon Bedrock</a>
+          <small>Published 2026-11-30 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-egain-fixed-cloud-cost-margin-2026-11-13">
+      <time datetime="2026-11-13">2026-11-13</time>
+      <div><strong>eGain reports higher cloud costs and fixed hosting pressure on SaaS margins</strong><ul><li>
+          <p>In the September quarter eGain reported a $284,000 year-over-year increase in cloud computing costs and said largely fixed cloud hosting costs did not fall with legacy SaaS revenue, contributing to lower SaaS gross margin. AI customer SaaS growth partly offset lower legacy revenue.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1066194/000110465926127101/egan-20260930x10q.htm">eGain Form 10-Q for the quarter ended September 30, 2026</a>
+          <small>Published 2026-11-13 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="glassbox glassbox.com glassbox assigned a vp finance report to measure aws and azure cost per hosted customer and session and use it in deal, renewal, and margin decisions.">
+        <header class="account">
+          <div><h2>Glassbox</h2><p>glassbox.com</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>Glassbox assigned a VP Finance report to measure AWS and Azure cost per hosted customer and session and use it in deal, renewal, and margin decisions.</p>
+        <h3>Decision</h3><p>The December 1 mandate specifies both the cost drivers and the commercial decisions they must inform. The Anodot acquisition makes cost-alert coverage worth clarifying before discussing that part of the workflow.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North&#x27;s Coststreams can allocate eligible AWS and Azure costs to customer environments and combine them with customer or session counts supplied by Glassbox. This would give Finance and Engineering a common cloud-cost input for account-margin reviews.</p></section>
+          <section><h3>Conversation angle</h3><p>Which shared AWS and Azure costs are hardest to assign to a hosted customer when Finance reviews cloud margin ahead of renewal?</p>
+            <small>VP Finance · FinOps Lead · Engineering leadership</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Which hosted customer costs are already mapped in BI or native tools, and where does the model still rely on manual allocation?</li><li>Does any technology from Anodot currently support internal cloud spend reporting or alerting?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The December 1 mandate specifies both the cost drivers and the commercial decisions they must inform. The Anodot acquisition makes cost-alert coverage worth clarifying before discussing that part of the workflow.</p>
+          <small><a href="#event-glassbox-finops-lead-2026-12-01">Glassbox advertises a FinOps lead to own customer cloud unit costs</a> · <a href="#event-glassbox-microsoft-ai-cloud-partnership-2026-09-03">Glassbox announces certification in the Microsoft AI Cloud Partner Program</a></small>
+          <small>Counterevidence · <a href="#event-glassbox-acquires-anodot-2025-11-04">Glassbox acquires Anodot&#x27;s anomaly-detection capabilities</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-glassbox-finops-lead-2026-12-01">
+      <time datetime="2026-12-01">2026-12-01</time>
+      <div><strong>Glassbox advertises a FinOps lead to own customer cloud unit costs</strong><ul><li>
+          <p>The Greenhouse employer record gives December 1 as the original publication date. The role owns AWS and Azure cost by customer, session and environment, cloud margin, showback, AI token unit costs, and the sizing and tracking of hyperscaler commitments and credits. It reports to the VP of Finance.</p>
+          <a href="https://www.glassbox.com/careers/roles/?gh_jid=5055887101">Glassbox Careers — FinOps Lead</a>
+          <small>Published 2026-12-01 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-glassbox-microsoft-ai-cloud-partnership-2026-09-03">
+      <time datetime="2026-09-03">2026-09-03</time>
+      <div><strong>Glassbox announces certification in the Microsoft AI Cloud Partner Program</strong><ul><li>
+          <p>Glassbox lists both AWS and Microsoft Azure for cloud hosting and describes multi-tenant and dedicated SaaS deployment options.</p>
+          <a href="https://trust.glassbox.com/">Glassbox Trust Center</a>
+          <small>Researched 2026-12-07</small>
+        </li><li>
+          <p>The September 3-datelined announcement, posted September 9 on the corporate news page, confirms its partnership and that the Glassbox Insights Assistant runs on Azure OpenAI Service.</p>
+          <a href="https://www.glassbox.com/news/glassbox-microsoft-solutions-partner-financial-services-ai/">Glassbox — Microsoft AI Cloud Partner Program designation</a>
+          <small>Published 2026-09-09 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-glassbox-acquires-anodot-2025-11-04">
+      <time datetime="2025-11-04">2025-11-04</time>
+      <div><strong>Glassbox acquires Anodot&#x27;s anomaly-detection capabilities</strong><ul><li>
+          <p>Glassbox announced the acquisition and described plans to embed Anodot&#x27;s anomaly engine in its customer-facing digital experience product. The announcement leaves internal cloud-cost use unspecified.</p>
+          <a href="https://www.glassbox.com/news/glassbox-anodot-acquisition/">Glassbox — Acquisition of Anodot</a>
+          <small>Published 2025-11-04 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="kickflow kickflow.co.jp kickflow cut production over to google cloud and said it deliberately oversized resources during the move. it plans to optimize them based on actual usage.">
+        <header class="account">
+          <div><h2>kickflow</h2><p>kickflow.co.jp</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>kickflow cut production over to Google Cloud and said it deliberately oversized resources during the move. It plans to optimize them based on actual usage.</p>
+        <h3>Decision</h3><p>The production cutover created real usage data, and kickflow explicitly identified usage-based optimization as remaining work. A first conversation can establish whether existing Google Cloud reports already cover it and whether the spend justifies a dedicated tool.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North.cloud could help kickflow see which Google Cloud resources drive recurring spend and prioritize where to reduce the capacity provisioned for the cutover using usage and cost data.</p></section>
+          <section><h3>Conversation angle</h3><p>Which of the resources you sized generously for the cutover can you already rightsize from production usage, and where is the cost data still hard to use?</p>
+            <small>Engineering leadership · Platform engineering</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Has kickflow already completed rightsizing since October 30?</li><li>How much Google Cloud spend and optimization work remain, and which reporting or recommendations already handle them?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The production cutover created real usage data, and kickflow explicitly identified usage-based optimization as remaining work. A first conversation can establish whether existing Google Cloud reports already cover it and whether the spend justifies a dedicated tool.</p>
+          <small><a href="#event-kickflow-gcp-production-cutover-2026-10-12">kickflow moves production to Google Cloud and plans usage-based optimization</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-kickflow-gcp-production-cutover-2026-10-12">
+      <time datetime="2026-10-12">2026-10-12</time>
+      <div><strong>kickflow moves production to Google Cloud and plans usage-based optimization</strong><ul><li>
+          <p>kickflow cut its production environment over from Heroku to Google Cloud on October 12. Its October 30 engineering article says it sized Google Cloud resources generously for the move and plans to optimize them using actual usage. The platform uses Google Cloud managed services including Cloud Run, and the team had no dedicated infrastructure specialist.</p>
+          <a href="https://tech.kickflow.co.jp/entry/heroku-to-google-cloud">kickflow engineering account of its Heroku-to-Google Cloud migration</a>
+          <small>Published 2026-10-30 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="matrixcare matrixcare.com matrixcare is hiring a manager to establish how engineering and finance allocate cloud costs to products, customers, and teams and assess the value of tooling partners.">
+        <header class="account">
+          <div><h2>MatrixCare</h2><p>matrixcare.com</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>MatrixCare is hiring a manager to establish how Engineering and Finance allocate cloud costs to products, customers, and teams and assess the value of tooling partners.</p>
+        <h3>Decision</h3><p>The November 30 mandate explicitly includes building cost ownership and evaluating tooling relationships. Existing financial management tooling and covered accounts determine the scope of a first conversation.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North&#x27;s Coststreams can allocate cloud expenses from eligible Azure subscriptions to product or customer reporting slices and calculate unit-cost metrics with volumes supplied by MatrixCare.</p></section>
+          <section><h3>Conversation angle</h3><p>Which product or customer costs are still difficult to reconcile in your first Azure showback model, and what does Finance use to review them today?</p>
+            <small>FinOps management · Cloud Engineering · Product Finance</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Which clouds and product environments will enter the first allocation model?</li><li>Which native tools, BI reporting, or FinOps partners currently support Azure costs, chargeback, and customer profitability?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The November 30 mandate explicitly includes building cost ownership and evaluating tooling relationships. Existing financial management tooling and covered accounts determine the scope of a first conversation.</p>
+          <small><a href="#event-matrixcare-finops-manager-2026-11-30">MatrixCare opens a manager role to establish cloud financial governance</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-matrixcare-finops-manager-2026-11-30">
+      <time datetime="2026-11-30">2026-11-30</time>
+      <div><strong>MatrixCare opens a manager role to establish cloud financial governance</strong><ul><li>
+          <p>The November 30 posting asks the manager to lead showback or chargeback, define dashboards and unit costs, and evaluate tooling partner service value and commercial terms. Trusted cost data, clear ownership and better reporting in the first six to twelve months are explicit success measures.</p>
+          <a href="https://matrixcarejobs.agscandidateconnection.com/job/cloud-financial-operations-finops-manager-in-remote-us-7307124">MatrixCare Careers — Cloud Financial Operations (FinOps) Manager</a>
+          <small>Published 2026-11-30 · Researched 2026-12-07</small>
+        </li><li>
+          <p>MatrixCare&#x27;s product material identifies Microsoft Azure and Power BI as platforms behind its private-duty analytics product. This confirms a product-specific Azure footprint, without measuring the wider estate.</p>
+          <a href="https://www.matrixcare.com/wp-content/uploads/2023/05/PrivateDuty-AnalyticsDatasheet-fnl.pdf">MatrixCare — Private Duty Analytics</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="redwood software redwood.com redwood is adding finops ownership to close aws allocation gaps across products while rolling out new ai features in runmyjobs.">
+        <header class="account">
+          <div><h2>Redwood Software</h2><p>redwood.com</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>Redwood is adding FinOps ownership to close AWS allocation gaps across products while rolling out new AI features in RunMyJobs.</p>
+        <h3>Decision</h3><p>The employer calls out gaps that prevent accurate product-cost reporting and asks the new lead to build the attribution infrastructure. Native AWS tooling is already in scope, so the relevant comparison is where shared costs still need additional attribution.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North&#x27;s Coststreams can layer shared AWS cost allocations onto existing billing data and organize the results by product or the business metrics that Redwood provides.</p></section>
+          <section><h3>Conversation angle</h3><p>Which shared AWS costs still sit outside your product attribution model, and how are you planning to assign them as RunMyJobs adds AI features?</p>
+            <small>FinOps · Cloud Engineering · Product Finance</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Which product and feature costs are still unallocated after using AWS billing data and current BI tooling?</li><li>Has the reporting architecture already been selected while the role has been open?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The employer calls out gaps that prevent accurate product-cost reporting and asks the new lead to build the attribution infrastructure. Native AWS tooling is already in scope, so the relevant comparison is where shared costs still need additional attribution.</p>
+          <small><a href="#event-redwood-finops-lead-2026-09-23">Redwood opens a FinOps lead role to close product attribution gaps</a> · <a href="#event-redwood-runmyjobs-ai-release-2026-10-21">Redwood announces new agentic capabilities in RunMyJobs</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-redwood-runmyjobs-ai-release-2026-10-21">
+      <time datetime="2026-10-21">2026-10-21</time>
+      <div><strong>Redwood announces new agentic capabilities in RunMyJobs</strong><ul><li>
+          <p>Redwood announced four agentic AI capabilities and updates to AWS connectors in RunMyJobs 2026.4. The announcement describes product scope and gives no cloud-spend figures.</p>
+          <a href="https://www.redwood.com/article/product-pulse-ai-capabilities-aws-updates/">Redwood — RunMyJobs 2026.4 release</a>
+          <small>Published 2026-10-21 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-redwood-finops-lead-2026-09-23">
+      <time datetime="2026-09-23">2026-09-23</time>
+      <div><strong>Redwood opens a FinOps lead role to close product attribution gaps</strong><ul><li>
+          <p>September 23 is the original date in Redwood&#x27;s Greenhouse employer board. The hiring page remains open and describes cloud and AI expansion across products, gaps in accurate AWS cost allocation, and the goal of attributing cloud spend down to product and feature. It requires AWS Cost Explorer and lists CUDOS dashboards and third-party options as examples of experience.</p>
+          <a href="https://job-boards.greenhouse.io/redwoodsoftware/jobs/4412754009">Redwood Software — FinOps Lead</a>
+          <small>Published 2026-09-23 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="sprinklr sprinklr.com sprinklr reported that third-party cloud, network, data and ai costs compressed subscription gross margin while it runs production on three public clouds.">
+        <header class="account">
+          <div><h2>Sprinklr</h2><p>sprinklr.com</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>Sprinklr reported that third-party cloud, network, data and AI costs compressed subscription gross margin while it runs production on three public clouds.</p>
+        <h3>Decision</h3><p>A December disclosure identifies an operating-cost issue and Sprinklr has a provider estate North can connect to. An exploratory conversation about allocating eligible cloud costs by environment or product can test where provider-specific reporting makes it difficult to explain cost changes. The combined filing category limits any estimate of addressable spend.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North.cloud can consolidate eligible AWS, Azure, and GCP billing and track allocation by product or environment to help isolate drivers such as usage and effective price.</p></section>
+          <section><h3>Conversation angle</h3><p>When hosting rates or AI usage shift, how do you explain which products and regions drove the change across AWS, Azure, and Google Cloud?</p>
+            <small>Cloud FinOps · Infrastructure Finance · Cloud Platform</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>How much of the combined increase is public-cloud spend North.cloud could cover?</li><li>Which current tools and internal reports already allocate those provider costs across products and regions?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>A December disclosure identifies an operating-cost issue and Sprinklr has a provider estate North can connect to. An exploratory conversation about allocating eligible cloud costs by environment or product can test where provider-specific reporting makes it difficult to explain cost changes. The combined filing category limits any estimate of addressable spend.</p>
+          <small><a href="#event-sprinklr-hosting-data-ai-margin-2026-12-03">Sprinklr reports rising cloud, data and AI costs alongside lower subscription margin</a> · <a href="#event-sprinklr-multicloud-and-azure-model-footprint-reviewed-2026-12-07">Sprinklr documents its multi-cloud estate and Azure OpenAI deployments</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-sprinklr-multicloud-and-azure-model-footprint-reviewed-2026-12-07">
+      <time datetime="2026-12-07">2026-12-07</time>
+      <div><strong>Sprinklr documents its multi-cloud estate and Azure OpenAI deployments</strong><ul><li>
+          <p>Sprinklr explains that one environment can use multiple Azure resources and deployment configurations for the same model, with geographic boundaries also affecting deployment choices.</p>
+          <a href="https://www.sprinklr.com/help/articles/azure-openai-deployments/azure-openai-deployments/6acf363d5b117c820e02052e">Sprinklr Help Center: Azure OpenAI deployments</a>
+          <small>Researched 2026-12-07</small>
+        </li><li>
+          <p>Sprinklr says its production environments run on AWS, Microsoft and Google cloud infrastructure.</p>
+          <a href="https://www.sprinklr.com/trust/">Sprinklr Trust Center</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-sprinklr-hosting-data-ai-margin-2026-12-03">
+      <time datetime="2026-12-03">2026-12-03</time>
+      <div><strong>Sprinklr reports rising cloud, data and AI costs alongside lower subscription margin</strong><ul><li>
+          <p>Sprinklr attributed $14.9 million of the year-over-year increase in nine-month subscription cost to a combined category of third-party cloud hosting, network infrastructure, data, and AI. It cited higher customer demand and provider rates, and said subscription gross margin fell by three percentage points. The filing does not break out public-cloud spending from the other categories.</p>
+          <a href="https://investors.sprinklr.com/financial-information/all-sec-filings/content/0001569345-26-000051/cxm-20261031.htm">Sprinklr Form 10-Q for the quarter ended October 31, 2026</a>
+          <small>Published 2026-12-03 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="recommend" data-search="stmn stmn.co.jp stmn moved its highest-cost tunag workload to google cloud, kept supporting services on aws, and says it still needs to evaluate the resulting cloud costs.">
+        <header class="account">
+          <div><h2>STMN</h2><p>stmn.co.jp</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>STMN moved its highest-cost TUNAG workload to Google Cloud, kept supporting services on AWS, and says it still needs to evaluate the resulting cloud costs.</p>
+        <h3>Decision</h3><p>The production move changed the cost base for TUNAG, with some services still on AWS. STMN already reports early savings, and Google Cloud helped with usage planning and the cutover. Ask whether STMN has an ongoing way to allocate costs across both providers and verify savings by workload.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North.cloud could attribute the new Cloud Run, Cloud SQL and storage costs alongside the AWS search, analytics and video-processing costs still supporting TUNAG, then compare the combined result against its AWS baseline.</p></section>
+          <section><h3>Conversation angle</h3><p>How are you comparing the new TUNAG cost on Google Cloud and the AWS services it still uses with the old AWS baseline?</p>
+            <small>Platform engineering · Cloud cost management</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>Has STMN completed the cost evaluation since November 17?</li><li>What cost reporting, cloud discounts, and commitment planning already exist for the two providers?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Worth approaching</strong>
+          <p>The production move changed the cost base for TUNAG, with some services still on AWS. STMN already reports early savings, and Google Cloud helped with usage planning and the cutover. Ask whether STMN has an ongoing way to allocate costs across both providers and verify savings by workload.</p>
+          <small><a href="#event-stmn-tunag-gcp-production-cutover-2026-10-02">STMN cuts TUNAG production over to Google Cloud while retaining AWS services</a> · <a href="#event-stmn-cto-reports-postmigration-savings-2026-11-30">STMN&#x27;s CTO reports early savings and confirms residual AWS services</a></small>
+          <small>Counterevidence · <a href="#event-stmn-cto-reports-postmigration-savings-2026-11-30">STMN&#x27;s CTO reports early savings and confirms residual AWS services</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-stmn-cto-reports-postmigration-savings-2026-11-30">
+      <time datetime="2026-11-30">2026-11-30</time>
+      <div><strong>STMN&#x27;s CTO reports early savings and confirms residual AWS services</strong><ul><li>
+          <p>The CTO says lower running costs were the main reason for the migration and reports that it has already reduced cloud expense to some degree. He confirms that some services, such as QuickSight, stayed on AWS. The post gives no breakdown of savings by platform.</p>
+          <a href="https://note.com/takuya_stmn/n/n1ef2a34c74e5">STMN CTO — November 2026 retrospective</a>
+          <small>Published 2026-11-30 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-stmn-tunag-gcp-production-cutover-2026-10-02">
+      <time datetime="2026-10-02">2026-10-02</time>
+      <div><strong>STMN cuts TUNAG production over to Google Cloud while retaining AWS services</strong><ul><li>
+          <p>STMN says the core TUNAG workload, its largest cloud expense, switched production from AWS to Google Cloud on October 2. It moved video delivery later in October. Its November architecture still uses AWS for search, analytics and MediaConvert video transcoding alongside Google Cloud. Reducing cloud costs was a stated goal, and the team said evaluating costs was still ahead. Google Cloud helped with usage planning and migration workshops.</p>
+          <a href="https://tech.stmn.co.jp/entry/2026/11/17/100002">STMN engineering account of the TUNAG AWS-to-Google Cloud migration</a>
+          <small>Published 2026-11-17 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="entain entaingroup.com entain is expanding cost engineering across aws, gcp and azure and adding capacity to automate policy, rate coverage and investigations.">
+        <header class="account">
+          <div><h2>Entain</h2><p>entaingroup.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>Entain is expanding cost engineering across AWS, GCP and Azure and adding capacity to automate policy, rate coverage and investigations.</p>
+        <h3>Decision</h3><p>Native exports, Datadog and internal tooling are already part of the workflow. The growing GCP and Azure footprint makes a consolidated allocation or coverage gap credible if a workload migration or commitment review exposes one.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Which GCP or Azure work has landed, and does existing reporting already combine its service costs and discounts with AWS?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-01-19</h3>
+          <p>Has Entain disclosed a new cross-cloud cutover, measure of allocation coverage, or cloud commitment milestone?</p><small>Check Entain Technology announcements and its SmartRecruiters Cloud FinOps Engineering roles.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>Native exports, Datadog and internal tooling are already part of the workflow. The growing GCP and Azure footprint makes a consolidated allocation or coverage gap credible if a workload migration or commitment review exposes one.</p>
+          <small><a href="#event-entain-finops-platform-engineer-2026-11-24">Entain opens a role to expand FinOps engineering across a growing multi-cloud estate</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-entain-finops-platform-engineer-2026-11-24">
+      <time datetime="2026-11-24">2026-11-24</time>
+      <div><strong>Entain opens a role to expand FinOps engineering across a growing multi-cloud estate</strong><ul><li>
+          <p>The employer&#x27;s SmartRecruiters release date is November 24. Entain says its AWS-primary estate has growing GCP and Azure use. The existing FinOps Engineering team plans new cost controls and dashboards using Terraform, billing APIs and AWS organization policies, and will investigate AWS and Datadog cost drivers and manage commitment coverage.</p>
+          <a href="https://jobs.smartrecruiters.com/Entain/744000163424464-finops-platform-engineer">Entain — FinOps Platform Engineer</a>
+          <small>Published 2026-11-24 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="healthedge healthedge.com aws reports a major healthedge migration to aws from azure, google cloud and data centers. healthedge previously identified internal chargeback and legacy-versus-cloud cost comparisons as finops priorities.">
+        <header class="account">
+          <div><h2>HealthEdge</h2><p>healthedge.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>AWS reports a major HealthEdge migration to AWS from Azure, Google Cloud and data centers. HealthEdge previously identified internal chargeback and legacy-versus-cloud cost comparisons as FinOps priorities.</p>
+        <h3>Decision</h3><p>North.cloud could reconcile costs across providers and allocation owners during the transition if HealthEdge still has overlapping spend or incomplete chargeback reporting. AWS Transform supported the migration. The announcement gives no current view of remaining source-cloud spend, commitments or production cost reporting, and HealthEdge was already building a FinOps practice in 2025.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Does HealthEdge still have meaningful Azure or Google Cloud spend or commitments during its rollout?</li><li>Which part of legacy-to-AWS cost comparison or internal chargeback, if any, remains outside its current FinOps workflow?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-01-11</h3>
+          <p>Does a release or technical session show a remaining cross-provider cost or chargeback gap after the reported AWS migration milestone?</p><small>Check HealthEdge cloud migration updates and public HealthEdge/AWS re:Invent technical materials.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>North.cloud could reconcile costs across providers and allocation owners during the transition if HealthEdge still has overlapping spend or incomplete chargeback reporting. AWS Transform supported the migration. The announcement gives no current view of remaining source-cloud spend, commitments or production cost reporting, and HealthEdge was already building a FinOps practice in 2025.</p>
+          <small><a href="#event-healthedge-aws-consolidation-reported-2026-11-30">AWS reports HealthEdge migration from Azure, Google Cloud and four data centers</a> · <a href="#event-healthedge-finops-chargebacks-migration-2025-11-26">HealthEdge CTO describes FinOps priorities for the cloud migration</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-healthedge-aws-consolidation-reported-2026-11-30">
+      <time datetime="2026-11-30">2026-11-30</time>
+      <div><strong>AWS reports HealthEdge migration from Azure, Google Cloud and four data centers</strong><ul><li>
+          <p>AWS reports that HealthEdge used AWS Transform to move 8,700 servers, 1,600 databases, and thousands of cloud services from Azure, Google Cloud, and four data centers to AWS. The article does not specify what remains on the source providers or describe HealthEdge&#x27;s recurring cloud cost reporting.</p>
+          <a href="https://aws.amazon.com/blogs/migration-and-modernization/get-modern-stay-modern-with-aws-transform/">Get modern, stay modern with AWS Transform</a>
+          <small>Published 2026-11-30 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-healthedge-finops-chargebacks-migration-2025-11-26">
+      <time datetime="2025-11-26">2025-11-26</time>
+      <div><strong>HealthEdge CTO describes FinOps priorities for the cloud migration</strong><ul><li>
+          <p>HealthEdge CTO Robert Duffy describes applying FinOps to internal platform chargebacks during the company&#x27;s cloud migration and maintaining a comparison between legacy and new costs as data center spend declines.</p>
+          <a href="https://www.finops.org/insights/accelerate-enterprise-finops-adoption-include-ai-saas-data-center/">Accelerate Enterprise FinOps Adoption: Include AI, SaaS, and Data Centers from the Start</a>
+          <small>Researched 2026-12-07</small>
+        </li><li>
+          <p>In a November 26, 2025 interview, Duffy discusses incorporating internal billing, data centers and other technology spending into FinOps during HealthEdge&#x27;s major cloud migration.</p>
+          <a href="https://www.youtube.com/watch?v=9BxqqhXjxUI">FinOps Foundation interview with HealthEdge CTO Robert Duffy</a>
+          <small>Published 2025-11-26 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="human security humansecurity.com human is adding a finops analyst to reconcile how much infrastructure each product consumes and what the company effectively pays per unit, including enterprise discounts and commitments.">
+        <header class="account">
+          <div><h2>HUMAN Security</h2><p>humansecurity.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>HUMAN is adding a FinOps analyst to reconcile how much infrastructure each product consumes and what the company effectively pays per unit, including enterprise discounts and commitments.</p>
+        <h3>Decision</h3><p>North&#x27;s allocation and commitment reporting could fit parts of that workflow. The role assigns ownership and specifies the desired finance model. SRE already reports cloud costs, and a predecessor team had built its own attribution workflow. The current posting leaves open whether commitment tracking is handled internally, through a vendor, or still needs support.</p>
+        <small>Assessed 2026-12-07</small>
+        
+        <h3>Open questions</h3><ul><li>Which tools currently reconcile negotiated rates, credits, and commitments to provider invoices, and where does Finance still rely on hand-built models?</li><li>Is the team looking at outside commitment management tools as part of the role&#x27;s work?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-01-18</h3>
+          <p>Has HUMAN updated the role or published how it will run the invoice and commitment workflows, including any new tool evaluation?</p><small>Check HUMAN&#x27;s Ashby careers feed and Tech &amp; Engineering blog. Recheck the named requisition and any new FinOps or SRE listings for changes in the tooling mandate.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>North&#x27;s allocation and commitment reporting could fit parts of that workflow. The role assigns ownership and specifies the desired finance model. SRE already reports cloud costs, and a predecessor team had built its own attribution workflow. The current posting leaves open whether commitment tracking is handled internally, through a vendor, or still needs support.</p>
+          <small><a href="#event-human-platform-finops-analyst-requisition-2026-12-04">HUMAN opens a Senior Platform FinOps Analyst role</a> · <a href="#event-human-subprocessors-update-2026-10-02">HUMAN updates its published cloud and AI sub-processor list</a></small>
+          <small>Counterevidence · <a href="#event-human-engineering-finops-writeup-2020-11-02">An engineering write-up describes PerimeterX&#x27;s in-house FinOps tooling</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-human-platform-finops-analyst-requisition-2026-12-04">
+      <time datetime="2026-12-04">2026-12-04</time>
+      <div><strong>HUMAN opens a Senior Platform FinOps Analyst role</strong><ul><li>
+          <p>The employer&#x27;s Ashby feed dates the role to December 4, 2026 at 17:44 UTC. The posting says SRE already manages and reports multi-provider infrastructure costs. The analyst would create invoice-reconciled views of product consumption and effective rates, allocate shared infrastructure, track commitment coverage and utilization, and recommend purchases to Finance.</p>
+          <a href="https://api.ashbyhq.com/posting-api/job-board/human">HUMAN jobs board — Senior Platform FinOps Analyst publishing record</a>
+          <small>Published 2026-12-04 · Researched 2026-12-07</small>
+        </li><li>
+          <p>Employer application page for the same requisition identified by the posting ID in its Ashby feed.</p>
+          <a href="https://jobs.ashbyhq.com/HUMAN/c47a3230-2dc5-4089-bad5-e10e18e57db3">HUMAN Careers — Senior Platform FinOps Analyst</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-human-subprocessors-update-2026-10-02">
+      <time datetime="2026-10-02">2026-10-02</time>
+      <div><strong>HUMAN updates its published cloud and AI sub-processor list</strong><ul><li>
+          <p>The October 2 update lists AWS, Google Cloud, and Azure for cloud infrastructure, Snowflake for data warehousing and analytics, and AI providers including Anthropic. The list says service scope determines which sub-processors are involved.</p>
+          <a href="https://www.humansecurity.com/subprocessors-list/">HUMAN Sub-Processors List</a>
+          <small>Published 2026-10-02 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-human-engineering-finops-writeup-2020-11-02">
+      <time datetime="2020-11-02">2020-11-02</time>
+      <div><strong>An engineering write-up describes PerimeterX&#x27;s in-house FinOps tooling</strong><ul><li>
+          <p>HUMAN and PerimeterX announced they were combining in July 2022, after publication of the original tooling account.</p>
+          <a href="https://www.humansecurity.com/newsroom/human-and-perimeterx-unite-in-market-changing-merger-to-safeguard-customers-from-sophisticated-bot-attacks-fraud-and-account-abuse/">HUMAN and PerimeterX announce merger</a>
+          <small>Published 2022-07-27 · Researched 2026-12-07</small>
+        </li><li>
+          <p>HUMAN&#x27;s engineering archive carries a November 2020 write-up describing a homegrown approach using cloud billing data, detailed labels, and BigQuery for cost attribution. The author reports that the team used it to find cost opportunities at the service and customer levels.</p>
+          <a href="https://www.humansecurity.com/tech-engineering-blog/why-every-devops-team-needs-a-finops-lead/">HUMAN Tech &amp; Engineering — Why Every DevOps Team Needs a FinOps Lead</a>
+          <small>Published 2020-11-02 · Researched 2026-12-07</small>
+        </li><li>
+          <p>The author&#x27;s earlier version identifies the team as PerimeterX. This establishes the scope of the tooling history.</p>
+          <a href="https://www.infoq.com/articles/every-devops-team-needs-finops-lead/">InfoQ — Why Every DevOps Team Needs a FinOps Lead</a>
+          <small>Published 2020-09-30 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="nbcuniversal nbcuniversal.com nbcuniversal is staffing cloud and finops program execution across three major clouds, including tooling adoption and discounted commitments.">
+        <header class="account">
+          <div><h2>NBCUniversal</h2><p>nbcuniversal.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>NBCUniversal is staffing cloud and FinOps program execution across three major clouds, including tooling adoption and discounted commitments.</p>
+        <h3>Decision</h3><p>The role points to specific implementation work. A buyer-facing opportunity depends on whether one of the migration teams has a spend allocation gap beyond the tooling already approved or being rolled out.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Which migrations are active, and does the approved tooling already support cross-cloud allocation and discount reporting for them?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-01-18</h3>
+          <p>Has NBCUniversal named a cloud cutover, cost-reporting milestone, or FinOps tool rollout tied to the program?</p><small>Check NBCUniversal&#x27;s SmartRecruiters board and engineering or technology announcements.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>The role points to specific implementation work. A buyer-facing opportunity depends on whether one of the migration teams has a spend allocation gap beyond the tooling already approved or being rolled out.</p>
+          <small><a href="#event-nbcu-finops-program-manager-2026-12-04">NBCUniversal opens a program role covering multi-cloud migrations and FinOps adoption</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-nbcu-finops-program-manager-2026-12-04">
+      <time datetime="2026-12-04">2026-12-04</time>
+      <div><strong>NBCUniversal opens a program role covering multi-cloud migrations and FinOps adoption</strong><ul><li>
+          <p>December 4 is the employer&#x27;s SmartRecruiters release date. The remit covers implementation of chargeback and showback, commitment discount strategies, adoption of tooling, and multi-cloud migrations across Azure, AWS and GCP. Cloudability, CloudHealth, Spot.io and native billing tools appear as examples of relevant experience.</p>
+          <a href="https://jobs.smartrecruiters.com/NBCUniversal3/744000165290474-senior-agile-technical-program-manager-cloud-finops-">NBCUniversal — Senior Agile Technical Program Manager (Cloud, FinOps)</a>
+          <small>Published 2026-12-04 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="ramp ramp.com ramp is adding a senior production engineering hire to model infrastructure spend and shape commitments, renewal timing and unit economics.">
+        <header class="account">
+          <div><h2>Ramp</h2><p>ramp.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>Ramp is adding a senior Production Engineering hire to model infrastructure spend and shape commitments, renewal timing and unit economics.</p>
+        <h3>Decision</h3><p>A defined cloud procurement and cost-model role is relevant to North&#x27;s commitment coverage and allocation. The employer leaves provider economics, tooling ownership and an actionable renewal or evaluation window unknown.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Which provider commitments are in scope, when are they reviewed, and which tooling covers them now?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-01-18</h3>
+          <p>Has Ramp published a concrete commitment review, provider scope, or tooling decision for the role?</p><small>Check Ramp Engineering and the Ashby Production Engineering job listings.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>A defined cloud procurement and cost-model role is relevant to North&#x27;s commitment coverage and allocation. The employer leaves provider economics, tooling ownership and an actionable renewal or evaluation window unknown.</p>
+          <small><a href="#event-ramp-production-finops-specialist-2026-11-19">Ramp opens a Production Engineering FinOps specialist role</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-ramp-production-finops-specialist-2026-11-19">
+      <time datetime="2026-11-19">2026-11-19</time>
+      <div><strong>Ramp opens a Production Engineering FinOps specialist role</strong><ul><li>
+          <p>The employer feed gives publication on November 19 at 18:02 UTC. The role sets the infrastructure-cost roadmap, helps define service and product unit economics, shapes purchase commitments and vendor renewal strategy, and evaluates investments with Production Engineering, Finance and Procurement.</p>
+          <a href="https://api.ashbyhq.com/posting-api/job-board/ramp">Ramp Ashby job-board feed — FinOps Specialist, Production Engineering</a>
+          <small>Published 2026-11-19 · Researched 2026-12-07</small>
+        </li><li>
+          <p>Ramp&#x27;s applicant page describes the same senior individual-contributor role and its infrastructure spend scope.</p>
+          <a href="https://jobs.ashbyhq.com/ramp/da40ed6e-1c32-4284-89f5-2ad0813b8d49/">Ramp Careers — FinOps Specialist, Production Engineering</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="reddit redditinc.com reddit is scaling product workloads on aws and google cloud under extended cloud agreements and says hosting usage drove most cost-of-revenue growth.">
+        <header class="account">
+          <div><h2>Reddit</h2><p>redditinc.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>Reddit is scaling product workloads on AWS and Google Cloud under extended cloud agreements and says hosting usage drove most cost-of-revenue growth.</p>
+        <h3>Decision</h3><p>Cross-cloud product-level cost attribution could be relevant, but the filed agreements are secured, minimums have been met, and Reddit has achieved savings. The evidence supports checking whether newly scaled products expose a reporting problem rather than assuming a fresh commitment-management opportunity.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Does Reddit already reconcile product-level cost data and effective provider spend across AWS and Google Cloud?</li><li>Did a newly scaled inference or search product create an allocation gap across the two providers?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-02-08</h3>
+          <p>Has Reddit published how it attributes the costs of newly scaled products across AWS and Google Cloud, and where current reporting leaves gaps?</p><small>Check Reddit engineering and investor relations, including the next shareholder letter, platform launch notes, or public FinOps hiring.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>Cross-cloud product-level cost attribution could be relevant, but the filed agreements are secured, minimums have been met, and Reddit has achieved savings. The evidence supports checking whether newly scaled products expose a reporting problem rather than assuming a fresh commitment-management opportunity.</p>
+          <small><a href="#event-reddit-two-cloud-commitments-and-hosting-use-2026-10-30">Reddit discloses extended AWS and Google Cloud agreements and rising hosting usage</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-reddit-two-cloud-commitments-and-hosting-use-2026-10-30">
+      <time datetime="2026-10-30">2026-10-30</time>
+      <div><strong>Reddit discloses extended AWS and Google Cloud agreements and rising hosting usage</strong><ul><li>
+          <p>Reddit extended AWS and Google Cloud agreements through 2029, committing $880 million and $580 million, respectively. It attributes most cost-of-revenue growth to greater hosting usage for product improvements and, to a lesser extent, user growth and activity, while reporting offsetting hosting-price and efficiency gains. It says all minimum obligations were met in the periods presented.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm">Reddit third-quarter Form 10-Q</a>
+          <small>Published 2026-10-30 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="supabase supabase.com supabase is staffing both engineering implementation and cloud cost data pipelines across aws and gcp.">
+        <header class="account">
+          <div><h2>Supabase</h2><p>supabase.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>Supabase is staffing both engineering implementation and cloud cost data pipelines across AWS and GCP.</p>
+        <h3>Decision</h3><p>The postings show substantive cost work and an explicit build path for shared allocation, margin and reporting. A potential external need would be a separate commitment problem where a vendor can fit alongside that internal pipeline.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Is commitment purchasing or coverage automated independently of the BigQuery/dbt model, and is a vendor being assessed for that layer?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-01-19</h3>
+          <p>Have the FinOps team or new job posts disclosed a gap in AWS/GCP commitment or coverage management?</p><small>Check Supabase&#x27;s engineering blog and employer Ashby board.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>The postings show substantive cost work and an explicit build path for shared allocation, margin and reporting. A potential external need would be a separate commitment problem where a vendor can fit alongside that internal pipeline.</p>
+          <small><a href="#event-supabase-finops-engineer-2026-09-16">Supabase opens an engineering role for AWS and GCP cost governance</a></small>
+          <small>Counterevidence · <a href="#event-supabase-finops-data-engineer-2026-10-14">Supabase opens a data engineering role for a custom cloud cost model</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-supabase-finops-data-engineer-2026-10-14">
+      <time datetime="2026-10-14">2026-10-14</time>
+      <div><strong>Supabase opens a data engineering role for a custom cloud cost model</strong><ul><li>
+          <p>The employer&#x27;s publishing field dates the second FinOps vacancy to October 14. The role is expected to build and run BigQuery and dbt models over provider billing and usage data, reconcile data marts, and model margins by product and customer segment.</p>
+          <a href="https://api.ashbyhq.com/posting-api/job-board/supabase">Supabase Ashby board — FinOps Data Engineer publishing record</a>
+          <small>Published 2026-10-14 · Researched 2026-12-07</small>
+        </li><li>
+          <p>Employer page for the same requisition and its explicit data pipeline scope.</p>
+          <a href="https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f">Supabase Careers — FinOps Data Engineer</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-supabase-finops-engineer-2026-09-16">
+      <time datetime="2026-09-16">2026-09-16</time>
+      <div><strong>Supabase opens an engineering role for AWS and GCP cost governance</strong><ul><li>
+          <p>The employer&#x27;s feed confirms a September 16 creation date for the public listing. The engineer will implement rightsizing, allocation and alerting across AWS and GCP. The role names provider billing tools, Hex for BI, and infrastructure-as-code and scripting for cost governance.</p>
+          <a href="https://api.ashbyhq.com/posting-api/job-board/supabase">Supabase Ashby board — FinOps Engineer publishing record</a>
+          <small>Published 2026-09-16 · Researched 2026-12-07</small>
+        </li><li>
+          <p>Employer page for the same requisition. Generic experience with third-party platforms such as CloudZero and Vantage is described as optional.</p>
+          <a href="https://jobs.ashbyhq.com/supabase/fab1525f-3d89-4d1c-9094-84d21647415e">Supabase Careers — FinOps Engineer</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="investigate" data-search="zoominfo zoominfo.com zoominfo is expanding hands-on finops work across aws and gcp with product-level reporting and additional automation.">
+        <header class="account">
+          <div><h2>ZoomInfo</h2><p>zoominfo.com</p></div>
+          <span class="status">Investigate further</span>
+        </header>
+        <h3>What changed</h3><p>ZoomInfo is expanding hands-on FinOps work across AWS and GCP with product-level reporting and additional automation.</p>
+        <h3>Decision</h3><p>A centralized practice is already in place. The opening shows a relevant workflow, while the delivery preference in the description favors hands-on builds and leaves provider coverage, current tooling and any buying evaluation open.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Is shared-service allocation or commitment coverage still outside the current cost tooling?</li><li>Which cloud-cost workflows is the team committed to building itself?</li></ul>
+        <div class="followup">
+          <h3>Next follow-up · 2027-01-18</h3>
+          <p>Has ZoomInfo described a new rollout or an identified AWS/GCP allocation gap for the platform?</p><small>Check ZoomInfo Careers and engineering publications from Infrastructure Engineering.</small>
+          
+        </div>
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Investigate further</strong>
+          <p>A centralized practice is already in place. The opening shows a relevant workflow, while the delivery preference in the description favors hands-on builds and leaves provider coverage, current tooling and any buying evaluation open.</p>
+          <small><a href="#event-zoominfo-finops-engineer-2026-11-06">ZoomInfo posts an engineer role for its centralized FinOps team</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-zoominfo-finops-engineer-2026-11-06">
+      <time datetime="2026-11-06">2026-11-06</time>
+      <div><strong>ZoomInfo posts an engineer role for its centralized FinOps team</strong><ul><li>
+          <p>ZoomInfo dates this role to November 6. Its current centralized FinOps team seeks an engineer to optimize core AWS and GCP spend, design allocation, forecast and report product unit economics, and build automation. The posting lists native billing exports and CloudHealth as examples of relevant tooling, and includes multi-model AI cost attribution experience.</p>
+          <a href="https://www.zoominfo.com/careers/jr108308/finops-engineer-iii?gh_jid=8929222002">ZoomInfo Careers — FinOps Engineer III, JR108308</a>
+          <small>Published 2026-11-06 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="alteryx alteryx.com alteryx is adding a finops engineer to an environment that already uses several dedicated tools across reporting, workload and rate optimization.">
+        <header class="account">
+          <div><h2>Alteryx</h2><p>alteryx.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>Alteryx is adding a FinOps engineer to an environment that already uses several dedicated tools across reporting, workload and rate optimization.</p>
+        <h3>Decision</h3><p>The employer specifies operating an installed stack that includes both Cloudability for FinOps and ProsperOps for rate optimization. No additional capability gap or covered tool&#x27;s replacement surfaced in the job evidence.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>The employer specifies operating an installed stack that includes both Cloudability for FinOps and ProsperOps for rate optimization. No additional capability gap or covered tool&#x27;s replacement surfaced in the job evidence.</p>
+          <small><a href="#event-alteryx-finops-cloud-engineer-2026-11-11">Alteryx posts a role to operate an established FinOps tool stack</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-alteryx-finops-cloud-engineer-2026-11-11">
+      <time datetime="2026-11-11">2026-11-11</time>
+      <div><strong>Alteryx posts a role to operate an established FinOps tool stack</strong><ul><li>
+          <p>Workday dates requisition R12615 to November 11. The responsibilities include maintaining existing multi-cloud cost allocation, reporting and optimization operations.</p>
+          <a href="https://alteryx.wd108.myworkdayjobs.com/AlteryxCareers/job/Bangalore-India/Sr-FinOps-Cloud-Engineer_R12615">Alteryx Careers — Sr. FinOps Cloud Engineer</a>
+          <small>Published 2026-11-11 · Researched 2026-12-07</small>
+        </li><li>
+          <p>The employer&#x27;s industry-board listing names Cloudability, PointFive, ProsperOps and Larridin as the existing environment and describes reporting and optimization responsibilities. This board&#x27;s listing was dated November 16.</p>
+          <a href="https://jobs.finops.org/vacancies/sr-finops-cloud-engineer/">FinOps Jobs — Alteryx Sr. FinOps Cloud Engineer</a>
+          <small>Published 2026-11-16 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="blackbaud blackbaud.com blackbaud confirmed the luminate online azure cutover and reported that public-cloud hosting costs grew during its broader migration.">
+        <header class="account">
+          <div><h2>Blackbaud</h2><p>blackbaud.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>Blackbaud confirmed the Luminate Online Azure cutover and reported that public-cloud hosting costs grew during its broader migration.</p>
+        <h3>Decision</h3><p>The ongoing Azure migration and reported cost growth make this look relevant. Blackbaud also assigns a product owner to develop existing ApptioOne and Cloudability capabilities for allocation and financial reporting. The current sources expose no post-cutover gap that would justify a generic replacement pitch.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>The ongoing Azure migration and reported cost growth make this look relevant. Blackbaud also assigns a product owner to develop existing ApptioOne and Cloudability capabilities for allocation and financial reporting. The current sources expose no post-cutover gap that would justify a generic replacement pitch.</p>
+          <small><a href="#event-blackbaud-cloud-migration-cost-2026-10-28">Blackbaud reports higher public-cloud hosting costs during ongoing infrastructure migration</a> · <a href="#event-blackbaud-luminate-azure-cutover-2026-10-19">Blackbaud completes the Luminate Online migration to Azure</a></small>
+          <small>Counterevidence · <a href="#event-blackbaud-apptio-finops-roadmap-2026-07-16">Blackbaud assigns ownership for its ApptioOne and Cloudability roadmaps</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-blackbaud-cloud-migration-cost-2026-10-28">
+      <time datetime="2026-10-28">2026-10-28</time>
+      <div><strong>Blackbaud reports higher public-cloud hosting costs during ongoing infrastructure migration</strong><ul><li>
+          <p>Blackbaud&#x27;s cost-of-revenue explanation describes $1.4 million more in quarterly public-cloud hosting costs year over year as it continued moving infrastructure to public cloud providers and investing in security. Gross margin rose 120 basis points overall, as revenue grew faster than cost of revenue.</p>
+          <a href="https://investor.blackbaud.com/static-files/db29b0b2-6467-4315-b542-c14306dd53ef#page=26">Blackbaud Q3 2026 Form 10-Q, cost of revenue discussion</a>
+          <small>Published 2026-10-28 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-blackbaud-luminate-azure-cutover-2026-10-19">
+      <time datetime="2026-10-19">2026-10-19</time>
+      <div><strong>Blackbaud completes the Luminate Online migration to Azure</strong><ul><li>
+          <p>The customer migration page reports completed October 5 and October 19 clusters and says all Luminate Online sites now operate on Azure. This confirms a production move for that product, separate from the wider migration described in the filing.</p>
+          <a href="https://hello.blackbaud.com/Luminate-Online-Public-Cloud-Resources.html">Blackbaud Luminate Online public-cloud relocation</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-blackbaud-apptio-finops-roadmap-2026-07-16">
+      <time datetime="2026-07-16">2026-07-16</time>
+      <div><strong>Blackbaud assigns ownership for its ApptioOne and Cloudability roadmaps</strong><ul><li>
+          <p>The employer requisition assigns ownership for the ApptioOne and Cloudability roadmaps, cost allocation models, financial reporting, and FinOps data integrations.</p>
+          <a href="https://blackbaud.wd1.myworkdayjobs.com/ExternalCareers/job/Remote---Anywhere---USA/TBM-Product-Owner_R0014425">Blackbaud Careers — TBM Product Owner</a>
+          <small>Researched 2026-12-07</small>
+        </li><li>
+          <p>The archived employer requisition is tracked from July 16 to October 23, 2026. That identifies the date of the hiring signal and does not establish current vacancy status on the employer site.</p>
+          <a href="https://careerplan.io/jobs/R0014425-tbm-product-owner-at-blackbaud">CareerPlan archive — Blackbaud TBM Product Owner</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="blackline blackline.com blackline is staffing the finops platform for gcp, aws and azure.">
+        <header class="account">
+          <div><h2>BlackLine</h2><p>blackline.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>BlackLine is staffing the FinOps platform for GCP, AWS and Azure.</p>
+        <h3>Decision</h3><p>The employer specifies Cloudability as the primary platform and hires to operate it. A cloud cost reporting expansion does not itself indicate a platform evaluation or an adjacent unmet workflow.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>The employer specifies Cloudability as the primary platform and hires to operate it. A cloud cost reporting expansion does not itself indicate a platform evaluation or an adjacent unmet workflow.</p>
+          <small><a href="#event-blackline-cloudability-owner-2026-11-10">BlackLine staffs an owner for its deployed Cloudability platform</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-blackline-cloudability-owner-2026-11-10">
+      <time datetime="2026-11-10">2026-11-10</time>
+      <div><strong>BlackLine staffs an owner for its deployed Cloudability platform</strong><ul><li>
+          <p>The employer Workday board dates this role to November 10. It gives the engineer ownership of Apptio Cloudability as the primary platform for cloud cost allocation, tagging, organizational mappings, reporting and chargeback readiness across GCP, AWS, and Azure.</p>
+          <a href="https://blackline.wd108.myworkdayjobs.com/BlackLineCareers/job/Pleasanton/FinOps-Engineer--Cost-Analytics---Platform_001579">BlackLine Careers — FinOps Engineer, Cost Analytics &amp; Platform</a>
+          <small>Published 2026-11-10 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="bmw group bmwgroup.com bmw&#x27;s connected vehicle team has moved more than 65% of its production platform to graviton and quantified infrastructure savings.">
+        <header class="account">
+          <div><h2>BMW Group</h2><p>bmwgroup.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>BMW&#x27;s Connected Vehicle team has moved more than 65% of its production platform to Graviton and quantified infrastructure savings.</p>
+        <h3>Decision</h3><p>BMW has a deployed in-house multicloud cost reporting and anomaly detection system, and the vehicle platform team has already measured annualized migration savings. The cited change offers no documented commitment gap or unmet visibility requirement.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>BMW has a deployed in-house multicloud cost reporting and anomaly detection system, and the vehicle platform team has already measured annualized migration savings. The cited change offers no documented commitment gap or unmet visibility requirement.</p>
+          <small><a href="#event-bmw-connected-vehicle-graviton-progress-2026-10-29">BMW reports most Connected Vehicle production now runs on Graviton</a></small>
+          <small>Counterevidence · <a href="#event-bmw-clea-multicloud-cost-platform-2026-09-21">BMW and Data Reply document BMW&#x27;s deployed multicloud cost platform</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-bmw-connected-vehicle-graviton-progress-2026-10-29">
+      <time datetime="2026-10-29">2026-10-29</time>
+      <div><strong>BMW reports most Connected Vehicle production now runs on Graviton</strong><ul><li>
+          <p>BMW and AWS report that more than 65% of BMW&#x27;s Connected Vehicle platform runs on Graviton across production environments after a phased x86-to-Arm migration. The program delivered approximately $600,000 in annualized infrastructure savings. The platform retains a fallback to x86.</p>
+          <a href="https://aws.amazon.com/blogs/architecture/how-bmw-group-accelerated-connected-vehicle-workloads-on-aws-graviton/">How BMW Group accelerated connected vehicle workloads on AWS Graviton</a>
+          <small>Published 2026-10-29 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-bmw-clea-multicloud-cost-platform-2026-09-21">
+      <time datetime="2026-09-21">2026-09-21</time>
+      <div><strong>BMW and Data Reply document BMW&#x27;s deployed multicloud cost platform</strong><ul><li>
+          <p>BMW, Data Reply and AWS describe a deployed in-house FinOps system that combines AWS and other provider billing data. It gives account and service cost visibility and runs daily anomaly detection across more than 14,000 cloud accounts.</p>
+          <a href="https://aws.amazon.com/blogs/machine-learning/how-bmw-group-detects-cost-anomalies-across-14000-cloud-accounts/">How BMW Group detects cost anomalies across 14,000 cloud accounts</a>
+          <small>Published 2026-09-21 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="do &amp; co doco.com as do &amp; co&#x27;s aws footprint grew beyond 20 regions, it needed to make cost allocation and internal recharge repeatable.">
+        <header class="account">
+          <div><h2>DO &amp; CO</h2><p>doco.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>As DO &amp; CO&#x27;s AWS footprint grew beyond 20 regions, it needed to make cost allocation and internal recharge repeatable.</p>
+        <h3>Decision</h3><p>The named partner case documents a deployed OneView allocation and recharge workflow, ongoing managed oversight, and a reduction to fewer than two hours of recharge processing each month. The reported scale-up gives no separate uncovered workflow.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>The named partner case documents a deployed OneView allocation and recharge workflow, ongoing managed oversight, and a reduction to fewer than two hours of recharge processing each month. The reported scale-up gives no separate uncovered workflow.</p>
+          <small><a href="#event-doco-aws-chargeback-incumbent-observed-2026-12-07">DO &amp; CO&#x27;s implemented OneView AWS chargeback workflow observed</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-doco-aws-chargeback-incumbent-observed-2026-12-07">
+      <time datetime="2026-12-07">2026-12-07</time>
+      <div><strong>DO &amp; CO&#x27;s implemented OneView AWS chargeback workflow observed</strong><ul><li>
+          <p>OneView names DO &amp; CO as running AWS across more than 20 regions. The partner reports that it deployed AWS cost ingestion, regional EC2-to-cost-center mapping, automated recharges and dashboards with managed services. Monthly recharge work fell from more than 20 hours to fewer than two. The publication gives no exact release or implementation day.</p>
+          <a href="https://oneview.co/wp-content/uploads/2026/10/OV_0083_DO_and_CO_OneView_Cloud_Case_Study_V1.pdf">DO &amp; CO | Automating Cloud Cost Recovery at Scale</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="duolingo duolingo.com duolingo expects more ai feature rollout to affect gross margin.">
+        <header class="account">
+          <div><h2>Duolingo</h2><p>duolingo.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>Duolingo expects more AI feature rollout to affect gross margin.</p>
+        <h3>Decision</h3><p>Its own engineering account describes an incumbent platform and established feature-level AI spend monitoring. The latest results show that reduced per-feature AI costs and favorable hosting trends already helped margins. A generic cross-vendor spend visibility pitch lacks an identified gap.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>Its own engineering account describes an incumbent platform and established feature-level AI spend monitoring. The latest results show that reduced per-feature AI costs and favorable hosting trends already helped margins. A generic cross-vendor spend visibility pitch lacks an identified gap.</p>
+          <small><a href="#event-duolingo-ai-feature-margin-outlook-2026-11-03">Duolingo links Q4 margin guidance to an expanded AI-feature rollout</a></small>
+          <small>Counterevidence · <a href="#event-duolingo-finops-incumbent-evidence-checked-2026-12-07">Duolingo documents CloudZero and its existing AI cost monitoring</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-duolingo-finops-incumbent-evidence-checked-2026-12-07">
+      <time datetime="2026-12-07">2026-12-07</time>
+      <div><strong>Duolingo documents CloudZero and its existing AI cost monitoring</strong><ul><li>
+          <p>Duolingo describes using CloudZero to examine AWS cloud costs, internal tooling to track AI costs by feature, and an existing dashboard that helped it detect and resolve a sharp OpenAI cost increase.</p>
+          <a href="https://blog.duolingo.com/finops/">Duolingo engineering: How FinOps Drives Value for Every Engineering Dollar</a>
+          <small>Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-duolingo-ai-feature-margin-outlook-2026-11-03">
+      <time datetime="2026-11-03">2026-11-03</time>
+      <div><strong>Duolingo links Q4 margin guidance to an expanded AI-feature rollout</strong><ul><li>
+          <p>Duolingo&#x27;s November 3 outlook forecast a 90-basis-point sequential gross-margin decline in Q4 associated with expanding AI-based features. Its Q3 results had benefited from lower feature-level AI costs and favorable hosting cost trends.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026069474/q3fy26duolingo9-30x26share.htm">Duolingo Q3 2026 shareholder letter</a>
+          <small>Published 2026-11-03 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="gitlab gitlab.com gitlab started a significant three-year cloud purchase commitment in november.">
+        <header class="account">
+          <div><h2>GitLab</h2><p>gitlab.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>GitLab started a significant three-year cloud purchase commitment in November.</p>
+        <h3>Decision</h3><p>GitLab&#x27;s public handbook shows its existing internal system already handles the generic AWS/GCP cost visibility and allocation use case. The new contract alone gives no scoped reason to replace it. Evidence of a new mismatch outside that system would change the assessment.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        <h3>Open questions</h3><ul><li>Whether the new agreement produces a reporting workflow outside the coverage described in the handbook.</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>GitLab&#x27;s public handbook shows its existing internal system already handles the generic AWS/GCP cost visibility and allocation use case. The new contract alone gives no scoped reason to replace it. Evidence of a new mismatch outside that system would change the assessment.</p>
+          <small><a href="#event-gitlab-new-cloud-purchase-commitment-2026-12-02">GitLab discloses a $327.6 million cloud commitment</a></small>
+          <small>Counterevidence · <a href="#event-gitlab-aws-gcp-cost-attribution-handbook-2026-11-24">GitLab&#x27;s handbook documents its AWS and GCP cost models</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-gitlab-new-cloud-purchase-commitment-2026-12-02">
+      <time datetime="2026-12-02">2026-12-02</time>
+      <div><strong>GitLab discloses a $327.6 million cloud commitment</strong><ul><li>
+          <p>GitLab reported a three-year contract with an unnamed third-party cloud provider beginning November 1, 2026, with total minimum commitments of $327.6 million.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/gtlb-20261031.htm">GitLab third-quarter Form 10-Q</a>
+          <small>Published 2026-12-02 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-gitlab-aws-gcp-cost-attribution-handbook-2026-11-24">
+      <time datetime="2026-11-24">2026-11-24</time>
+      <div><strong>GitLab&#x27;s handbook documents its AWS and GCP cost models</strong><ul><li>
+          <p>GitLab documents FOCUS-normalized AWS and Google billing in its own engineering warehouse, commitment amortization in effective cost, and an internal model for cost by service, owner, and feature.</p>
+          <a href="https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/production-engineering/cloud-cost-utilization/glossary/">GitLab Handbook: FinOps glossary</a>
+          <small>Published 2026-11-24 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="globalfoundries gf.com growing multi-account aws usage exposed gaps in globalfoundries&#x27; unit-cost visibility and commitment coverage. globalfoundries and aws implemented an operating model for those areas.">
+        <header class="account">
+          <div><h2>GlobalFoundries</h2><p>gf.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>Growing multi-account AWS usage exposed gaps in GlobalFoundries&#x27; unit-cost visibility and commitment coverage. GlobalFoundries and AWS implemented an operating model for those areas.</p>
+        <h3>Decision</h3><p>The buyer and AWS report business-area cost visibility, rightsizing, anomaly detection and a commitment-sharing design already delivering 100% average Savings Plans utilization in the period cited. The scale-up does not expose a remaining problem in those workflows.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>The buyer and AWS report business-area cost visibility, rightsizing, anomaly detection and a commitment-sharing design already delivering 100% average Savings Plans utilization in the period cited. The scale-up does not expose a remaining problem in those workflows.</p>
+          <small><a href="#event-globalfoundries-aws-finops-scale-challenge-reported-2026-11-17">GlobalFoundries reports multi-account cloud cost and commitment challenges during scale-up</a></small>
+          <small>Counterevidence · <a href="#event-globalfoundries-native-finops-report-2026-11-17">GlobalFoundries and AWS report an operating FinOps solution</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-globalfoundries-aws-finops-scale-challenge-reported-2026-11-17">
+      <time datetime="2026-11-17">2026-11-17</time>
+      <div><strong>GlobalFoundries reports multi-account cloud cost and commitment challenges during scale-up</strong><ul><li>
+          <p>A GlobalFoundries and AWS co-authored report says rapid cloud workload growth had left leaders without unit-cost metrics, and bursty engineering compute exposed weak Savings Plans coverage across accounts.</p>
+          <a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/globalfoundriess-journey-to-building-a-finops-operating-model-on-aws/">GlobalFoundries’s journey to building a FinOps operating model on AWS</a>
+          <small>Published 2026-11-17 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-globalfoundries-native-finops-report-2026-11-17">
+      <time datetime="2026-11-17">2026-11-17</time>
+      <div><strong>GlobalFoundries and AWS report an operating FinOps solution</strong><ul><li>
+          <p>The team worked with AWS Unified Operations, implemented business-area cost KPIs through CUR and CUDOS dashboards, and pooled discounts within business-aligned AWS account groups. The authors report average Savings Plans utilization rising from 80% to 100% in Q1. The operating model also includes automated anomaly detection and rightsizing workflows.</p>
+          <a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/globalfoundriess-journey-to-building-a-finops-operating-model-on-aws/">GlobalFoundries’s journey to building a FinOps operating model on AWS</a>
+          <small>Published 2026-11-17 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="hudl hudl.com hudl is staffing cloud cost governance and reporting while promoting existing experience with cloudzero.">
+        <header class="account">
+          <div><h2>Hudl</h2><p>hudl.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>Hudl is staffing cloud cost governance and reporting while promoting existing experience with CloudZero.</p>
+        <h3>Decision</h3><p>The buyer&#x27;s postings and vendor&#x27;s dated customer example establish incumbent coverage for allocation and AI spend visibility. The hiring evidence gives no specific uncovered commitment or other adjacent need.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>The buyer&#x27;s postings and vendor&#x27;s dated customer example establish incumbent coverage for allocation and AI spend visibility. The hiring evidence gives no specific uncovered commitment or other adjacent need.</p>
+          <small><a href="#event-hudl-finops-hiring-2026-09-09">Hudl opens FinOps roles that name CloudZero</a></small>
+          <small>Counterevidence · <a href="#event-hudl-cloudzero-disclosure-2026-04-22">CloudZero describes Hudl&#x27;s use of its AI cost reporting</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-hudl-finops-hiring-2026-09-09">
+      <time datetime="2026-09-09">2026-09-09</time>
+      <div><strong>Hudl opens FinOps roles that name CloudZero</strong><ul><li>
+          <p>Greenhouse dates this opening to September 9. It asks the senior analyst to manage and evaluate cloud cost tools such as CloudZero alongside internal optimization automation.</p>
+          <a href="https://job-boards.greenhouse.io/hudl/jobs/8128820">Hudl Careers — Senior FinOps Analyst</a>
+          <small>Published 2026-09-09 · Researched 2026-12-07</small>
+        </li><li>
+          <p>The same-day analyst requisition names CloudZero alongside Terraform, dbt and AWS Reservations and Savings Plans in its tooling context.</p>
+          <a href="https://job-boards.greenhouse.io/hudl/jobs/8189302">Hudl Careers — FinOps Analyst</a>
+          <small>Published 2026-09-09 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-hudl-cloudzero-disclosure-2026-04-22">
+      <time datetime="2026-04-22">2026-04-22</time>
+      <div><strong>CloudZero describes Hudl&#x27;s use of its AI cost reporting</strong><ul><li>
+          <p>CloudZero identifies Hudl as an existing user of its AI cost reporting and describes buyer attribution work, consistent with CloudZero appearing in Hudl&#x27;s later employer postings.</p>
+          <a href="https://www.cloudzero.com/blog/tokenmaxxing/">CloudZero — How Hudl and Duolingo use CloudZero for AI cost visibility</a>
+          <small>Published 2026-04-22 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="magnite magnite.com magnite tracks hybrid cost per billion streaming ad requests and has shifted capacity into its own facilities while continuing to buy cloud services.">
+        <header class="account">
+          <div><h2>Magnite</h2><p>magnite.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>Magnite tracks hybrid cost per billion streaming ad requests and has shifted capacity into its own facilities while continuing to buy cloud services.</p>
+        <h3>Decision</h3><p>The on-premises shift has already produced the disclosed unit-cost improvement and kept cloud spend roughly flat. The managed-cloud contract carries spending floors through June 2028, reducing the case for additional public-cloud commitments without evidence of meaningful eligible spend outside the agreement.</p>
+        <small>Assessed 2026-12-07</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>The on-premises shift has already produced the disclosed unit-cost improvement and kept cloud spend roughly flat. The managed-cloud contract carries spending floors through June 2028, reducing the case for additional public-cloud commitments without evidence of meaningful eligible spend outside the agreement.</p>
+          <small><a href="#event-magnite-q3-hybrid-efficiency-2026-11-04">Magnite reports unit-cost gains from shifting capacity on-premises</a></small>
+          <small>Counterevidence · <a href="#event-magnite-discloses-cloud-spend-minimums-2026-11-04">Magnite discloses a cloud-managed services minimum through June 2028</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-magnite-discloses-cloud-spend-minimums-2026-11-04">
+      <time datetime="2026-11-04">2026-11-04</time>
+      <div><strong>Magnite discloses a cloud-managed services minimum through June 2028</strong><ul><li>
+          <p>The November 4 filing describes a noncancelable cloud-managed services agreement running July 2025 through June 2028, with a spending minimum for each twelve-month period and an additional minimum for the full term.</p>
+          <a href="https://investor.magnite.com/static-files/c9c30b9d-9f6a-41bf-801e-9a620798700a#page=22">Magnite Q3 2026 Form 10-Q, Note 10</a>
+          <small>Published 2026-11-04 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-magnite-q3-hybrid-efficiency-2026-11-04">
+      <time datetime="2026-11-04">2026-11-04</time>
+      <div><strong>Magnite reports unit-cost gains from shifting capacity on-premises</strong><ul><li>
+          <p>At the November 4 earnings call, Magnite&#x27;s CFO said shifting capacity on-premises held cloud costs roughly flat year over year and cut its streaming cost per billion ad requests by over 50% year over year.</p>
+          <a href="https://investor.magnite.com/static-files/e25af049-2ec1-4b6a-ab63-65f366050d07#page=5">Magnite Q3 2026 earnings call transcript, page 5</a>
+          <small>Published 2026-11-04 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article>
+      <article class="opportunity" data-status="dismissed" data-search="snowflake snowflake.com snowflake renewed a large public-infrastructure spending agreement before its prior term ended.">
+        <header class="account">
+          <div><h2>Snowflake</h2><p>snowflake.com</p></div>
+          <span class="status">Dismissed</span>
+        </header>
+        <h3>What changed</h3><p>Snowflake renewed a large public-infrastructure spending agreement before its prior term ended.</p>
+        <h3>Decision</h3><p>Snowflake describes running the relevant cloud cost monitoring and forecasting on its own platform. The renewal validates investment scale but no new uncovered allocation or forecasting problem. An unrelated commercial integration would be a different opportunity.</p>
+        <small>Assessed 2026-12-07 · Updated in latest run</small>
+        
+        
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-07 · Dismissed</strong>
+          <p>Snowflake describes running the relevant cloud cost monitoring and forecasting on its own platform. The renewal validates investment scale but no new uncovered allocation or forecasting problem. An unrelated commercial integration would be a different opportunity.</p>
+          <small><a href="#event-snowflake-early-cloud-renewal-disclosed-2026-12-04">Snowflake discloses early renewal of a $3 billion infrastructure agreement</a></small>
+          <small>Counterevidence · <a href="#event-snowflake-internal-finops-forecasting-2026-03-12">Snowflake documents its own FinOps reporting and cloud forecasting</a></small>
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-snowflake-early-cloud-renewal-disclosed-2026-12-04">
+      <time datetime="2026-12-04">2026-12-04</time>
+      <div><strong>Snowflake discloses early renewal of a $3 billion infrastructure agreement</strong><ul><li>
+          <p>Snowflake disclosed the early November renewal of an unnamed third-party infrastructure agreement, with at least $3 billion of spending from December 2026 to February 2032 and no annual minimum.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm">Snowflake third-quarter Form 10-Q</a>
+          <small>Published 2026-12-04 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-snowflake-internal-finops-forecasting-2026-03-12">
+      <time datetime="2026-03-12">2026-03-12</time>
+      <div><strong>Snowflake documents its own FinOps reporting and cloud forecasting</strong><ul><li>
+          <p>Snowflake&#x27;s product finance and engineering staff describe running the company&#x27;s own FinOps on its platform, combining cloud expenses and business metrics to report granular costs and updating forecasts for internal and customer-facing cloud consumption.</p>
+          <a href="https://www.snowflake.com/en/blog/automate-financial-operations-cortex-code/">Snowflake engineering: Accelerating FinOps with Cortex Code</a>
+          <small>Published 2026-03-12 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article></div>
+</main>
+<script>
+  const query = document.querySelector('#search');
+  const status = document.querySelector('#status');
+  const results = document.querySelector('#result-count');
+  const cards = Array.from(document.querySelectorAll('.opportunity'));
+  function filter() {
+    const keywords = query.value.trim().toLowerCase();
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = !card.dataset.search.includes(keywords) || Boolean(status.value && card.dataset.status !== status.value);
+      visible += Number(!card.hidden);
+    }
+    results.textContent = visible + (visible === 1 ? ' account' : ' accounts');
+  }
+  query.addEventListener('input', filter);
+  status.addEventListener('change', filter);
+</script>
+</body></html>

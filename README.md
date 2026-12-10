@@ -58,3 +58,5 @@ npm run check:a11y
 Libre Caslon Text, Plus Jakarta Sans and vectorized Allura lettering are licensed under SIL OFL; licenses are in `public/fonts/`. The signature requires no font request. Artwork, routing maps, correspondence illustrations and grain are local. Screenshots document the user's own work; illustrated samples imply no client relationships or revenue.
 
 Tool logos identify tools used without implying endorsement: Claude Code, Apollo, n8n and Python from [SVGL](https://svgl.app/); HubSpot from [Simple Icons](https://simpleicons.org/); Clay's favicon from [Clay](https://www.clay.com/). Python asset tools are optional; committed assets suffice for builds.
+
+The homepage uses the approved mirrored engraving and connection map. `src/components/connection-hero.tsx` preserves the reviewed SVG, copy, and subtle entity shadows; `public/hero.css` and the React client component `src/components/hero-motion.tsx` provide staggered text, hover states, and directional signals. The hero is native JSX with no HTML-string rendering. Preview controls are absent in production. `scripts/check-connection-hero.mjs` verifies motion and responsive behavior.

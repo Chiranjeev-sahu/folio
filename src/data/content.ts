@@ -7,71 +7,328 @@ export const person = {
 
 export const projects = [
   {
-    slug: 'ai-gtm-engine', title: 'AI GTM Engine', short: 'A little less guesswork. A lot more evidence.',
-    category: 'Research & qualification', theme: 'engine',
-    description: 'From a company and a buying signal to a qualified contact, with the evidence to back it up.',
-    stack: ['Python', 'SQLite', 'AI research', 'Data APIs'],
-    facts: [['36', 'accounts examined'], ['30', 'leads exported'], ['10', 'outreach packages']],
-    scope: 'Assessment project · November 2026 · Drafts only',
-    intro: 'A lead is only useful when you can explain why it belongs on the list. I built an agent-operated research workflow and a Python evidence system to make that explanation part of every record.',
-    problem: 'Account research tends to end in a spreadsheet that hides all the difficult decisions. Is this company eligible? Does the person still work there? Is the email independently verified? Is the signal actually recent? I wanted those questions answered before a lead could make the export.',
-    approach: [
-      ['Research with context', 'The research agent discovers dated account signals, screens company fit, and confirms a current decision-maker. Sources and uncertainties are saved as the work happens.'],
-      ['Find, then independently verify', 'Finding an address and verifying it are separate steps. The verifier must differ from the finder. Failed addresses lead to another eligible contact; conflicting verdicts remain visible.'],
-      ['Keep a durable evidence record', 'A small Python and SQLite bookkeeper stores append-only observations, explains missing evidence, and saves portable research snapshots. Research can resume from files rather than chat memory.'],
-      ['Qualify before ranking', 'Company fit, a current contact, an independently verified exact email, and a recent sourced signal are required. Scoring then ranks the eligible accounts, rather than compensating for missing evidence.']
+    "slug": "ai-gtm-engine",
+    "title": "AI GTM Engine",
+    "short": "I built a research engine to answer two questions for each account. Who should we contact, and why now?",
+    "category": "Research & qualification",
+    "theme": "engine",
+    "group": "research",
+    "description": "An AI agent researched 36 accounts. My qualification engine exported 30 leads, each with a current decision-maker, an independently verified email and a dated buying signal.",
+    "stack": [
+      "Python",
+      "SQLite",
+      "AI research",
+      "Data APIs"
     ],
-    result: 'The frozen 2 November sample examined 36 accounts and exported 30 leads. The highest-ranked ten received an account brief, three email drafts, a LinkedIn note, and a call opener. The output also preserves accounts that were pending or excluded, with reasons.',
-    limits: 'This was an assessment build, not a paid client deployment. Research is agent-operated; Python alone does not discover prospects. Outreach was not sent. The 100-lead monthly capacity and cost figures in the original planning model were projections, not measured production results.',
-    decisions: ['Keep missing evidence as an explicit gap.', 'Preserve failed attempts and conflicting verdicts.', 'Export reproducibly from a fixed record and date.'],
-    source: '', video: 'https://www.loom.com/share/14e7b4919c004608b7c2f4c739772b7b',
-    steps: ['Discover signals', 'Screen accounts', 'Confirm people', 'Verify email', 'Qualify & export']
+    "facts": [
+      [
+        "36",
+        "accounts researched"
+      ],
+      [
+        "30",
+        "leads qualified"
+      ],
+      [
+        "10",
+        "account briefs prepared"
+      ]
+    ],
+    "intro": "The agent finds evidence across company and contact sources. I wrote the Python rules that decide when there’s enough evidence to put a lead on the shortlist. SQLite keeps the research behind that decision, down to the exact address each provider checked.",
+    "approach": [
+      [
+        "Start with a reason to reach out.",
+        "The agent looks for a dated buying signal, checks the company against the targeting criteria and confirms who currently holds the relevant role. It saves the source alongside each finding."
+      ],
+      [
+        "Check the exact email twice.",
+        "One provider finds an address. A different provider verifies that same address. If it fails, the agent can pursue another decision-maker at the company. Both the failed check and any conflicting verdicts stay in the record."
+      ],
+      [
+        "Save enough to resume the work.",
+        "Each observation becomes a new entry in SQLite. A portable snapshot preserves the sources, previous attempts and outstanding questions so the next research session can pick up at the missing evidence."
+      ],
+      [
+        "Decide eligibility before priority.",
+        "Only accounts that pass all four checks enter ranking. A pending or excluded account keeps its reason. Using the same saved research and evaluation date reproduces the export."
+      ]
+    ],
+    "result": "For each of the ten highest-ranked accounts, the engine produced an account brief, three email drafts, a LinkedIn note and a call opener. A founder reviewing the shortlist can follow the buying signal back to its source and see why that particular person was selected.",
+    "nextStep": [
+      "Which signals matter in your market?",
+      "I can turn those signals into a shortlist your team can inspect account by account."
+    ],
+    "source": "",
+    "video": "https://www.loom.com/share/14e7b4919c004608b7c2f4c739772b7b",
+    "resultTitle": "What the top ten received",
+    "contactLabel": "Discuss account research"
   },
   {
-    slug: 'ai-powered-outbound', title: 'AI-Powered Outbound System', short: 'Better outbound starts before the first email.',
-    category: 'Outbound systems', theme: 'outbound',
-    description: 'A focused pipeline from ICP sourcing to verified founder contacts and fact-based email drafts.',
-    stack: ['Apollo', 'Clay', 'AI personalisation', 'HubSpot'],
-    facts: [['46', 'target companies'], ['34/35', 'emails verified valid'], ['32', 'contacts & drafts synced']],
-    scope: 'Self-directed project · CRM sandbox · No emails sent',
-    intro: 'I connected account selection, company context, founder discovery, email verification, and personalisation. The important part was deciding which records should never reach the CRM.',
-    problem: 'A broad company filter is not an ICP. A found email is not a verified contact. And a personalised opener is not useful if it cannot point to a real company fact. This project joins those separate quality checks into one inspectable outbound workflow.',
-    approach: [
-      ['Start with the list', 'Apollo surfaced the initial companies. I audited the websites and removed non-software businesses, acquired companies, and stale founder targets. Fifty saved companies became 46 relevant accounts.'],
-      ['Enrich the company and person', 'Clay gathered product context for all 46 companies, found founders for 38, and returned 35 email addresses through its waterfall. Each stage retained a visible output.'],
-      ['Give personalisation a factual anchor', 'Structured output requires a company fact, its source, and an opener. Thirty-two of 34 verified rows generated a usable draft. The other two were withheld because the evidence was too thin.'],
-      ['Carry the context into HubSpot', 'The final 32 records became Companies, Contacts, associations, and sandbox Deals. Verification status and the full email draft were stored with the contact.']
+    "slug": "ai-powered-outbound",
+    "title": "AI-Powered Outbound System",
+    "short": "From 50 companies in Apollo to 32 verified founder contacts with company-specific email drafts in HubSpot.",
+    "category": "Outbound systems",
+    "theme": "outbound",
+    "group": "outbound",
+    "description": "I connected Apollo, Clay and HubSpot to prepare founder outreach. Each of the 32 contacts delivered to the CRM had a verified address and a draft built around a sourced company fact.",
+    "stack": [
+      "Apollo",
+      "Clay",
+      "AI personalisation",
+      "HubSpot"
     ],
-    result: 'The finished sample contains 32 verified founder contacts with fact-based openers and full email drafts, connected to 32 companies in HubSpot. One invalid address was quarantined and two thin-evidence drafts were withheld.',
-    limits: 'The 34/35 verification result belongs to this sample. This build prepared drafts and CRM records; it did not run a live campaign or measure replies or revenue. Sandbox Deal amounts are test values.',
-    decisions: ['Audit source data before enrichment spend.', 'Require a company fact before writing an opener.', 'Withhold weak records instead of lowering the bar.'],
-    source: 'https://lake-afternoon-ad1.notion.site/3eee6193e43981a4bee4fe5904419b8c',
-    video: 'https://www.loom.com/share/b126349cd29a4f8187c9ae0c4026efe0',
-    steps: ['Source ICP', 'Enrich context', 'Find founders', 'Verify email', 'Draft & sync']
+    "facts": [
+      [
+        "46",
+        "target companies"
+      ],
+      [
+        "34",
+        "valid founder emails"
+      ],
+      [
+        "32",
+        "drafts synced to HubSpot"
+      ]
+    ],
+    "intro": "I designed the outbound workflow around what someone needs when they open a contact in HubSpot. They should know which company the founder runs, whether the address is valid and what makes the first email relevant. Those requirements determined what I collected in Clay and which rows I synced.",
+    "approach": [
+      [
+        "Audit the account list.",
+        "I checked websites, business type, acquisition status and founder relevance for the 50 companies saved in Apollo. That narrowed the list to 46 software companies before enrichment. The four exclusions were a jet charter business and three acquired companies whose founders were no longer the right targets."
+      ],
+      [
+        "Find the founder and verify the address.",
+        "Clay gathered product context for all 46 companies and identified founders at 38. The email waterfall returned 35 addresses. ZeroBounce cleared 34 and flagged one address to keep out of HubSpot."
+      ],
+      [
+        "Give the writer a fact it can cite.",
+        "I required the AI to return a company fact, its source and an opening line as structured data. For Ballerine, the opener referenced AI merchant-risk scoring in its business verification product. That fact anchored the full email. Two verified contacts still needed better research. The workflow held those rows and passed the other 32."
+      ],
+      [
+        "Write the handoff into HubSpot.",
+        "For each approved row, the integration linked the Company, Contact and Deal. I added custom contact properties for verification status and the full draft. Matching companies by domain and contacts by email lets the sync update them in place on a rerun."
+      ]
+    ],
+    "result": "A rep can open a founder’s contact, read the proposed email and move directly to the associated company or deal. The Clay table retains the research behind the opener and shows which contacts need more work.",
+    "nextStep": [
+      "Build your outbound queue.",
+      "I can connect your account sources to HubSpot and define what a contact and draft need before they sync."
+    ],
+    "source": "https://lake-afternoon-ad1.notion.site/3eee6193e43981a4bee4fe5904419b8c",
+    "video": "https://www.loom.com/share/b126349cd29a4f8187c9ae0c4026efe0",
+    "resultTitle": "Inside the CRM",
+    "contactLabel": "Discuss outbound automation"
   },
   {
-    slug: 'speed-to-lead', title: 'Speed-to-Lead', short: 'A new lead. A clear next step.',
-    category: 'Inbound operations', theme: 'inbound',
-    description: 'From a form submission to enriched CRM records and a signed Slack decision, in one connected workflow.',
-    stack: ['Tally', 'Apollo', 'n8n', 'HubSpot', 'Slack'],
-    facts: [['49', 'workflow nodes'], ['7', 'scoring fixtures'], ['1', 'connected handoff']],
-    scope: 'Self-directed project · Sandbox records · Paused sequencing',
-    intro: 'Inbound routing should give a sales rep enough context to act. I connected the intake form, enrichment, deterministic scoring, associated CRM records, and a Slack approval step.',
-    problem: 'A form notification leaves someone to research the company, decide fit, find an owner, update the CRM, and figure out the next action. That manual handoff is the part this workflow handles.',
-    approach: [
-      ['Normalize the actual form payload', 'Tally sends an array of fields rather than a flat lead object. The workflow unwraps those fields and combines them with Apollo firmographics. If enrichment misses, it can continue with the form data.'],
-      ['Score with inspectable rules', 'A deterministic rubric assigns fit and territory. Borderline records can be marked for manual review. The documented scorer was checked against seven fixtures.'],
-      ['Create connected CRM records', 'Company and Contact records are matched by domain and email. The workflow associates those with a Deal carrying fit, territory, and routing context.'],
-      ['Let a person choose the next step', 'A Slack card shows the lead and offers qualify or disqualify actions. The button payload is signed so a modified Deal ID is rejected. Qualified leads can be staged in a paused campaign.']
+    "slug": "speed-to-lead",
+    "title": "Speed-to-Lead",
+    "short": "A rep can qualify an inbound lead in Slack. The decision updates the right HubSpot deal and moves an approved lead into follow-up.",
+    "category": "Inbound operations",
+    "theme": "inbound",
+    "group": "inbound",
+    "description": "I built a 49-node n8n workflow that scores Tally submissions, updates HubSpot and puts the qualification decision in Slack. Repeat submissions match back to the existing company and contact.",
+    "stack": [
+      "Tally",
+      "Apollo",
+      "n8n",
+      "HubSpot",
+      "Slack"
     ],
-    result: 'The documented sandbox run exercised intake, enrichment, scoring, CRM associations, Slack dispatch, and both decision paths. Duplicate company and contact submissions update existing records. The campaign enrollment step was demonstrated with sending paused.',
-    limits: 'This is a sandbox demonstration. It does not establish an SLA or a production conversion lift. The campaign has no connected mailbox, and no outreach was sent.',
-    decisions: ['Keep routing rules deterministic.', 'Sign the identifier used by Slack actions.', 'Keep CRM processing independent of Slack notification failures.'],
-    source: 'https://lake-afternoon-ad1.notion.site/3d0e6193e43981bc94a5cad4bb61c7ad',
-    video: 'https://www.loom.com/share/169a2f7969f341288ce2e619f10b8f09',
-    steps: ['Capture form', 'Enrich company', 'Score & route', 'Write CRM', 'Decide in Slack']
-  }
+    "facts": [
+      [
+        "49",
+        "workflow nodes"
+      ],
+      [
+        "7",
+        "scoring test cases"
+      ],
+      [
+        "2",
+        "decision paths tested"
+      ]
+    ],
+    "intro": "By the time a rep sees the Slack card, the workflow has already researched the company, assessed fit and recorded the territory in HubSpot. I built the handoff in both directions so the rep’s decision travels back to the deal that prompted it.",
+    "approach": [
+      [
+        "Turn a submission into a lead.",
+        "Tally sends an array of form fields. I mapped them into one lead record and added company data from Apollo. When Apollo has no match, the workflow continues with the details the prospect supplied."
+      ],
+      [
+        "Make routing explainable.",
+        "Fixed weights produce a fit score from 0 to 100. Region and company size determine territory, which maps to a HubSpot owner. One submission scored 25 and went to manual review. All seven scoring tests passed."
+      ],
+      [
+        "Match the CRM records before writing.",
+        "The workflow matches companies by domain and people by email, updating existing records on repeat submissions. It links both to a deal carrying the fit assessment, territory and routing decision. A Slack delivery failure leaves that CRM work intact."
+      ],
+      [
+        "Tie the Slack action to the deal.",
+        "I signed the deal ID in each button with HMAC-SHA256. The handler rejects an altered ID. Approval marks the deal qualified and stages the lead in Smartlead. Disqualification moves the deal to Closed Lost."
+      ]
+    ],
+    "result": "I took submissions from Tally through to both Slack decisions, checked the resulting deal updates and verified that a repeat submission updated the existing company and contact. On the approval path, I confirmed the lead arrived in Smartlead with its score, territory and source.",
+    "nextStep": [
+      "Route inbound to the right owner.",
+      "I can map your territories, qualification rules and rep approvals into the workflow behind your form."
+    ],
+    "source": "https://lake-afternoon-ad1.notion.site/3d0e6193e43981bc94a5cad4bb61c7ad",
+    "video": "https://www.loom.com/share/169a2f7969f341288ce2e619f10b8f09",
+    "resultTitle": "What I tested end to end",
+    "contactLabel": "Discuss inbound routing"
+  },
+{
+  "slug": "reverse-icp",
+  "title": "Reverse ICP",
+  "short": "Which buying situations should sales look for?",
+  "category": "Targeting strategy",
+  "theme": "reverse-icp",
+  "group": "research",
+  "description": "Work backward from wins and losses to uncover buying situations, then research accounts that match them.",
+  "stack": [
+    "Codex",
+    "Multi-agent research",
+    "Python"
+  ],
+  "facts": [
+    [
+      "3",
+      "case investigations"
+    ],
+    [
+      "11",
+      "accounts in the Reonic comparison"
+    ],
+    [
+      "2",
+      "Reonic targeting plays"
+    ]
+  ],
+  "intro": "I built a Codex workflow that reads deal history, asks what was happening when customers decided to buy or stay put, and turns the strongest explanations into targeting plays a sales team can use.",
+  "approach": [
+    [
+      "Compare wins and losses",
+      "The historical researcher reads deal notes for operating changes, timing, objections, and reasons people stayed with an existing tool."
+    ],
+    [
+      "Challenge the first explanation",
+      "An independent reviewer checks counterexamples and dates. In the Reonic investigation, launching a new service was too broad. Two more useful situations were changes in survey-to-quote handoffs and retrofit programmes that required records for each property."
+    ],
+    [
+      "Take the plays into the market",
+      "Scouts look for dated examples and documented responsibilities. Each account gets source links, a discovery question, and any unresolved blocker such as a mandated portal or an existing tool."
+    ],
+    [
+      "Make the work reusable",
+      "The case viewer exposes the decisions and evidence. Targeting plays can be exported as JSON and passed into a later buying-signal investigation."
+    ]
+  ],
+  "result": "In the Reonic comparison, both shortlists drew from the same 11 companies. All three picks from the targeting plays had a dated operating situation relevant to Reonic. The three picks from the broad profile gave the researcher leads to investigate further. The same workflow also produced separate investigations for Vanta and Gorgias.",
+  "source": "",
+  "video": "",
+  "demos": {
+    "title": "Explore the targeting plays and account evidence",
+    "links": [
+      {
+        "label": "Open the Reonic investigation",
+        "href": "/demos/reverse-icp/index.html"
+      },
+      {
+        "label": "Open the Vanta investigation",
+        "href": "/demos/reverse-icp/index.html?case=vanta"
+      },
+      {
+        "label": "Open the Gorgias investigation",
+        "href": "/demos/reverse-icp/index.html?case=gorgias"
+      }
+    ]
+  },
+  "relatedService": "account-sourcing",
+  "resultTitle": "From deal history to a researched shortlist",
+  "nextStep": [
+    "Find the buying situations behind your best accounts.",
+    "I can turn your deal history and product context into targeting plays, then research the accounts that match."
+  ],
+  "contactLabel": "Discuss account targeting"
+},
+{
+  "slug": "buying-signal-engine",
+  "title": "Buying Signal Intelligence Engine",
+  "short": "What changed, and is it time to reach out?",
+  "category": "Buying-signal monitoring",
+  "theme": "buying-signals",
+  "group": "research",
+  "description": "Find account changes that matter to a product, save open questions, and revisit outreach decisions as evidence changes.",
+  "stack": [
+    "Codex",
+    "Python",
+    "Public-source research"
+  ],
+  "facts": [
+    [
+      "30",
+      "organizations reviewed"
+    ],
+    [
+      "11",
+      "worth an initial conversation"
+    ],
+    [
+      "8",
+      "under investigation"
+    ]
+  ],
+  "intro": "I built an agent-operated research workflow and a Python ledger that carry account decisions from one run to the next. Each recommendation records what changed, how it connects to the product, and what to ask before going further.",
+  "approach": [
+    [
+      "Start from the product",
+      "Give the agent a website, product brief, or Reverse ICP targeting play. It uses that context to decide which changes at potential buyers are worth investigating."
+    ],
+    [
+      "Investigate the account",
+      "Codex scouts look for dated evidence in hiring, engineering posts, disclosures, and procurement. The reviewing agent checks how the change relates to the product and looks for evidence that weakens the case."
+    ],
+    [
+      "Save the decision and next question",
+      "The Python ledger validates and stores the evidence, the outreach decision, and the question a later check should answer. The feed shows why cases moved forward, stayed open, or were dismissed."
+    ],
+    [
+      "Reopen cases when evidence changes",
+      "A new run picks up saved questions and records the evidence behind any decision change. The Stream replay makes that change visible across two dated runs."
+    ]
+  ],
+  "result": "The North.cloud case reviewed 30 organizations and identified 11 worth an initial conversation. In the Stream replay, an August hiring notice suggested a planned cloud migration. A December engineering post documented the migration in progress and gave the agent enough context to recommend an exploratory conversation about costs across cloud providers.",
+  "source": "",
+  "video": "",
+  "demos": {
+    "title": "Follow a signal from first clue to outreach decision",
+    "links": [
+      {
+        "label": "Open the North.cloud signal feed",
+        "href": "/demos/buying-signal-engine/live.html"
+      },
+      {
+        "label": "Read the August Stream replay",
+        "href": "/demos/buying-signal-engine/replay-august.html"
+      },
+      {
+        "label": "Read the December Stream replay",
+        "href": "/demos/buying-signal-engine/replay-december.html"
+      }
+    ]
+  },
+  "relatedService": "ai-research",
+  "resultTitle": "Account decisions that carry forward",
+  "nextStep": [
+    "Know which account changes deserve attention.",
+    "I can build a research workflow that connects public signals to your product, records the reasoning and follows up when the evidence changes."
+  ],
+  "contactLabel": "Discuss signal research"
+}
 ] satisfies Project[];
+
+export const featuredProjects = projects.filter(project => ['ai-gtm-engine', 'ai-powered-outbound', 'reverse-icp'].includes(project.slug));
 
 export const library = [
   ['Waterfall Enrichment', 'Email enrichment with a strict CRM gateway.', '3efe6193e43981e49b59d93198feec9b'],

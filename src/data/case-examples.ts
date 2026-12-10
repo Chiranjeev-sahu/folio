@@ -1,34 +1,137 @@
-import type { CaseExample, ProjectTheme } from './types';
+import type { CaseExample } from './types';
 
 export const caseExamples = {
-  engine: {
-    title: 'Would this lead make the shortlist?',
-    intro: 'Change the evidence and see when the research engine exports a lead, holds it or tries another contact.',
-    checks: ['Company fit', 'Current decision-maker', 'Independent email check', 'Recent buying signal'],
-    scenarios: [
-      ['All evidence present', ['Matches the brief', 'Role confirmed', 'Verified', 'Dated source found'], 'pass', 'Ready to rank', 'All four checks pass. The lead is eligible for scoring and export.'],
-      ['No recent signal', ['Matches the brief', 'Role confirmed', 'Verified', 'Missing'], 'hold', 'Hold for research', 'A verified address can’t substitute for a buying signal. Save the record and look for dated evidence.'],
-      ['Invalid email', ['Matches the brief', 'Role confirmed', 'Invalid', 'Dated source found'], 'stop', 'Try another contact', 'Keep the failed check in the record and look for another eligible person at the same company.'],
+  "engine": {
+    "title": "Which leads qualify for ranking?",
+    "checks": [
+      "Company fit",
+      "Decision-maker",
+      "Email check",
+      "Buying signal"
     ],
+    "scenarios": [
+      [
+        "Complete evidence",
+        [
+          "Matches brief",
+          "Role confirmed",
+          "Independently verified",
+          "Dated source"
+        ],
+        "pass",
+        "Rank the account.",
+        "All four requirements are met."
+      ],
+      [
+        "Missing signal",
+        [
+          "Matches brief",
+          "Role confirmed",
+          "Independently verified",
+          "Still needed"
+        ],
+        "hold",
+        "Resume signal research.",
+        "The existing contact checks carry forward."
+      ],
+      [
+        "Invalid email",
+        [
+          "Matches brief",
+          "Role confirmed",
+          "Invalid address",
+          "Dated source"
+        ],
+        "stop",
+        "Find another contact.",
+        "Keep the company research and record the failed address."
+      ]
+    ]
   },
-  outbound: {
-    title: 'Should this draft reach HubSpot?',
-    intro: 'Try three versions of an outbound record. Both the contact and the reason for reaching out have to hold up.',
-    checks: ['Target account', 'Founder email', 'Company fact'],
-    scenarios: [
-      ['Verified + cited', ['Fits the ICP', 'Verified', 'Source attached'], 'pass', 'Sync the draft', 'Create the linked CRM records and keep the draft with the contact for review.'],
-      ['Thin research', ['Fits the ICP', 'Verified', 'Too little evidence'], 'hold', 'Withhold the draft', 'The address passes, but there’s no defensible company fact for a personalized opener.'],
-      ['Invalid address', ['Fits the ICP', 'Invalid', 'Source attached'], 'stop', 'Quarantine the contact', 'A good opener can’t fix an invalid address. Stop the record before CRM sync.'],
+  "outbound": {
+    "title": "Which contacts sync to HubSpot?",
+    "checks": [
+      "Account",
+      "Founder email",
+      "Company fact"
     ],
+    "scenarios": [
+      [
+        "Sourced draft",
+        [
+          "Fits target",
+          "Verified",
+          "Source attached"
+        ],
+        "pass",
+        "Sync to HubSpot.",
+        "Link the records and save the email draft on the contact."
+      ],
+      [
+        "Thin research",
+        [
+          "Fits target",
+          "Verified",
+          "More detail needed"
+        ],
+        "hold",
+        "Hold for research.",
+        "Keep the verified address and find a specific fact for the opener."
+      ],
+      [
+        "Invalid address",
+        [
+          "Fits target",
+          "Invalid",
+          "Source attached"
+        ],
+        "stop",
+        "Isolate the address.",
+        "The contact stays out of the CRM sync."
+      ]
+    ]
   },
-  inbound: {
-    title: 'Where should this lead go?',
-    intro: 'Follow a form submission through enrichment, routing and the human decision in Slack.',
-    checks: ['Company context', 'Fit assessment', 'Slack decision'],
-    scenarios: [
-      ['Qualified lead', ['Enriched', 'Clear fit', 'Qualify'], 'pass', 'Stage for follow-up', 'Keep the CRM records linked and stage the lead in the paused campaign after approval.'],
-      ['Borderline fit', ['Form data only', 'Needs review', 'Awaiting a decision'], 'hold', 'Send to manual review', 'Keep the available form data and let a person review the missing context before deciding.'],
-      ['Disqualified lead', ['Enriched', 'Outside criteria', 'Disqualify'], 'stop', 'End the follow-up path', 'Keep the CRM record for reference and skip campaign enrollment.'],
+  "inbound": {
+    "title": "What happens after a lead is scored?",
+    "checks": [
+      "Company data",
+      "Fit",
+      "Rep decision"
     ],
-  },
-} satisfies Record<ProjectTheme, CaseExample>;
+    "scenarios": [
+      [
+        "Approved",
+        [
+          "Enriched",
+          "Meets criteria",
+          "Qualify"
+        ],
+        "pass",
+        "Stage follow-up.",
+        "Apply the approval to the linked deal."
+      ],
+      [
+        "Borderline",
+        [
+          "Form details",
+          "Needs review",
+          "Pending"
+        ],
+        "hold",
+        "Route to review.",
+        "A rep can assess the lead using the submitted details."
+      ],
+      [
+        "Declined",
+        [
+          "Enriched",
+          "Outside criteria",
+          "Disqualify"
+        ],
+        "stop",
+        "Close the follow-up path.",
+        "Record the decision on the deal and skip enrollment."
+      ]
+    ]
+  }
+} satisfies Record<'engine' | 'outbound' | 'inbound', CaseExample>;

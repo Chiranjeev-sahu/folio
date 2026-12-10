@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North.cloud · Buying Signal Intelligence</title>
+<style>:root {
+  color-scheme: light;
+  font: 100%/1.55 system-ui, sans-serif;
+  --paper: #f1f3ed;
+  --ink: #172520;
+  --muted: #4d6258;
+  --line: #c9d4cb;
+  --accent: #185441;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { width: min(100% - 2.5rem, 64rem); margin: 0 auto; padding: 3rem 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #246a52; outline-offset: 3px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font: 500 clamp(2.5rem, 7vw, 5rem)/1.03 Georgia, serif; letter-spacing: -.05em; margin: .5rem 0 1rem; }
+h2 { font: 500 clamp(1.55rem, 3vw, 2.25rem)/1.1 Georgia, serif; letter-spacing: -.03em; }
+h3 { font-size: .83rem; margin-top: 1rem; }
+small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.intro p { max-width: 70ch; }
+.intro p + p { margin-top: .35rem; color: var(--muted); }
+.context, .count { font-size: .8rem; color: var(--muted); }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 2rem 0; border-block: 1px solid var(--line); }
+.metrics div { display: flex; flex-direction: column-reverse; padding: .9rem; min-width: 0; }
+.metrics div + div { border-inline-start: 1px solid var(--line); }
+.metrics dt { font-size: .8rem; color: var(--muted); }
+.metrics dd { font: 500 2.5rem/1.1 Georgia, serif; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, .38fr); gap: .75rem; }
+label { display: block; font-size: .8rem; font-weight: 650; margin-bottom: .35rem; }
+input, select { width: 100%; min-height: 2.65rem; padding: .45rem .65rem; color: inherit; font: inherit; border: 1px solid #829589; border-radius: .25rem; background: #fff; }
+.count { margin: .8rem 0; }
+.feed { display: grid; gap: .85rem; }
+.opportunity { background: #fff; border: 1px solid var(--line); border-inline-start: 4px solid #8e9a92; padding: clamp(1rem, 4vw, 2rem); }
+.opportunity[data-status="recommend"] { border-inline-start-color: var(--accent); }
+.opportunity[data-status="investigate"] { border-inline-start-color: #98681a; }
+.account { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .7rem; }
+.account p { color: var(--muted); font-size: .86rem; margin-top: .3rem; }
+.status { display: inline-block; padding: .16rem .55rem; border-radius: .2rem; font-size: .76rem; background: #e8ece9; font-weight: 650; }
+[data-status="recommend"] .status { background: #d9eee3; color: #184532; }
+[data-status="investigate"] .status { background: #fae9cb; color: #61420c; }
+.summary { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.3rem; }
+.summary p, article > p { max-width: 70ch; }
+.followup { margin-top: 1rem; border-inline-start: 2px solid var(--line); padding-inline-start: .75rem; }
+.followup h3 { margin-top: 0; }
+details { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .75rem; }
+details p { margin-top: .55rem; }
+summary { cursor: pointer; color: var(--accent); font-size: .86rem; font-weight: 650; }
+.timeline, .history { padding: 0; list-style: none; }
+.history > li { padding: .75rem 0; border-top: 1px solid var(--line); }
+.event { display: grid; grid-template-columns: 7.1rem 1fr; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.event:target { background: var(--paper); }
+.event time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.event ul { padding-left: 1.15rem; }
+.coverage { margin: -1rem 0 1.25rem; }
+.coverage li + li { margin-top: 1rem; }
+.coverage p { white-space: pre-line; }
+@media (max-width: 35rem) {
+  main { padding-top: 1.75rem; }
+  .summary, .event { grid-template-columns: 1fr; gap: 0; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metrics div:nth-child(3) { border-inline-start: 0; }
+  .metrics div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .filters { grid-template-columns: 1fr; }
+}
+</style>
+<script src="/theme-init.js"></script><link rel="stylesheet" href="/demos/portfolio-theme.css"></head>
+<body><a class="portfolio-return" href="/work/buying-signal-engine/">← Back to the project</a><main>
+  <header class="intro">
+    <p class="context"><a href="https://north.cloud/">North.cloud</a> / Dated evidence replay / <time datetime="2026-12-01">2026-12-01</time></p>
+    <h1>Buying Signal Intelligence</h1>
+    <p>Follow up on Stream&#x27;s production cutover and the relevance of North.cloud to cost measurement during the migration.</p>
+  </header>
+  <dl class="metrics"><div><dt>Worth approaching</dt><dd>1</dd></div><div><dt>Investigate further</dt><dd>0</dd></div><div><dt>Dismissed</dt><dd>0</dd></div><div><dt>Follow-ups due</dt><dd>0</dd></div></dl>
+  <details class="coverage">
+    <summary>Research coverage · 2 runs</summary>
+    <ul><li><strong>2026-12-01 · Follow up</strong>
+                         <p>Follow up on Stream&#x27;s production cutover and the relevance of North.cloud to cost measurement during the migration.</p><p>Revisited the saved August decision using Stream&#x27;s December 1 engineering update. The update confirms production cutovers to GCP and describes Stream&#x27;s cost estimates and database operations tooling. Current AWS and GCP cost reporting, FinOps tooling, and commitments remain unknown.</p></li><li><strong>2026-08-22 · Discovery</strong>
+                         <p>Named-account review of Stream for North.cloud&#x27;s AWS and GCP cost allocation and commitment management.</p><p>Reviewed Stream&#x27;s August 22, 2026 infrastructure vacancy on the Techstars Job Board. Buyer evidence for this run is limited to the dated posting.</p></li></ul>
+  </details>
+  <div class="filters">
+    <div><label for="search">Search accounts</label><input id="search" type="search" placeholder="Company or business change"></div>
+    <div><label for="status">Decision</label><select id="status"><option value="">All decisions</option><option value="recommend">Worth approaching</option><option value="investigate">Investigate further</option><option value="dismissed">Dismissed</option></select></div>
+  </div>
+  <p id="result-count" class="count" role="status">1 account</p>
+  <div class="feed">
+      <article class="opportunity" data-status="recommend" data-search="stream getstream.io stream has moved 26 production postgres databases to gcp, and the broader migration is still in progress. the infrastructure hiring notice identified lower cloud cost per unit of traffic as a success measure.">
+        <header class="account">
+          <div><h2>Stream</h2><p>getstream.io</p></div>
+          <span class="status">Worth approaching</span>
+        </header>
+        <h3>What changed</h3><p>Stream has moved 26 production Postgres databases to GCP, and the broader migration is still in progress. The infrastructure hiring notice identified lower cloud cost per unit of traffic as a success measure.</p>
+        <h3>Decision</h3><p>The confirmed production cutovers answer the saved timing question and give the infrastructure team actual GCP spend to compare with its AWS baseline. Stream already reports expected savings and has built database operations tooling. An exploratory conversation should establish what its current cost reporting covers and whether it leaves any work in validating savings across the migration.</p>
+        <small>Assessed 2026-12-01 · Updated in latest run</small>
+        <div class="summary">
+          <section><h3>Why the product might help</h3><p>North.cloud could help attribute the AWS RDS baseline and actual GCP compute, storage, and networking charges to the migrated workloads, then compare their cost per unit of traffic and distinguish temporary migration charges from ongoing spend where both apply.</p></section>
+          <section><h3>Conversation angle</h3><p>How are you comparing AWS RDS and GCP cost per unit of traffic for the databases you&#x27;ve moved, and how much of that comparison can your current reporting already handle?</p>
+            <small>Infrastructure engineering · Cloud cost management</small></section>
+        </div>
+        <h3>Open questions</h3><ul><li>What tools or reports does Stream already use to attribute AWS and GCP costs to the same workloads?</li><li>Can Stream distinguish temporary migration expenses from ongoing GCP costs, and does any meaningful AWS spend remain?</li><li>Do existing AWS or GCP commitments affect the remaining migration decisions?</li></ul>
+        
+        <details>
+          <summary>Evidence and decision history</summary>
+          <h3>Decision history</h3><ol class="history"><li>
+          <strong>2026-12-01 · Worth approaching</strong>
+          <p>The confirmed production cutovers answer the saved timing question and give the infrastructure team actual GCP spend to compare with its AWS baseline. Stream already reports expected savings and has built database operations tooling. An exploratory conversation should establish what its current cost reporting covers and whether it leaves any work in validating savings across the migration.</p>
+          <small><a href="#event-stream-infrastructure-hiring-2026-08-22">Stream posts infrastructure role for planned AWS-to-GCP migration</a> · <a href="#event-stream-gcp-database-cutover-update-2026-12-01">Stream reports 26 production Postgres databases migrated to GCP</a></small>
+          <small>Counterevidence · <a href="#event-stream-migration-cost-and-operations-update-2026-12-01">Stream reports infrastructure savings and in-house database operations tooling</a></small>
+        </li><li>
+          <strong>2026-08-22 · Investigate further</strong>
+          <p>North.cloud could help Stream attribute spend across AWS and GCP during production overlap. The vacancy establishes the plan and cost objective. An implementation milestone or a disclosed need to track costs across the transition would establish why the conversation is timely.</p>
+          <small><a href="#event-stream-infrastructure-hiring-2026-08-22">Stream posts infrastructure role for planned AWS-to-GCP migration</a></small>
+          
+        </li></ol>
+          <h3>Source timeline</h3><ol class="timeline"><li class="event" id="event-stream-gcp-database-cutover-update-2026-12-01">
+      <time datetime="2026-12-01">2026-12-01</time>
+      <div><strong>Stream reports 26 production Postgres databases migrated to GCP</strong><ul><li>
+          <p>Stream reports that it migrated 26 of roughly 50 production Postgres databases to CloudNativePG on GCP, covering 17 TB with no unplanned customer-facing downtime. The database migration began on AWS RDS, used GCP Cloud SQL as an intermediate step, and remains underway. Stream also describes cutting application traffic from AWS EC2 to Kubernetes during the earlier RDS-to-Cloud SQL cutover.</p>
+          <a href="https://getstream.io/blog/rds-to-cloudnativepg-migration/">Navigating Unknowns While Migrating 50-ish Database Instances Online</a>
+          <small>Published 2026-12-01 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-stream-migration-cost-and-operations-update-2026-12-01">
+      <time datetime="2026-12-01">2026-12-01</time>
+      <div><strong>Stream reports infrastructure savings and in-house database operations tooling</strong><ul><li>
+          <p>Stream estimated database costs using ranges for inputs such as compute, storage, I/O, and bandwidth. It reports infrastructure savings in line with expectations and describes in-house CLI tools and AI skills for several database operating tasks, including failover, scaling, upgrades, and recovery.</p>
+          <a href="https://getstream.io/blog/rds-to-cloudnativepg-migration/">Navigating Unknowns While Migrating 50-ish Database Instances Online</a>
+          <small>Published 2026-12-01 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li><li class="event" id="event-stream-infrastructure-hiring-2026-08-22">
+      <time datetime="2026-08-22">2026-08-22</time>
+      <div><strong>Stream posts infrastructure role for planned AWS-to-GCP migration</strong><ul><li>
+          <p>Stream advertised a staff infrastructure role on August 22. The posting describes a plan to move from AWS to GCP and onto Kubernetes over the next year and to move 35 to 40 PostgreSQL shards from managed RDS to self-hosted infrastructure. The role would measure cloud efficiency using spend and utilization data, with lower cloud cost per unit of traffic as a success measure. Experience with cloud commitments and reservations was a bonus qualification.</p>
+          <a href="https://jobs.techstars.com/companies/stream/jobs/90816972-senior-infrastructure-engineer">Staff Software Engineer, Infrastructure @ Stream | Techstars Job Board</a>
+          <small>Published 2026-08-22 · Researched 2026-12-07</small>
+        </li></ul></div>
+    </li></ol>
+        </details>
+      </article></div>
+</main>
+<script>
+  const query = document.querySelector('#search');
+  const status = document.querySelector('#status');
+  const results = document.querySelector('#result-count');
+  const cards = Array.from(document.querySelectorAll('.opportunity'));
+  function filter() {
+    const keywords = query.value.trim().toLowerCase();
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = !card.dataset.search.includes(keywords) || Boolean(status.value && card.dataset.status !== status.value);
+      visible += Number(!card.hidden);
+    }
+    results.textContent = visible + (visible === 1 ? ' account' : ' accounts');
+  }
+  query.addEventListener('input', filter);
+  status.addEventListener('change', filter);
+</script>
+</body></html>
