@@ -54,8 +54,10 @@ npm run check:a11y
 
 ## Assets and credits
 
-Libre Caslon Text and Plus Jakarta Sans (used by the project demos) and vectorized Allura lettering are licensed under SIL OFL; licenses are in `public/fonts/`. The signature requires no font request. Artwork, routing maps, correspondence illustrations and grain are local. Screenshots document the user's own work; illustrated samples imply no client relationships or revenue.
+Libre Caslon Text and Plus Jakarta Sans (used by the archived design studies) and vectorized Allura lettering are licensed under SIL OFL; licenses are in `public/fonts/`. The signature requires no font request. Artwork, routing maps, correspondence illustrations and grain are local. Screenshots document the user's own work; illustrated samples imply no client relationships or revenue.
 
 Tool logos identify tools used without implying endorsement: Claude Code, Apollo, n8n and Python from [SVGL](https://svgl.app/); HubSpot from [Simple Icons](https://simpleicons.org/); Clay's favicon from [Clay](https://www.clay.com/). Python asset tools are optional; committed assets suffice for builds.
+
+`node scripts/brand-images.mjs` draws the tab icon, `avatar.png`, the link preview images and the demo pages' stills from a running preview of the site, so they always match it. `brand-assets.py`, `project-cards.py` and `render-social-video.py` draw the previous look and are kept for reference. The demos share `public/demos/portfolio-theme.css`.
 
 The look lives in `src/app/site.css`: one ultramarine ink, square corners, Mona Sans for text and Departure Mono for project figures (both SIL OFL, licences in `public/fonts/`). The dithered art is drawn live with WebGL2 in `src/dither/`; `src/data/scenes.ts` maps a scene to each project. The hover sweep on service rows and buttons is a CSS mask from `public/assets/dither-edge.png`.

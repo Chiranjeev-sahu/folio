@@ -1,51 +1,95 @@
-@import url('/fonts/fonts.css');
+/* The portfolio's one-ink look for the project demos. Loaded after each demo's own styles. */
+@font-face { font-family: 'Mona Sans'; font-weight: 200 900; font-display: swap; src: url(/fonts/mona-sans.woff2) format('woff2'); }
+@font-face { font-family: 'Departure Mono'; font-weight: 400; font-display: swap; src: url(/fonts/departure-mono.woff2) format('woff2'); }
 
 :root {
   color-scheme: light;
-  --canvas: #f4f4f2;
-  --paper: #ffffff;
-  --ink: #181818;
-  --muted: #484848;
-  --line: #d7d7d4;
-  --card-line: #d7d7d4;
-  --accent: #173bf0;
-  --green: var(--accent);
-  --soft: #edf0ff;
-  --surface: #ffffff;
-  --on-accent: #ffffff;
-  --positive: #20563b;
-  --positive-wash: #e5f2e9;
-  --warning: #72541c;
-  --warning-wash: #f4eedf;
-  --serif: 'Libre Caslon Text', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --paper: #ffffff; --ink: #0c0c2e; --muted: #4b4c72; --line: #d9daf0; --edge: #7c7ea6; --accent: #1515c9;
+  --field: #1515c9; --field-line: #5a60ec; --on-field-2: #d3d6ff;
+  --sans: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --pixel: 'Departure Mono', ui-monospace, monospace;
+  --sweep: cubic-bezier(.35, .15, .2, 1); --gutter: max(clamp(20px, 3.4vw, 52px), calc((100vw - 1560px) / 2));
 }
-:root[data-theme=dark] {
-  color-scheme: dark;
-  --canvas: #101218;
-  --paper: #171b24;
-  --ink: #f0f0ed;
-  --muted: #b3bbcc;
-  --line: #343e52;
-  --card-line: #343e52;
-  --accent: #a8b8ff;
-  --soft: #232c45;
-  --surface: #1c2230;
-  --on-accent: #121b38;
-  --positive: #a1d6b7;
-  --positive-wash: #20392e;
-  --warning: #efca91;
-  --warning-wash: #3b3020;
+:root[data-theme=dark] { color-scheme: dark; --paper: #07071c; --ink: #eeefff; --muted: #a9acd8; --line: #24254f; --edge: #6a6da6; --accent: #a3a9ff; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--sans); font-weight: 500; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--field); color: #fff; }
+
+/* The blue opening, with the project's own scene drawn at one image pixel per dither cell. */
+.demo-bar, :is(.hero, .intro) { position: relative; color: #fff; }
+.demo-bar { z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding-inline: var(--gutter); }
+.demo-home img { display: block; }
+.portfolio-return { font-weight: 500; font-size: 16px; text-decoration: none; }
+.demo-bar a, :is(.hero, .intro) a:not(.button) { color: #fff; }
+.demo-bar :focus-visible, :is(.hero, .intro) :focus-visible { outline-color: #fff; }
+:is(.hero, .intro) { isolation: isolate; margin-top: -72px; padding-top: 72px; }
+:is(.hero, .intro)::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--field) url(/assets/scene-hourglass.png) 100% 100% / 1920px 720px no-repeat; image-rendering: pixelated; }
+.intro::before { background-image: url(/assets/scene-dish.png); }
+:is(.hero, .intro) h1 { font-size: clamp(42px, 5.6vw, 88px); line-height: .98; letter-spacing: -.05em; }
+
+/* Controls */
+label { font-size: 15px; font-weight: 500; }
+:is(input, select) { min-height: 50px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--sans); }
+::placeholder { color: var(--muted); opacity: 1; }
+summary { width: fit-content; color: var(--accent); font-size: 16px; font-weight: 500; cursor: pointer; }
+summary::marker { font-size: .8em; }
+@media (hover: hover) { summary:hover, .portfolio-return:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+
+/* Verdicts read by weight of ink: solid, outlined, then plain. The words always say which. */
+.status { display: inline-block; padding: 5px 10px; border: 1px solid var(--line); border-radius: 0; background: none; color: var(--muted); font: 500 14px/1.3 var(--sans); white-space: nowrap; }
+.status.recommended, [data-status=recommend] .status { border-color: var(--field); background: var(--field); color: #fff; }
+.status.lead, [data-status=investigate] .status { border-color: var(--accent); background: none; color: var(--accent); }
+
+/* Buying Signal Intelligence */
+.signal-demo main { width: auto; margin: 0; padding: 0 var(--gutter) 120px; }
+.signal-demo .intro { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(640px, 82svh); padding-bottom: clamp(32px, 4vw, 56px); }
+.signal-demo h1 { max-width: 7em; margin: 14px 0 22px; }
+.signal-demo .intro p { max-width: 31em; color: #fff; font-size: 18px; line-height: 1.5; }
+.signal-demo .intro .context { margin: 0; font-size: 16px; }
+.signal-demo .metrics { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px 24px; margin: 0; padding: clamp(40px, 5vw, 72px) 0; border: 0; }
+.signal-demo .metrics div { padding: 0; border: 0; }
+.signal-demo .metrics dd { color: var(--accent); font: 400 52px/1 var(--pixel); letter-spacing: -.04em; }
+.signal-demo .metrics dt { margin-top: 12px; color: var(--muted); font-size: 16px; }
+.signal-demo .coverage { margin: 0 0 40px; padding: 0; border: 0; }
+.signal-demo .coverage ul { max-width: 72ch; margin: 24px 0 0; padding: 0; list-style: none; }
+.signal-demo .filters { gap: 16px; }
+.signal-demo .count { margin: 18px 0 28px; color: var(--muted); font-size: 16px; }
+.signal-demo .feed { gap: 0; }
+.signal-demo .opportunity { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); column-gap: clamp(32px, 5vw, 88px); padding: clamp(36px, 4vw, 60px) 0; border: 0; border-top: 1px solid var(--line); background: none; }
+.signal-demo .opportunity > * { grid-column: 2; min-width: 0; }
+.signal-demo .opportunity > .account { grid-column: 1; grid-row: 1 / span 30; display: block; }
+.signal-demo .account > * { position: static; }
+.signal-demo .account h2 { font-size: clamp(28px, 2.7vw, 42px); line-height: 1.06; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.signal-demo .account p { margin: 8px 0 20px; font-size: 16px; }
+.signal-demo h3 { margin-top: 28px; font-size: 17px; line-height: 1.4; letter-spacing: -.01em; }
+.signal-demo .account + h3 { margin-top: 4px; }
+.signal-demo :is(h3 + p, h3 + ul) { margin-top: 4px; }
+.signal-demo .opportunity ul { padding-left: 18px; }
+.signal-demo small { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.signal-demo .summary { gap: 0 40px; }
+.signal-demo .followup { border-color: var(--line); }
+.signal-demo .opportunity details { margin-top: 32px; padding: 0; border: 0; }
+.signal-demo .event { grid-template-columns: 7.5rem 1fr; padding: 18px 0; }
+.signal-demo .event ul { display: grid; gap: 16px; margin: 8px 0 0; padding: 0; list-style: none; }
+.signal-demo .event:target { background: none; box-shadow: -16px 0 var(--paper), -18px 0 var(--accent); }
+.signal-demo .history > li { padding: 18px 0; }
+
+@media (max-width: 800px) {
+  /* On a narrow screen the words come first and the object stands beneath them. */
+  :is(.hero, .intro)::before { background-size: 1280px 480px; background-position: calc(50vw - 1082px) calc(100% + 44px); }
+  .intro::before { background-image: linear-gradient(var(--field), transparent), url(/assets/scene-dish.png); background-size: 100% 110px, 1280px 480px; background-position: 0 calc(100% - 326px), calc(50vw - 1082px) calc(100% + 44px); }
+  :is(.hero, .signal-demo .intro) { padding-bottom: 420px; min-height: 0; }
+  .signal-demo .intro { padding-top: 112px; }
+  .signal-demo .opportunity { display: block; }
+  .signal-demo .account + h3 { margin-top: 24px; }
+  .signal-demo .metrics { grid-template-columns: 1fr 1fr; }
+  .signal-demo .summary, .signal-demo .event { grid-template-columns: minmax(0, 1fr); }
 }
-body { background: var(--canvas); font-family: var(--sans); }
-h1, h2, .metrics dd { font-family: var(--serif); }
-:focus-visible { outline-color: var(--accent); }
-:is(input, select, .opportunity) { background: var(--surface); border-color: var(--line); }
-.opportunity { border-inline-start-color: var(--line); }
-.opportunity[data-status=investigate] { border-inline-start-color: var(--warning); }
-.status { background: var(--soft); color: var(--muted); }
-.status.recommended, [data-status=recommend] .status { background: var(--positive-wash); color: var(--positive); }
-.status.lead, [data-status=investigate] .status { background: var(--warning-wash); color: var(--warning); }
-.button, .symbol, .filters button[aria-pressed=true] { color: var(--on-accent); }
-.button:hover { background: var(--accent); filter: brightness(.92); }
-.portfolio-return { display: block; padding: 14px max(20px, calc((100% - 1160px) / 2)); border-bottom: 1px solid var(--line); font: 500 .8rem/1.5 var(--sans); }
+@media (max-width: 560px) { .signal-demo .filters { grid-template-columns: minmax(0, 1fr); } .portfolio-return { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .demo-bar { display: none; } :is(.hero, .intro) { color: #000; } :is(.hero, .intro)::before { display: none; } }
