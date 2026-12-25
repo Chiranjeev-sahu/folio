@@ -79,10 +79,16 @@ summary::marker { font-size: .8em; }
 .signal-demo .event:target { background: none; box-shadow: -16px 0 var(--paper), -18px 0 var(--accent); }
 .signal-demo .history > li { padding: 18px 0; }
 
+@media (min-width: 801px) and (max-width: 1180px) {
+  /* Beside the words there is only room for a smaller object, and the words stop before it. */
+  :is(.hero, .intro)::before { background-size: 1280px 480px; }
+  .intro::before { background-image: linear-gradient(var(--field), transparent), url(/assets/scene-dish.png); background-size: 100% 110px, 1280px 480px; background-position: 0 calc(100% - 370px), 100% 100%; }
+  :is(.hero-copy, .signal-demo .intro) > p { max-width: min(31em, 100vw - 340px - var(--gutter)); }
+}
 @media (max-width: 800px) {
   /* On a narrow screen the words come first and the object stands beneath them. */
-  :is(.hero, .intro)::before { background-size: 1280px 480px; background-position: calc(50vw - 1082px) calc(100% + 44px); }
-  .intro::before { background-image: linear-gradient(var(--field), transparent), url(/assets/scene-dish.png); background-size: 100% 110px, 1280px 480px; background-position: 0 calc(100% - 326px), calc(50vw - 1082px) calc(100% + 44px); }
+  :is(.hero, .intro)::before { background-size: 1280px 480px; background-position: max(50vw - 1082px, 100vw - 1280px) calc(100% + 44px); }
+  .intro::before { background-image: linear-gradient(var(--field), transparent), url(/assets/scene-dish.png); background-size: 100% 110px, 1280px 480px; background-position: 0 calc(100% - 326px), max(50vw - 1082px, 100vw - 1280px) calc(100% + 44px); }
   :is(.hero, .signal-demo .intro) { padding-bottom: 420px; min-height: 0; }
   .signal-demo .intro { padding-top: 112px; }
   .signal-demo .opportunity { display: block; }
