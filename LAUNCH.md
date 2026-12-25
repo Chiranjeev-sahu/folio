@@ -4,10 +4,6 @@ The static build is configured for **https://chiranjeev.me**. `SITE_URL` overrid
 
 Run `npm ci`, `npm run build`, then `npm run check`. The checks validate local assets, document language, page headings, structured-data syntax, canonical URLs and sitemap membership. Next.js produces the static site in `out/`. The site has no database or email-sending backend. Production pages use Google Analytics 4 stream `G-E2ZQYPBKNE`.
 
-## Domain connection
-
-The registered Sites project is recorded in `.openai/hosting.json`. Hosting and custom-domain verification are separate. After successful publication, attach `chiranjeev.me` using Sites and use only the DNS values returned by that operation. The apex hostname needs the returned A records and any verification records. Do not invent an IP address or delete unrelated email/MX/TXT records. Custom-domain HTTPS is active only after the host verifies the records and issues its certificate.
-
 ## Search setup after the domain is live
 
 1. Verify `https://chiranjeev.me/` loads without an authentication gate and the canonical URLs match it.
@@ -22,6 +18,6 @@ Sources: [Google SEO guide](https://developers.google.com/search/docs/fundamenta
 
 ## Publishing future changes
 
-The Next.js migration is isolated on `codex/nextjs-port`. Do not merge or publish it until the user explicitly approves the migration. GitHub tag `pre-nextjs-v22` and branch `backup/pre-nextjs-v22` preserve the production source before migration.
+Since 25 December 2026, `chiranjeev.me` is served by the Vercel project `folio`. Every push to `main` on GitHub builds and publishes the site. `vercel.json` serves the static export exactly as built, so `.html` demo addresses keep working; without it Vercel drops the extension and those links return 404.
 
-Retain the existing project ID. Follow the Sites source helper workflow to push a source commit, package the matching build and deploy that saved version. Use the current audience from Sites. Never put temporary source credentials in the repository, a shell command or a file.
+DNS is managed at Namecheap: one A record for `@` points to `216.198.79.1` (Vercel). Leave the Zoho MX, SPF, DKIM and DMARC records and the Google verification record in place. The previous OpenAI Sites addresses were `162.159.143.30` and `172.66.3.26`.
