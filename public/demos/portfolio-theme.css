@@ -1,0 +1,51 @@
+@import url('/fonts/fonts.css');
+
+:root {
+  color-scheme: light;
+  --canvas: #f4f4f2;
+  --paper: #ffffff;
+  --ink: #181818;
+  --muted: #484848;
+  --line: #d7d7d4;
+  --card-line: #d7d7d4;
+  --accent: #173bf0;
+  --green: var(--accent);
+  --soft: #edf0ff;
+  --surface: #ffffff;
+  --on-accent: #ffffff;
+  --positive: #20563b;
+  --positive-wash: #e5f2e9;
+  --warning: #72541c;
+  --warning-wash: #f4eedf;
+  --serif: 'Libre Caslon Text', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --canvas: #101218;
+  --paper: #171b24;
+  --ink: #f0f0ed;
+  --muted: #b3bbcc;
+  --line: #343e52;
+  --card-line: #343e52;
+  --accent: #a8b8ff;
+  --soft: #232c45;
+  --surface: #1c2230;
+  --on-accent: #121b38;
+  --positive: #a1d6b7;
+  --positive-wash: #20392e;
+  --warning: #efca91;
+  --warning-wash: #3b3020;
+}
+body { background: var(--canvas); font-family: var(--sans); }
+h1, h2, .metrics dd { font-family: var(--serif); }
+:focus-visible { outline-color: var(--accent); }
+:is(input, select, .opportunity) { background: var(--surface); border-color: var(--line); }
+.opportunity { border-inline-start-color: var(--line); }
+.opportunity[data-status=investigate] { border-inline-start-color: var(--warning); }
+.status { background: var(--soft); color: var(--muted); }
+.status.recommended, [data-status=recommend] .status { background: var(--positive-wash); color: var(--positive); }
+.status.lead, [data-status=investigate] .status { background: var(--warning-wash); color: var(--warning); }
+.button, .symbol, .filters button[aria-pressed=true] { color: var(--on-accent); }
+.button:hover { background: var(--accent); filter: brightness(.92); }
+.portfolio-return { display: block; padding: 14px max(20px, calc((100% - 1160px) / 2)); border-bottom: 1px solid var(--line); font: 500 .8rem/1.5 var(--sans); }

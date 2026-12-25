@@ -22,7 +22,8 @@ for(const route of publicRoutes){
   if(route==='/work/')assert.equal(graph.find(node=>node['@type']==='ItemList').itemListElement.length,projects.length);
   if(projects.some(project=>route===`/work/${project.slug}/`)){
     assert(/href="\/services\/#/.test(html),`Case study lacks a related-service link: ${route}`);
-    assert(html.includes('Discuss your GTM workflow'));
+    const nextStep=html.match(/<section id="next-step"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert(nextStep?.includes('href="/contact/"'), `Case study lacks a project contact link: ${route}`);
   }
 }
 const sitemap=await fs.readFile('out/sitemap.xml','utf8');

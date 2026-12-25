@@ -41,17 +41,17 @@ export function CaseExamplePanel({ definition }: { definition: CaseExample }) {
   }, [animate, scope, selected]);
 
   return <div className="scenario-lab" ref={scope}>
-    <div className="scenario-intro"><h2>{definition.title}</h2><p>{definition.intro}</p>
-      <fieldset className="scenario-options"><legend>Choose a sample</legend><div className={`scenario-choices${ready ? ' has-indicator' : ''}`}>
+    <div className="scenario-intro"><h2>{definition.title}</h2>
+      <fieldset className="scenario-options"><legend>Choose a scenario</legend><div className={`scenario-choices${ready ? ' has-indicator' : ''}`}>
         <span className="scenario-indicator" aria-hidden="true" ref={indicator} style={{ transition: 'none', visibility: ready ? 'visible' : 'hidden' }} />
         {definition.scenarios.map(([label], index) => <label key={label}><input className="sr-only" type="radio" name="case-scenario" value={index} defaultChecked={index === 0} onChange={() => { setSelected(index); setAnnounced(true); }} /><span>{label}</span></label>)}
-      </div></fieldset><p className="scenario-disclosure">Illustrative scenarios using sample data.</p>
+      </div></fieldset>
     </div>
     <div className="scenario-panels"><dl className="scenario-checks">{definition.checks.map((check, column) => {
       const samples = new Map<string, number[]>();
       definition.scenarios.forEach(([, values], index) => { const value = values[column]; samples.set(value, [...(samples.get(value) || []), index]); });
       return <div key={check}><dt>{check}</dt><dd className="scenario-stack">{[...samples].map(([value, indices]) => <span key={value} data-samples={indices.join(' ')} aria-hidden={ready ? !indices.includes(selected) : undefined}>{value}</span>)}</dd></div>;
     })}</dl><div className="scenario-outcome"><div className="scenario-stack" aria-hidden="true">{definition.scenarios.map(([, , state], index) => <span key={index} className="scenario-symbol" data-state={state} data-samples={index} aria-hidden={ready ? selected !== index : undefined}>{{ pass: '✓', hold: '…', stop: '↳' }[state]}</span>)}</div><div className="scenario-stack">{definition.scenarios.map(([, , , decision, explanation], index) => <div key={index} className="scenario-answer" data-samples={index} aria-hidden={ready ? selected !== index : undefined}><h3>{decision}</h3><p>{explanation}</p></div>)}</div></div></div>
-    <p className="sr-only" aria-live="polite" data-scenario-status>{announced ? `${answer[3]}. ${answer[4]}` : ''}</p>
+    <p className="sr-only" aria-live="polite" data-scenario-status>{announced ? `${answer[3]} ${answer[4]}` : ''}</p>
   </div>;
 }

@@ -1,13 +1,53 @@
 // Update these dates only after meaningful changes to the corresponding page.
 export const searchPages: Record<string,{title:string;description:string;modified:string}> = {
-  '/': {title:'Chiranjeev Kumar Sahu | Freelance GTM Engineer',description:'Freelance GTM engineer building custom applications, outbound automation and AI research tools for startup founders. Explore documented builds by Chiranjeev Kumar Sahu.',modified:'2026-12-10'},
-  '/work/': {title:'GTM Engineering Projects & Case Studies | Chiranjeev Sahu',description:'Explore GTM engineering case studies in ICP research, buying-signal monitoring, lead qualification, outbound automation, and inbound routing.',modified:'2026-12-10'},
-  '/services/': {title:'GTM Engineering & Automation Services | Chiranjeev Sahu',description:'Custom GTM applications, outbound automation, AI research tools, data enrichment and CRM workflows for startup founders. See the services and related builds.',modified:'2026-12-03'},
-  '/about/': {title:'About Chiranjeev Kumar Sahu | Freelance GTM Engineer',description:'Meet Chiranjeev Kumar Sahu, a freelance GTM engineer building research tools, outbound systems and CRM workflows. Learn how he approaches the work.',modified:'2026-12-03'},
-  '/contact/': {title:'Contact Chiranjeev Sahu | GTM Engineering Projects',description:'Discuss a custom GTM application, outbound workflow, AI research tool or CRM integration with Chiranjeev Kumar Sahu. Email directly or connect on LinkedIn.',modified:'2026-12-03'},
-  '/work/ai-gtm-engine/': {title:'AI Lead Research & Qualification | Chiranjeev Sahu',description:'Inside the AI GTM Engine: sourced buying signals, current contacts, independent email verification and evidence-led qualification. Documented assessment build.',modified:'2026-12-03'},
-  '/work/ai-powered-outbound/': {title:'Apollo, Clay & HubSpot Outbound Automation | Chiranjeev Sahu',description:'An outbound automation case study connecting ICP sourcing, verified founder contacts, fact-based email drafts and HubSpot records. Sandbox build; no emails sent.',modified:'2026-12-03'},
-  '/work/speed-to-lead/': {title:'n8n Lead Routing & CRM Automation | Chiranjeev Sahu',description:'An n8n inbound lead-routing case study: Tally intake, Apollo enrichment, deterministic scoring, HubSpot records and signed Slack decisions. Sandbox demonstration.',modified:'2026-12-03'},
-  '/work/reverse-icp/': {title:'Reverse ICP & Account Targeting | Chiranjeev Sahu',description:'A Codex workflow that works backward from deal evidence to create targeting plays and research accounts with documented buying situations.',modified:'2026-12-10'},
-  '/work/buying-signal-engine/': {title:'Buying Signal Intelligence Engine | Chiranjeev Sahu',description:'A Codex and Python workflow that tracks account changes, saves open questions, and revisits outreach decisions as new evidence arrives.',modified:'2026-12-10'},
+  "/": {
+    "title": "Chiranjeev Kumar Sahu | Freelance GTM Engineer",
+    "description": "Freelance GTM engineer building custom applications, outbound automation and AI research tools for startup founders. Explore documented builds by Chiranjeev Kumar Sahu.",
+    "modified": "2026-12-10"
+  },
+  "/work/": {
+    "title": "GTM Engineering Projects & Case Studies | Chiranjeev Sahu",
+    "description": "Explore GTM engineering case studies in ICP research, buying-signal monitoring, lead qualification, outbound automation and inbound routing.",
+    "modified": "2026-12-10"
+  },
+  "/services/": {
+    "title": "GTM Engineering & Automation Services | Chiranjeev Sahu",
+    "description": "Custom GTM applications, outbound automation, AI research tools, data enrichment and CRM workflows for startup founders. See the services and related builds.",
+    "modified": "2026-12-03"
+  },
+  "/about/": {
+    "title": "About Chiranjeev Kumar Sahu | Freelance GTM Engineer",
+    "description": "Meet Chiranjeev Kumar Sahu, a freelance GTM engineer building research tools, outbound systems and CRM workflows. Learn how he approaches the work.",
+    "modified": "2026-12-03"
+  },
+  "/contact/": {
+    "title": "Contact Chiranjeev Sahu | GTM Engineering Projects",
+    "description": "Discuss a custom GTM application, outbound workflow, AI research tool or CRM integration with Chiranjeev Kumar Sahu. Email directly or connect on LinkedIn.",
+    "modified": "2026-12-03"
+  },
+  "/work/ai-gtm-engine/": {
+    "title": "AI Lead Research & Qualification | Chiranjeev Sahu",
+    "description": "Chiranjeev Sahu’s Python and SQLite research engine qualified 30 leads from 36 accounts using sourced buying signals and independent email verification.",
+    "modified": "2026-12-03"
+  },
+  "/work/ai-powered-outbound/": {
+    "title": "Apollo, Clay & HubSpot Outbound Automation | Chiranjeev Sahu",
+    "description": "How Chiranjeev Sahu connected Apollo, Clay and HubSpot to deliver 32 verified founder contacts with email drafts grounded in company research.",
+    "modified": "2026-12-03"
+  },
+  "/work/speed-to-lead/": {
+    "title": "n8n Lead Routing & CRM Automation | Chiranjeev Sahu",
+    "description": "Inside Chiranjeev Sahu’s 49-node n8n workflow for scoring inbound leads, matching HubSpot records and acting on qualification decisions from Slack.",
+    "modified": "2026-12-03"
+  },
+  "/work/reverse-icp/": {
+    "title": "Reverse ICP & Account Targeting | Chiranjeev Sahu",
+    "description": "A Codex workflow that works backward from deal evidence to create targeting plays and research accounts with documented buying situations.",
+    "modified": "2026-12-10"
+  },
+  "/work/buying-signal-engine/": {
+    "title": "Buying Signal Intelligence Engine | Chiranjeev Sahu",
+    "description": "A Codex and Python workflow that tracks account changes, saves open questions, and revisits outreach decisions as new evidence arrives.",
+    "modified": "2026-12-10"
+  }
 };

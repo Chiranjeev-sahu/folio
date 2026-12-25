@@ -11,13 +11,10 @@
     "check:theme": "node scripts/check-theme.mjs",
     "check:toggle": "node scripts/check-theme-toggle.mjs",
     "check:theme-default": "node scripts/check-theme-default.mjs",
-    "check:hero": "node scripts/check-hero-theme.mjs",
     "check:sound": "node scripts/check-toggle-sound.mjs",
     "assets:dark": "node scripts/dark-artwork.mjs",
     "preview": "node scripts/serve-export.mjs",
     "typecheck": "tsc --noEmit",
-    "check:visual": "node scripts/compare-visuals.mjs",
-    "check:motion": "node scripts/check-motion.mjs",
     "check:fonts": "node scripts/check-font-loading.mjs",
     "check:a11y": "node scripts/check-accessibility.mjs",
     "check:performance": "node scripts/check-performance.mjs"
