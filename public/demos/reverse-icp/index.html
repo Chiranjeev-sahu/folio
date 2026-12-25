@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Three Codex case studies tracing deal evidence to targeting strategy and researched accounts.">
+    <title>Reverse ICP · Case studies</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="report.js" defer></script>
+    <script src="vanta.js" defer></script>
+    <script src="gorgias.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to findings</a>
+    <header class="masthead">
+      <div class="shell bar">
+        <a class="wordmark" href="#main"><span class="symbol" aria-hidden="true">↶</span> Reverse ICP</a>
+        <nav aria-label="Report sections">
+          <a href="#strategy">Strategy</a>
+          <a href="#accounts">Accounts</a>
+          <a href="#investigation">Investigation</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="main">
+      <nav class="case-picker" aria-label="Case studies">
+        <a href="index.html" data-case="reonic">Reonic</a>
+        <a href="?case=vanta" data-case="vanta">Vanta</a>
+        <a href="?case=gorgias" data-case="gorgias">Gorgias</a>
+      </nav>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow" id="case-label">Reonic / UK case study</p>
+          <h1 id="hero-title">An investigation into who to target next.</h1>
+          <p id="summary" class="lede"></p>
+          <p id="data-note" class="data-note" hidden></p>
+          <div class="hero-actions">
+            <a class="button" href="#strategy">Read the strategy <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#accounts">Explore accounts <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <aside class="overview" aria-labelledby="lens-title">
+          <p class="eyebrow">Targeting comparison</p>
+          <h2 id="lens-title">What changed?</h2>
+          <dl id="comparison"></dl>
+          <div class="metrics" id="metrics"></div>
+        </aside>
+      </section>
+      <p id="load-error" hidden>The investigation export could not be loaded. See the project README for the build command.</p>
+      <noscript><p>Enable JavaScript to explore the evidence and accounts in this report.</p></noscript>
+      <section class="section" id="strategy" aria-labelledby="strategy-title">
+        <p class="eyebrow">Targeting strategy</p>
+        <h2 id="strategy-title">The buying situations to look for</h2>
+        <button id="export-plays" class="report-action" type="button" hidden>Download targeting plays · JSON</button>
+        <div class="plays" id="play-list"></div>
+      </section>
+      <section class="section" id="accounts" aria-labelledby="accounts-title">
+        <p class="eyebrow">Market research</p>
+        <h2 id="accounts-title">Where the strategy leads</h2>
+        <p class="lede" id="comparison-note"></p>
+        <div id="comparison-review"></div>
+        <div class="filters" role="group" aria-label="Filter accounts" id="filter-list"></div>
+        <div class="account-tools">
+          <div class="field"><label for="account-search">Search accounts</label><input id="account-search" type="search" placeholder="Name, domain, situation or open question"></div>
+          <div class="field"><label for="play-filter">Buying situation</label><select id="play-filter"><option value="all">All buying situations</option></select></div>
+          <button id="reset-filters" type="button">Clear filters</button>
+          <button id="export-accounts" type="button">Export view as CSV</button>
+        </div>
+        <p class="meta result-count" role="status" id="filter-count"></p>
+        <div id="account-list"></div>
+      </section>
+      <section class="section" id="investigation" aria-labelledby="investigation-title">
+        <p class="eyebrow">Decision trail</p>
+        <h2 id="investigation-title">How the investigation changed</h2>
+        <ol class="timeline" id="decision-list"></ol>
+      </section>
+      <section class="section methodology" id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method &amp; provenance</h2>
+        <div id="method-list"></div>
+      </section>
+    </main>
+    <footer class="shell foot"><span>Reverse ICP</span><a href="#main">Back to top ↑</a></footer>
+  </body>
+</html>

@@ -41,7 +41,7 @@ export function CaseExamplePanel({ definition }: { definition: CaseExample }) {
   }, [animate, scope, selected]);
 
   return <div className="scenario-lab" ref={scope}>
-    <div className="scenario-intro"><p className="page-label">Try the workflow</p><h2>{definition.title}</h2><p>{definition.intro}</p>
+    <div className="scenario-intro"><h2>{definition.title}</h2><p>{definition.intro}</p>
       <fieldset className="scenario-options"><legend>Choose a sample</legend><div className={`scenario-choices${ready ? ' has-indicator' : ''}`}>
         <span className="scenario-indicator" aria-hidden="true" ref={indicator} style={{ transition: 'none', visibility: ready ? 'visible' : 'hidden' }} />
         {definition.scenarios.map(([label], index) => <label key={label}><input className="sr-only" type="radio" name="case-scenario" value={index} defaultChecked={index === 0} onChange={() => { setSelected(index); setAnnounced(true); }} /><span>{label}</span></label>)}

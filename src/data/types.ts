@@ -1,4 +1,5 @@
-export type ProjectTheme = 'engine' | 'outbound' | 'inbound';
+export type ProjectTheme = 'engine' | 'outbound' | 'inbound' | 'reverse-icp' | 'buying-signals';
+export type ProjectGroup = 'research' | 'outbound' | 'inbound';
 export type TextPair = [string, string];
 
 export interface Project {
@@ -7,6 +8,7 @@ export interface Project {
   short: string;
   category: string;
   theme: ProjectTheme;
+  group: ProjectGroup;
   description: string;
   stack: string[];
   facts: TextPair[];
@@ -20,6 +22,8 @@ export interface Project {
   source: string;
   video: string;
   steps: string[];
+  demos?: { title: string; links: { label: string; href: string }[] };
+  relatedService?: string;
 }
 
 export type CaseScenario = [label: string, checks: string[], state: 'pass' | 'hold' | 'stop', decision: string, explanation: string];

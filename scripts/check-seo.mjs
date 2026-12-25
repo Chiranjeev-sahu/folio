@@ -19,7 +19,7 @@ for(const route of publicRoutes){
   assert(graph.some(node=>node.dateModified===searchPages[route].modified));
   assert(!graph.some(node=>['AggregateRating','Review','VideoObject','LocalBusiness'].includes(node['@type'])),'Unsupported claims or video schema');
   if(route==='/services/')assert.equal(graph.filter(node=>node['@type']==='Service').length,6);
-  if(route==='/work/')assert.equal(graph.find(node=>node['@type']==='ItemList').itemListElement.length,3);
+  if(route==='/work/')assert.equal(graph.find(node=>node['@type']==='ItemList').itemListElement.length,projects.length);
   if(projects.some(project=>route===`/work/${project.slug}/`)){
     assert(/href="\/services\/#/.test(html),`Case study lacks a related-service link: ${route}`);
     assert(html.includes('Discuss your GTM workflow'));
@@ -32,4 +32,4 @@ for(const route of publicRoutes)assert(urls.some(url=>url.includes(`<loc>${siteO
 const home=await fs.readFile('out/index.html','utf8');
 assert(home.includes('Your GTM has')&&home.includes('bp-original-art'));
 assert(!home.includes('hero-switcher'));
-console.log('All 8 pages: unique search titles, canonicals, indexability, truthful schema/date fields, service-to-project connections, and stable sitemap dates pass.');
+console.log(`All ${publicRoutes.length} pages: unique search titles, canonicals, indexability, truthful schema/date fields, service-to-project connections, and stable sitemap dates pass.`);

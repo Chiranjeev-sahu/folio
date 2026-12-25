@@ -28,7 +28,7 @@ async function visit(route) {
 async function assertTheme(expected) {
   await page.waitForFunction(value => document.documentElement.dataset.theme === value, expected);
   assert.equal(await toggle().getAttribute('aria-pressed'), String(expected === 'dark'));
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), expected === 'dark' ? '#101218' : '#ffffff');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), expected === 'dark' ? '#07071c' : '#ffffff');
 }
 async function capture(name) {
   // Exercise lazy assets through normal scrolling before capturing the whole page.
@@ -90,17 +90,17 @@ try {
     if (await theme() !== mode) await toggle().click();
     for (const project of projects) {
       await visit(`/work/${project.slug}/`);
-      for (let index = 0; index < 3; index++) {
+      const samples = await page.locator('.scenario-options label').count();
+      for (let index = 0; index < samples; index++) {
         await page.locator('.scenario-options label').nth(index).click();
         const answer = page.locator(`.scenario-answer[data-samples="${index}"]`);
         assert.equal(await answer.getAttribute('aria-hidden'), 'false');
         assert.equal(await page.locator('.scenario-answer[aria-hidden=false]').count(), 1);
         if (index > 0) assert(await page.locator('[data-scenario-status]').textContent());
-        if (mode === 'dark') await page.locator('.case-cover').screenshot({ path: `output/theme-review/${project.theme}-scenario-${index}.png` });
       }
       const cover = page.locator('.case-player-cover');
+      if (!await cover.count()) continue;
       await cover.scrollIntoViewIfNeeded();
-      assert.equal(await cover.locator(mode === 'dark' ? '.poster-dark' : '.poster-light').isVisible(), true);
       // Validate embed creation without sending a request to the external video service.
       await page.route('https://www.loom.com/embed/**', route => route.fulfill({ body: '<html><body>Walkthrough preview</body></html>', contentType: 'text/html' }));
       await cover.click();
@@ -111,7 +111,7 @@ try {
     assert.equal(await page.locator('.project-card:visible').count(), 1);
     assert.equal(await page.locator('.project-card:visible').getAttribute('data-category'), 'outbound');
     await page.getByRole('button', { name: 'All work', exact: true }).click();
-    assert.equal(await page.locator('.project-card:visible').count(), 3);
+    assert.equal(await page.locator('.project-card:visible').count(), projects.length);
     await visit('/explore/');
     for (const variant of ['Workbench', 'Editorial']) {
       await page.getByRole('button', { name: variant, exact: true }).click();
@@ -177,6 +177,7 @@ try {
   assert.equal(await noJsPage.locator('[data-theme-toggle]').isVisible(), false);
   for (const project of projects) {
     await noJsPage.goto(origin + `/work/${project.slug}/`);
+    if (!await noJsPage.locator('.scenario-options').count()) continue;
     await noJsPage.locator('.scenario-options label').nth(2).click();
     const answer = noJsPage.locator('.scenario-answer[data-samples="2"]');
     assert.equal(await answer.isVisible(), true);

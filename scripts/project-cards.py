@@ -14,6 +14,10 @@ PROJECTS = [
      (("46", "Target companies"), ("34", "Valid emails"), ("32", "Drafts synced"))),
     ("speed-to-lead", "INBOUND OPERATIONS", ("Speed-to-Lead",), "From form submission to Slack review",
      (("1", "Form submission"), ("2", "Score and route"), ("3", "Review in Slack"))),
+    ("reverse-icp", "TARGETING STRATEGY", ("Reverse ICP",), "From deal history to targeting plays",
+     (("3", "Case investigations"), ("11", "Accounts compared"), ("2", "Reonic targeting plays"))),
+    ("buying-signal-engine", "BUYING-SIGNAL MONITORING", ("Buying Signal", "Intelligence Engine"), "Find signals and follow the evidence",
+     (("30", "Organizations reviewed"), ("11", "Worth approaching"), ("8", "Under investigation"))),
 ]
 
 

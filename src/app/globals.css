@@ -1,11 +1,5 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "../../public/fonts/fonts.css";
-@import "../../public/styles.css";
-@import "../../public/print.css";
-@import "../../public/polish.css";
-@import "../../public/theme.css";
-@import "../../public/hero.css";
-
-/* The original reset, font metrics, dimensions, and easing remain authoritative. */
+@import "./site.css";
+/* The whole look of the site lives in site.css. */

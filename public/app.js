@@ -29,10 +29,16 @@ if(navSignature&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   if(shouldWrite)navSignature.classList.add('signature-writing');
 }
 
-document.querySelectorAll('.project-card .study-outbound,.project-card .study-inbound').forEach(preview=>{
-  const angle=(1.1+Math.random()*.9)*(Math.random()<.5?-1:1);
-  preview.style.setProperty('--preview-tilt',`${angle.toFixed(2)}deg`);
-});
+// Pages that open on a blue field start with a transparent header, which turns solid once the field has scrolled away.
+const fieldTop=document.querySelector('[data-field-top]');
+if(header&&fieldTop&&'IntersectionObserver'in window){
+  new IntersectionObserver(([entry])=>header.classList.toggle('over-field',entry.isIntersecting),{rootMargin:`-${header.offsetHeight}px 0px 0px`}).observe(fieldTop);
+}
+// If the live engraving has not drawn itself by now, show the original image instead.
+setTimeout(()=>document.querySelectorAll('[data-engraving]:not([data-live])').forEach(el=>{
+  const box=el.getBoundingClientRect();
+  if(box.top<innerHeight&&box.bottom>0)el.setAttribute('data-flat','');
+}),3500);
 const menu=document.querySelector('.menu-toggle');
 const navigation=document.querySelector('#main-nav');
 const mobileNavigation=matchMedia('(max-width:760px)');
@@ -58,7 +64,6 @@ document.addEventListener('keydown',event=>{
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   }
 });
-document.querySelector('[data-menu-dismiss]')?.addEventListener('click',()=>setMenu(false,true));
 document.addEventListener('click',event=>{if(header?.classList.contains('menu-open')&&!header.contains(event.target))closeMenu();});
 document.querySelectorAll('#main-nav a').forEach(link=>link.addEventListener('click',closeMenu));
 mobileNavigation.addEventListener('change',closeMenu);
@@ -71,115 +76,21 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
   document.querySelector('[data-filter-status]').textContent=`Showing ${count} ${count===1?'project':'projects'}`;
 }));
 document.querySelector('[data-copy-email]')?.addEventListener('click',async event=>{
-  const button=event.currentTarget,status=document.querySelector('[data-copy-status]');
-  try{await navigator.clipboard.writeText(button.dataset.copyEmail);status.textContent='Email copied';button.textContent='Copied';setTimeout(()=>{button.textContent='Copy email';},2200);}
+  const button=event.currentTarget,status=document.querySelector('[data-copy-status]'),label=text=>button.querySelectorAll('[data-copy-label]').forEach(node=>{node.textContent=text;});
+  try{await navigator.clipboard.writeText(button.dataset.copyEmail);status.textContent='Email copied';label('Copied');setTimeout(()=>label('Copy email'),2200);}
   catch{status.textContent='Copy unavailable. Use the email link to open your mail app.';}
 });
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const groups=new WeakMap(),nextReveal=new WeakMap();
-  const listGroups=[
-    ['.project-grid','article'],['.service-rows','a'],['.tools-list','li'],
-    ['.library-grid','a'],['.process-grid','div'],['.principles>div','article'],
-    ['.service-detail ul','li'],['.case-study .flow','li'],['.case-study .case-facts','div'],
-    ['.case-study .decision-notes','li'],['.case-study .approach-list','.approach-step']
-  ];
-  for(const [selector,itemSelector] of listGroups){
-    document.querySelectorAll(selector).forEach(group=>{
-      [...group.children].filter(el=>el.matches(itemSelector)).forEach((el,i)=>{
-        el.classList.add('reveal');el.setAttribute('data-reveal-list','');
-        el.dataset.revealOrder=String(i);groups.set(el,group);
-      });
-    });
-  }
   const observer=new IntersectionObserver(entries=>{
-    const now=performance.now();
-    const arriving=entries.filter(entry=>entry.isIntersecting)
-      .sort((a,b)=>Number(a.target.dataset.revealOrder||0)-Number(b.target.dataset.revealOrder||0));
-    for(const {target} of arriving){
-      const group=groups.get(target);
-      if(group){
-        const delay=Math.min(1440,Math.max(0,(nextReveal.get(group)||now)-now));
-        target.style.setProperty('--reveal-delay',`${Math.round(delay)}ms`);
-        nextReveal.set(group,now+delay+160);
-      }
-      target.classList.add('is-visible');observer.unobserve(target);
-    }
-  },{threshold:.08,rootMargin:'0px 0px -48px 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>{
-    el.setAttribute('data-reveal-ready','');observer.observe(el);
-    el.addEventListener('focusin',()=>{
-      el.style.setProperty('--reveal-delay','0ms');el.classList.add('is-visible');observer.unobserve(el);
-    },{once:true});
+    for(const {target,isIntersecting} of entries)if(isIntersecting){target.classList.add('is-visible');observer.unobserve(target);}
+  },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rise').forEach(el=>{
+    // Anything already on screen stays put; only what is still below the fold rises.
+    if(el.getBoundingClientRect().top<innerHeight)return;
+    el.classList.add('reveal');observer.observe(el);
+    el.addEventListener('focusin',()=>el.classList.add('is-visible'),{once:true});
   });
 }
-const footer=document.querySelector('[data-footer]');
-const footerArtwork=footer?.querySelector('.footer-art');
-const footerSignature=footer?.querySelector('.footer-signature');
-const footerMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let disposeFooterMotion=()=>{};
-function setupFooterMotion(){
-  disposeFooterMotion();
-  if(!footer||footerMotion.matches||!('IntersectionObserver'in window))return;
-  let frame=0,tracking=false;
-  const reveal=()=>footer.setAttribute('data-footer-entered','');
-  const update=()=>{
-    frame=0;
-    const rect=footer.getBoundingClientRect();
-    const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/Math.min(innerHeight,rect.height)));
-    const distance=innerWidth<600?12:24;
-    if(footerArtwork)footerArtwork.style.transform=`translate3d(0,${distance*(1-2*progress)}px,0)`;
-    if(footerSignature)footerSignature.style.transform=`translate3d(0,${20*(1-progress)}px,0)`;
-  };
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  const track=active=>{
-    if(active===tracking)return;
-    tracking=active;
-    footer.toggleAttribute('data-footer-tracking',active);
-    if(active){addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();}
-    else{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);cancelAnimationFrame(frame);frame=0;}
-  };
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){track(entry.isIntersecting);if(entry.isIntersecting)reveal();}
-  },{threshold:0.08});
-  observer.observe(footer);
-  footer.setAttribute('data-footer-motion','');
-  footer.addEventListener('focusin',reveal);
-  disposeFooterMotion=()=>{
-    observer.disconnect();track(false);cancelAnimationFrame(frame);
-    footer.removeAttribute('data-footer-motion');footer.removeAttribute('data-footer-tracking');
-    footerArtwork?.style.removeProperty('transform');footerSignature?.style.removeProperty('transform');
-    footer.removeEventListener('focusin',reveal);
-  };
-}
-setupFooterMotion();
-footerMotion.addEventListener('change',setupFooterMotion);
-
-const heroArtwork=document.querySelector('.print-art img');
-let disposeHeroParallax=()=>{};
-function setupHeroParallax(){
-  disposeHeroParallax();
-  if(!heroArtwork||footerMotion.matches||!('IntersectionObserver'in window))return;
-  const hero=heroArtwork.closest('.hero-print');
-  let frame=0,tracking=false;
-  const update=()=>{
-    frame=0;
-    const rect=hero.getBoundingClientRect();
-    const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
-    const mobile=innerWidth<600,overscan=mobile?48:72,strength=mobile?10:20;
-    heroArtwork.style.transform=`translate3d(0,${-overscan/2+(progress*2-1)*strength}px,0)`;
-  };
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  const track=active=>{
-    if(active===tracking)return;tracking=active;
-    if(active){addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();}
-    else{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);cancelAnimationFrame(frame);frame=0;}
-  };
-  const observer=new IntersectionObserver(entries=>track(entries[0].isIntersecting));
-  observer.observe(hero);
-  disposeHeroParallax=()=>{observer.disconnect();track(false);heroArtwork.style.removeProperty('transform');};
-}
-setupHeroParallax();
-footerMotion.addEventListener('change',setupHeroParallax);
 
 for (const cover of document.querySelectorAll('.case-player-cover')) {
   cover.addEventListener('click', event => {

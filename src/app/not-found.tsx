@@ -6,6 +6,6 @@ export default function NotFound() {
   return <>
     <script dangerouslySetInnerHTML={{ __html: "if (window.location.pathname !== '/') window.location.replace('/' + window.location.search + window.location.hash);" }} />
     <noscript><meta httpEquiv="refresh" content="0;url=/" /></noscript>
-    <PageShell><section className="page-intro"><p className="page-label">Chiranjeev Sahu</p><h1>Taking you<br /><em>home.</em></h1><p>You’ll be at the portfolio in a moment.</p><SiteLink href="/" className="button primary">Go to homepage</SiteLink></section></PageShell>
+    <PageShell><section className="page-intro wrap"><h1>Taking you home.</h1><p className="lede">You’ll be at the portfolio in a moment.</p><SiteLink href="/" className="button">Go to homepage</SiteLink></section></PageShell>
   </>;
 }

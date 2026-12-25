@@ -1,8 +1,11 @@
 import type { Project } from '@/data/types';
-import { SiteLink, Tags } from './primitives';
-import { ProjectPreview } from './project-preview';
+import { instruments } from '@/data/scenes';
+import { Dither } from '@/dither/dither';
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const href = `/work/${project.slug}/`;
-  return <article className={`project-card reveal ${index === 0 ? 'project-feature' : ''}`} data-category={project.theme}><SiteLink href={href} className="project-image-link"><ProjectPreview theme={project.theme} /></SiteLink><div className="project-card-copy"><span className="project-category">{project.category}</span><h3><SiteLink href={href}>{project.title}</SiteLink></h3><p>{project.description}</p><Tags project={project} /></div></article>;
+export function ProjectCard({ project }: { project: Project }) {
+  const href = `/work/${project.slug}/`, { scene } = instruments[project.theme];
+  return <article className="project-card" data-category={project.group}>
+    <a className="project-art field" href={href} tabIndex={-1} aria-hidden="true"><Dither scene={scene} cell={2} /></a>
+    <div className="project-text"><h2><a href={href}>{project.title}</a></h2><p>{project.description}</p><p className="meta">{project.stack.join(', ')}</p></div>
+  </article>;
 }

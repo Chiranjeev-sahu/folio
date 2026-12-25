@@ -16,13 +16,14 @@ try {
       externalFontStylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].filter(link => new URL(link.href).pathname === '/fonts/fonts.css').length,
       fontRequests: performance.getEntriesByType('resource').filter(resource => resource.name.endsWith('.woff2')).map(resource => resource.name),
       earlyFonts: performance.getEntriesByType('resource').filter(resource => resource.initiatorType === 'link' && resource.name.endsWith('.woff2')).map(resource => new URL(resource.name).pathname),
-      caslon: document.fonts.check('400 24px "Libre Caslon Text"', 'Chiranjeev'),
-      jakarta: document.fonts.check('400 16px "Plus Jakarta Sans"', 'Research'),
+      loaded: [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family.replace(/"/g, '')),
     }));
     console.log(route, JSON.stringify(result));
     assert.equal(result.externalFontStylesheets, 0, 'Font definitions should not require a second blocking stylesheet');
-    assert(result.caslon && result.jakarta, 'Approved fonts must load');
-    assert(result.earlyFonts.includes('/fonts/caslon-1.woff2') && result.earlyFonts.includes('/fonts/jakarta-0.woff2'), 'Both primary fonts should be discovered from the initial document');
+    for (const family of ['Mona Sans', 'Departure Mono']) {
+      assert(result.loaded.includes(family), `${family} must load`);
+    }
+    assert(result.earlyFonts.includes('/fonts/mona-sans.woff2'), 'The site typeface should be discovered from the initial document');
     assert.equal(new Set(result.fontRequests).size, result.fontRequests.length, 'A font should only download once');
     assert.deepEqual(errors, []);
     await page.close();

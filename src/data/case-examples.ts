@@ -1,6 +1,6 @@
 import type { CaseExample, ProjectTheme } from './types';
 
-export const caseExamples = {
+export const caseExamples: Partial<Record<ProjectTheme, CaseExample>> = {
   engine: {
     title: 'Would this lead make the shortlist?',
     intro: 'Change the evidence and see when the research engine exports a lead, holds it or tries another contact.',
@@ -31,4 +31,4 @@ export const caseExamples = {
       ['Disqualified lead', ['Enriched', 'Outside criteria', 'Disqualify'], 'stop', 'End the follow-up path', 'Keep the CRM record for reference and skip campaign enrollment.'],
     ],
   },
-} satisfies Record<ProjectTheme, CaseExample>;
+};
