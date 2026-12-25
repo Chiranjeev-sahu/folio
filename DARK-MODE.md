@@ -34,7 +34,7 @@ Each accepted toggle activation plays a quiet 75ms padded click, including keybo
 | Other views | 404 and both archived homepage demos, including their select menus and error/hold states. Historical standalone color-study swatches retain their own intentional palettes. |
 | Accessibility | Keyboard toggle, pressed state, visible focus, reduced motion, forced-color selection outline, and a light paper treatment for printing. |
 
-Dark SVGs and poster covers are committed. Regenerate them with `npm run assets:dark`; normal builds need no image tooling or extra dependencies. The favicon is the logo's white C on an ultramarine tile, which stays legible in either browser appearance. Social sharing images remain the existing public brand assets.
+Dark SVGs and poster covers are committed. Regenerate them with `npm run assets:dark`; normal builds need no image tooling or extra dependencies. The favicon is the homepage armillary's ring, left open as a C, on an ultramarine tile, which stays legible in either browser appearance. Social sharing images remain the existing public brand assets.
 
 ## Verification
 

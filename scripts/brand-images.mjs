@@ -9,8 +9,9 @@ import { once } from 'node:events';
 import fs from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
+import { object, scenes, vertex } from '../src/dither/shaders.ts';
 
-const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4323', assets = 'public/assets/', ink = '#1515c9';
+const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4323', assets = 'public/assets/';
 const cards = {
   'share-ai-gtm-engine.jpg': ['/work/ai-gtm-engine/', 'Evidence before export', '4em'],
   'share-ai-powered-outbound.jpg': ['/work/ai-powered-outbound/', 'From account list to verified drafts'],
@@ -33,30 +34,66 @@ const layout = `
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 
-/* The mark: the C of the handwritten logo. Small sizes stay flat, because dither needs room. */
 const artwork = JSON.parse((await fs.readFile('src/components/wordmark.tsx', 'utf8')).match(/^const artwork = (".*");$/m)[1]);
-const letter = artwork.match(/id="signature-lettering" d="(M[^M]+)/)[1];
-const mark = weight => `<path transform="translate(48 48) scale(.5) translate(-81.5 -144.9)" d="${letter}" fill="#fff" stroke="#fff" stroke-width="${weight}" stroke-linejoin="round"/>`;
-const svg = (body, size = 96) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 96 96">${body}</svg>`;
-const flat = weight => svg(`<rect width="96" height="96" fill="${ink}"/>${mark(weight)}`);
+
+/* The mark: the ring and sphere of the homepage's armillary, with the ring left open as a C. It is
+   lit and dithered by the site's own scene shader, and drawn afresh on the pixel grid of each size. */
+const ring = `
+  vec2 map(vec3 p){
+    vec3 k = p; k.xz *= rot(-.62); k.yz *= rot(1.7308);
+    float d = max(abs(length(k.xz) - 1.16) - .12, abs(k.y) - .42) - .012;
+    d = max(d, (.6 - abs(atan(k.z, k.x))) * .9);
+    float b = length(p) - .46;
+    return d < b ? vec2(d, 1.) : vec2(b, 1.12);
+  }
+  float backdrop(vec2 q){ return 0.; }`;
+const markShader = [
+  [scenes.bell, ring],
+  ['uRes.x * 1.08) * 2.;', 'uRes.x * 1.08) * 1.62;'], // closer
+  ['else if (rd.y < 0.)', 'else if (false)'], // no floor
+  ['l *= 1.22;', 'l *= 1.45;'], // brighter
+].reduce((shader, [from, to]) => {
+  if (!shader.includes(from)) throw new Error(`The scene shader changed, so the mark cannot be drawn: ${from}`);
+  return shader.replace(from, () => to);
+}, object('bell'));
+
+async function drawMark(page, cells) {
+  const image = await page.evaluate(([vertex, fragment, cells]) => {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = cells;
+    const g = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false }), program = g.createProgram();
+    for (const [type, text] of [[g.VERTEX_SHADER, vertex], [g.FRAGMENT_SHADER, fragment]]) {
+      const shader = g.createShader(type); g.shaderSource(shader, text); g.compileShader(shader); g.attachShader(program, shader);
+    }
+    g.bindAttribLocation(program, 0, 'p'); g.linkProgram(program);
+    if (!g.getProgramParameter(program, g.LINK_STATUS)) throw new Error('The mark shader did not compile.');
+    g.useProgram(program); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+    g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); g.viewport(0, 0, cells, cells);
+    const at = name => g.getUniformLocation(program, name);
+    g.uniform2f(at('uRes'), cells, cells); g.uniform1f(at('uDevelop'), 1.6); g.uniform1f(at('uMix'), 1);
+    g.uniform3fv(at('uInk'), ['1515c9', '3138e8', '8f98fc', 'f0f1ff'].flatMap(hex => [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)));
+    g.drawArrays(g.TRIANGLES, 0, 3);
+    return canvas.toDataURL();
+  }, [vertex, markShader, cells]);
+  return Buffer.from(image.split(',')[1], 'base64');
+}
 
 async function icons() {
-  await fs.writeFile(`${assets}favicon.svg`, flat(9).replace(' width="96" height="96" viewBox', ' viewBox'));
-  const field = async (cells, size) => {
-    const tones = [[0x15, 0x15, 0xc9], [0x31, 0x38, 0xe8], [0x8f, 0x98, 0xfc]], pixels = Buffer.alloc(cells * cells * 3);
-    const bayer2 = (x, y) => { x = Math.floor(x); y = Math.floor(y); return (x * .5 + y * y * .75) % 1; };
-    const bayer8 = (x, y) => (bayer2(x / 4, y / 4) * .25 + bayer2(x / 2, y / 2)) * .25 + bayer2(x, y);
-    for (let y = 0; y < cells; y++) for (let x = 0; x < cells; x++) {
-      const light = .5 * Math.max(0, 1.22 - Math.hypot((x + .5) / cells - .95, (y + .5) / cells - 1.05) * 1.2);
-      pixels.set(tones[Math.min(2, Math.floor(light * 3 + bayer8(x, y) * .984 + .008))], (y * cells + x) * 3);
-    }
-    const art = await sharp(pixels, { raw: { width: cells, height: cells, channels: 3 } }).resize(size, size, { kernel: 'nearest' }).png().toBuffer();
-    return sharp(art).composite([{ input: Buffer.from(svg(mark(3), size)) }]).png({ compressionLevel: 9 });
-  };
-  await (await field(64, 1024)).toFile(`${assets}avatar.png`);
-  await (await field(45, 180)).toFile(`${assets}apple-touch-icon.png`);
+  const page = await browser.newPage();
+  const png = async (cells, size) => sharp(await drawMark(page, cells)).resize(size, size, { kernel: 'nearest' }).removeAlpha().png({ compressionLevel: 9 }).toBuffer();
+  await fs.writeFile(`${assets}avatar.png`, await png(48, 960));
+  await fs.writeFile(`${assets}apple-touch-icon.png`, await png(45, 180));
+  /* The tab icon as sixteen rows of flat pixels. */
+  const cells = 16, { data } = await sharp(await drawMark(page, cells)).removeAlpha().raw().toBuffer({ resolveWithObject: true }), runs = {};
+  const tone = (x, y) => '#' + data.subarray((y * cells + x) * 3, (y * cells + x) * 3 + 3).toString('hex');
+  for (let y = 0; y < cells; y++) for (let x = 0, from; x < cells; x++) {
+    from = x; while (x + 1 < cells && tone(x + 1, y) === tone(from, y)) x++;
+    runs[tone(from, y)] = (runs[tone(from, y)] ?? '') + `M${from} ${y}h${x + 1 - from}v1H${from}z`;
+  }
+  const field = tone(0, 0);
+  await fs.writeFile(`${assets}favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="${field}" d="M0 0h16v16H0z"/>${Object.entries(runs).filter(([hex]) => hex !== field).map(([hex, d]) => `<path fill="${hex}" d="${d}"/>`).join('')}</svg>`);
   /* An .ico is a short index followed by the PNGs themselves. */
-  const sizes = [16, 32, 48, 256], images = await Promise.all(sizes.map(size => sharp(Buffer.from(flat(size < 32 ? 11 : 7)), { density: 72 * Math.max(1, size / 96) }).resize(size, size).png().toBuffer()));
+  const sizes = [16, 32, 48, 256], images = await Promise.all([[16, 16], [32, 32], [48, 48], [64, 256]].map(([grid, size]) => png(grid, size)));
   const index = Buffer.alloc(6 + 16 * sizes.length); index.writeUInt16LE(1, 2); index.writeUInt16LE(sizes.length, 4);
   let offset = index.length;
   images.forEach((image, i) => {
@@ -65,6 +102,7 @@ async function icons() {
     offset += image.length;
   });
   await fs.writeFile('public/favicon.ico', Buffer.concat([index, ...images]));
+  await page.close();
 }
 
 async function open([route, line, width]) {
