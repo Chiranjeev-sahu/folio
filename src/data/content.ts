@@ -181,11 +181,11 @@ export const projects = [
 {
   "slug": "reverse-icp",
   "title": "Reverse ICP",
-  "short": "Which buying situations should sales look for?",
+  "short": "Reverse-engineer who to sell to from closed deals, with the losses left in.",
   "category": "Targeting strategy",
   "theme": "reverse-icp",
   "group": "research",
-  "description": "Work backward from wins and losses to uncover buying situations, then research accounts that match them.",
+  "description": "I tested common buying signals against 28 simulated deals, wins and losses. The one that held up went to a real market of 11 UK installers and picked three to call first.",
   "stack": [
     "Codex",
     "Multi-agent research",
@@ -193,19 +193,19 @@ export const projects = [
   ],
   "facts": [
     [
-      "3",
-      "case investigations"
+      "28",
+      "simulated deals, wins and losses"
     ],
     [
-      "11",
-      "accounts in the Reonic comparison"
+      "81%",
+      "won with the right signal, up from 46%"
     ],
     [
-      "2",
-      "Reonic targeting plays"
+      "3/11",
+      "real companies worth calling first"
     ]
   ],
-  "intro": "I built a Codex workflow that reads deal history, asks what was happening when customers decided to buy or stay put, and turns the strongest explanations into targeting plays a sales team can use.",
+  "intro": "The usual advice is to study your best customers and find more like them. That leaves out the deals you lost, so you never find out whether they looked the same. I built a Codex workflow that reads both.",
   "approach": [
     [
       "Compare wins and losses",
@@ -213,7 +213,7 @@ export const projects = [
     ],
     [
       "Challenge the first explanation",
-      "An independent reviewer checks counterexamples and dates. In the Reonic investigation, launching a new service was too broad. Two more useful situations were changes in survey-to-quote handoffs and retrofit programmes that required records for each property."
+      "A separate reviewer agent looks for deals that break the theory. Launching a new service looked like the trigger until it turned up in five wins and five losses. One lost deal’s launch was announced 16 days after it closed, so a signal search today would have counted it by mistake."
     ],
     [
       "Take the plays into the market",
@@ -224,7 +224,28 @@ export const projects = [
       "The case viewer exposes the decisions and evidence. Targeting plays can be exported as JSON and passed into a later buying-signal investigation."
     ]
   ],
-  "result": "In the Reonic comparison, both shortlists drew from the same 11 companies. All three picks from the targeting plays had a dated operating situation relevant to Reonic. The three picks from the broad profile gave the researcher leads to investigate further. The same workflow also produced separate investigations for Vanta and Gorgias.",
+  "playbook": {
+    "title": "What I’d tell the sales team",
+    "items": [
+      [
+        "Look for",
+        "Installers whose survey, design and install teams have just been split up, or who now have to prove the work on every property."
+      ],
+      [
+        "Stop chasing",
+        "New services, new branches and hiring posts on their own. Five of the ten expanding installers bought, against 13 of 28 overall. That’s barely a signal."
+      ],
+      [
+        "Ask on the first call",
+        "“Who decides which system your job records live in?” Five of the 15 losses were stuck with a system or partner they couldn’t replace."
+      ],
+      [
+        "Walk away sooner",
+        "If the answer is the client’s portal, move on. Those five deals took a median of 55 days to lose. Wins took 47 to close."
+      ]
+    ]
+  },
+  "result": "I gave two research agents the same 11 real UK installers. All 11 fit the broad profile, so it couldn’t say who to call first. The deal pattern could. Some of these companies had already come up in the earlier research, so this shows how the ranking works. It doesn’t measure sales.",
   "source": "",
   "video": "",
   "demos": {
@@ -245,7 +266,7 @@ export const projects = [
     ]
   },
   "relatedService": "account-sourcing",
-  "resultTitle": "From deal history to a researched shortlist",
+  "resultTitle": "The same 11 companies, ranked twice",
   "nextStep": [
     "Find the buying situations behind your best accounts.",
     "I can turn your deal history and product context into targeting plays, then research the accounts that match."

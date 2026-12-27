@@ -42,8 +42,8 @@ export const searchPages: Record<string,{title:string;description:string;modifie
   },
   "/work/reverse-icp/": {
     "title": "Reverse ICP & Account Targeting | Chiranjeev Sahu",
-    "description": "A Codex workflow that works backward from deal evidence to create targeting plays and research accounts with documented buying situations.",
-    "modified": "2026-12-10"
+    "description": "See which buying signals separate wins from losses across 28 simulated deals, and how the pattern picked three of 11 real companies to call first.",
+    "modified": "2026-12-27"
   },
   "/work/buying-signal-engine/": {
     "title": "Buying Signal Intelligence Engine | Chiranjeev Sahu",

@@ -16,6 +16,7 @@ export interface Project {
   facts: TextPair[];
   intro: string;
   approach: TextPair[];
+  playbook?: { title: string; items: TextPair[] };
   resultTitle: string;
   result: string;
   nextStep: TextPair;

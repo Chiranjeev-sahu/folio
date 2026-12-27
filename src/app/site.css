@@ -319,6 +319,62 @@ main:has(.contact-page) + .site-footer { margin-top: 0; }
 .scenario-answer h3 { font-size: clamp(24px, 2.3vw, 34px); line-height: 1.12; letter-spacing: -.035em; }
 .scenario-answer p { max-width: 28em; margin-top: 10px; color: var(--on-field-2); }
 
+/* Signal test: a small forest plot beside a map of every deal */
+.signal-test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: 'intro result' 'list result' 'source result'; grid-template-rows: auto auto 1fr; }
+.signal-intro { grid-area: intro; padding: clamp(28px, 3vw, 48px) clamp(24px, 4vw, 64px) 0 0; border-top: 1px solid var(--line); }
+.signal-intro h2 { max-width: 10em; font-size: clamp(30px, 3.2vw, 50px); }
+.signal-intro .lede { font-size: 17px; line-height: 1.55; }
+.signal-list { grid-area: list; min-width: 0; margin: 28px 0 0; padding: 0 clamp(24px, 4vw, 64px) 0 0; border: 0; }
+.signal-list label, .signal-axis { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 72px; align-items: center; gap: 18px; padding-inline: 14px; }
+.signal-axis { font-size: 14px; color: var(--ink-2); }
+.signal-axis > :last-child { text-align: right; }
+.signal-axis .signal-plot { height: 22px; } .signal-axis .signal-plot span { position: absolute; transform: translateX(-50%); }
+.signal-list label { min-height: 54px; cursor: pointer; border-top: 1px solid var(--line); }
+.signal-name { font-weight: 500; line-height: 1.25; }
+.signal-plot { position: relative; height: 54px; }
+.signal-plot i { position: absolute; }
+.signal-average { top: 0; bottom: 0; width: 1px; background: var(--d2); }
+.signal-range { top: calc(50% - 1px); height: 2px; background: var(--link); }
+.signal-point { top: calc(50% - 6px); width: 12px; height: 12px; margin-left: -6px; background: var(--link); box-shadow: 0 0 0 2px var(--paper); }
+.signal-score { display: grid; text-align: right; line-height: 1.25; }
+.signal-score strong { font-weight: 600; } .signal-score span { font-size: 14px; color: var(--ink-2); }
+.signal-list label:has(:checked) { background: var(--field); color: #fff; }
+.signal-list label:has(:checked) .signal-score span { color: var(--on-field-2); }
+.signal-list label:has(:checked) :is(.signal-range, .signal-point) { background: #fff; }
+.signal-list label:has(:checked) .signal-point { box-shadow: 0 0 0 2px var(--field); }
+.signal-list label:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 3px; }
+@media (hover: hover) { .signal-list label:hover .signal-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } }
+.signal-note { max-width: 36em; margin-top: 18px; padding: 0 14px; }
+.signal-source { grid-area: source; margin-top: 12px; padding: 0 clamp(24px, 4vw, 64px) 0 14px; font-size: 15px; font-weight: 500; color: var(--link); }
+.signal-source a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.signal-result { grid-area: result; display: flex; flex-direction: column; gap: clamp(28px, 3vw, 44px); min-width: 0; padding: clamp(28px, 3.6vw, 56px); }
+.signal-answer { min-height: 270px; }
+.signal-rate { font: 400 clamp(76px, 8.6vw, 136px)/.86 var(--pixel); letter-spacing: -.06em; }
+.signal-answer h3 { margin-top: 26px; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.12; letter-spacing: -.035em; }
+.signal-answer p:last-child { max-width: 34em; margin-top: 10px; color: var(--on-field-2); }
+.deal-map { display: grid; gap: 20px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.deal-map p { margin-bottom: 8px; font-size: 15px; color: var(--on-field-2); } .deal-map strong { margin-right: 6px; font-weight: 600; color: #fff; }
+.deal-squares { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; }
+.deal-squares label { position: relative; display: grid; place-items: center; aspect-ratio: 1; font-size: 14px; font-weight: 500; color: var(--on-field-2); box-shadow: inset 0 0 0 1px var(--field-line); cursor: pointer; transition: background-color .22s, color .22s; }
+.deal-squares label[data-caught] { color: #fff; background: repeating-conic-gradient(#8f98fc 0 25%, transparent 0 50%) 0 0 / 4px 4px; box-shadow: inset 0 0 0 1px #8f98fc; }
+.deal-squares label[data-caught] span { padding: 0 3px; background: var(--field); }
+.deal-squares label[data-won][data-caught] { background: #fff; color: var(--field); box-shadow: none; } .deal-squares label[data-won][data-caught] span { background: none; }
+.deal-squares label:has(:checked) { outline: 2px solid #fff; outline-offset: 2px; }
+.deal-squares label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.deal-note { min-height: 218px; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--field-line); }
+.deal-note h4 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+.deal-note p { max-width: 40em; margin-top: 8px; } .deal-note .deal-segment { margin-top: 2px; color: var(--on-field-2); }
+
+.playbook { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 64px); }
+.playbook dt { font-size: 22px; font-weight: 500; letter-spacing: -.02em; } .playbook dd { margin-top: 8px; color: var(--ink-2); }
+.shortlists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); margin-top: 40px; }
+.shortlists section { padding-top: 22px; border-top: 1px solid var(--line); } .shortlists section:last-child { border-top: 6px solid var(--link); padding-top: 17px; }
+.prose #results .shortlists h3 { margin: 0; }
+.shortlist-score { margin-top: 14px; color: var(--ink-2); } .shortlist-score strong { display: block; margin-bottom: 6px; font: 400 44px/1 var(--pixel); letter-spacing: -.04em; color: var(--link); }
+.shortlists li { margin-top: 22px; } .shortlists li a { font-weight: 500; color: var(--link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.shortlists li p { margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.project-text .figures { margin: 28px 0 20px; }
+
 /* Signature, written once per visit */
 .signature-stroke { stroke-dasharray: 1; stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: no-preference) {
@@ -362,6 +418,9 @@ html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: 
   .contact-page { padding-right: var(--gutter); } .contact-art { min-height: 0; height: 90vw; margin-inline: calc(var(--gutter) * -1); } .contact-main { padding-bottom: 0; }
   .process ol { grid-template-columns: minmax(0, 1fr); } .process li:nth-child(n) { grid-column: 1; margin-top: 0; }
   .scenario-intro { padding-right: 0; border-bottom: 0; } .scenario-panels { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); min-height: 440px; }
+  .signal-test { grid-template: 'intro' 'list' 'result' 'source' / minmax(0, 1fr); }
+  .signal-intro, .signal-list { padding-right: 0; } .signal-source { padding: 12px 0 0; }
+  .signal-result { margin: 28px calc(var(--gutter) * -1) 0; padding-inline: var(--gutter); }
   .case-hero { min-height: 92svh; }
   .next-copy { padding-left: var(--gutter); }
 }
@@ -377,6 +436,10 @@ html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: 
   .service-line, .principles article, .library-grid, .project-grid { grid-template-columns: minmax(0, 1fr); }
   .project-card:first-child { display: block; } .project-card:first-child .project-art { height: auto; aspect-ratio: 5 / 4; }
   .service-line { gap: 8px; }
+  .playbook, .shortlists { grid-template-columns: minmax(0, 1fr); }
+  .signal-list label, .signal-axis { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 58px; gap: 12px; padding-inline: 10px; }
+  .deal-squares { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .signal-answer { min-height: 300px; } .deal-note { min-height: 270px; }
   /* The full diagram is unreadable at this size, so show its opening steps. */
   .proof-plate[data-wide] { aspect-ratio: 5 / 4; } .proof-plate[data-wide] img { width: 280%; max-width: none; }
   .figures, .case-opening .figures { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px; } .figures dd { font-size: 33px; } .figures dt { font-size: 14px; }
@@ -386,5 +449,5 @@ html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: 
   .site-footer .email, .contact-email .email { font-size: clamp(15px, 4.6vw, 20px); }
   .actions, .actions .button:first-child { flex: 1; } .hero-foot, .actions { align-self: stretch; }
 }
-@media (forced-colors: active) { .scenario-choices label:has(:checked) { outline: 2px solid Highlight; } }
-@media print { :root, :root[data-theme=dark] { --paper: #fff; --ink: #000; --ink-2: #333; --link: #1515c9; --line: #ccc; --on-field-2: #333; } .site-header, .dither, .engraving, .case-toc, .next-project { display: none !important; } .field, .field .link, .field .button { background: none; color: #000; } .scenario-panels, .project-art { background: none; color: #000; } .reveal { opacity: 1 !important; transform: none !important; } }
+@media (forced-colors: active) { .signal-plot i { forced-color-adjust: none; } .signal-list label:has(:checked) { outline: 2px solid Highlight; } .scenario-choices label:has(:checked) { outline: 2px solid Highlight; } }
+@media print { :root, :root[data-theme=dark] { --paper: #fff; --ink: #000; --ink-2: #333; --link: #1515c9; --line: #ccc; --on-field-2: #333; } .site-header, .dither, .engraving, .case-toc, .next-project { display: none !important; } .field, .field .link, .field .button { background: none; color: #000; } .scenario-panels, .project-art { background: none; color: #000; } .deal-squares label[data-won][data-caught] { color: #000; box-shadow: inset 0 0 0 2px #000; } .reveal { opacity: 1 !important; transform: none !important; } }
