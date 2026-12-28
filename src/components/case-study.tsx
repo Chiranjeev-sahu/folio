@@ -1,12 +1,16 @@
 import type { Project } from '@/data/types';
-import { caseExamples } from '@/data/case-examples';
 import { evidence, instruments, slackCard } from '@/data/scenes';
 import { serviceOfferings } from '@/data/services';
 import { Dither } from '@/dither/dither';
 import { Arrow, ButtonFace, Proof, SiteLink } from './primitives';
-import { CaseExamplePanel } from './case-example';
+import { DropOff } from './drop-off';
+import { EvidenceGates } from './evidence-gates';
+import { LeadScorer } from './lead-scorer';
 import { Shortlists } from './shortlists';
 import { SignalTest } from './signal-test';
+import { SignalTimeline } from './signal-timeline';
+
+const visuals = { engine: EvidenceGates, outbound: DropOff, inbound: LeadScorer, 'reverse-icp': SignalTest, 'buying-signals': SignalTimeline };
 
 function Walkthrough({ project }: { project: Project }) {
   const recording = project.video.match(/^https:\/\/www\.loom\.com\/share\/([a-f0-9]{32})$/);
@@ -18,13 +22,12 @@ function Walkthrough({ project }: { project: Project }) {
 export function CaseStudy({ project, next }: { project: Project; next: Project }) {
   const sections = [['walkthrough', 'Walkthrough'], ['approach', 'How I built it'], ['playbook', project.playbook?.title ?? ''], ['results', project.resultTitle], ['next-step', 'For your workflow']];
   const relatedServices = serviceOfferings.filter(service => service.id === project.relatedService || service.proof === `/work/${project.slug}/`);
-  const example = project.theme === 'engine' || project.theme === 'outbound' || project.theme === 'inbound' ? caseExamples[project.theme] : null, proof = evidence[project.theme], { demos } = project;
+  const Visual = visuals[project.theme], proof = evidence[project.theme], { demos } = project;
   return <article className="case-study">
     <header className="case-hero field" data-field-top=""><Dither scene={instruments[project.theme].scene} className="case-art" /><div className="wrap"><h1>{project.title}</h1><p className="case-deck">{project.short}</p><p className="case-stack">{project.stack.join(', ')}</p></div></header>
     <div className="wrap case-opening"><p className="case-lead">{project.intro}</p><dl className="figures">{project.facts.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>
-    {project.theme === 'reverse-icp' && <section className="wrap case-example" aria-label="Signal test"><SignalTest /></section>}
+    <section className="wrap case-example" aria-label={`${project.title}, interactive`}><Visual /></section>
     {proof && <div className="wrap case-proof"><Proof item={proof} />{demos && <div className="case-demos"><h2>{demos.title}</h2><ul>{demos.links.map(({ label, href }) => <li key={href}><SiteLink href={href}>{label}</SiteLink></li>)}</ul></div>}</div>}
-    {example && <section className="wrap case-example" aria-label={`${project.title} interactive example`}><CaseExamplePanel definition={example} /></section>}
     <div className="wrap case-layout"><aside className="case-toc"><nav aria-label="Case study sections">{sections.filter(([id]) => id === 'walkthrough' ? project.video : id === 'playbook' ? project.playbook : true).map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav></aside><div className="case-body prose"><Walkthrough project={project} />
       <section id="approach"><h2>How I built it</h2>{project.approach.map(([title, copy]) => <div className="approach-step" key={title}><h3>{title}</h3><p>{copy}</p></div>)}
         {project.theme === 'inbound' && <Proof item={slackCard} className="proof-small" />}</section>

@@ -90,13 +90,13 @@ try {
     if (await theme() !== mode) await toggle().click();
     for (const project of projects) {
       await visit(`/work/${project.slug}/`);
-      const samples = await page.locator('.scenario-options label').count();
-      for (let index = 0; index < samples; index++) {
-        await page.locator('.scenario-options label').nth(index).click();
-        const answer = page.locator(`.scenario-answer[data-samples="${index}"]`);
-        assert.equal(await answer.getAttribute('aria-hidden'), 'false');
-        assert.equal(await page.locator('.scenario-answer[aria-hidden=false]').count(), 1);
-        if (index > 0) assert(await page.locator('[data-scenario-status]').textContent());
+      const choices = page.locator('.case-example label');
+      assert(await choices.count(), `No interactive visual on ${project.slug}`);
+      for (let index = 0; index < await choices.count(); index++) {
+        const input = choices.nth(index).locator('input'), radio = await input.getAttribute('type') === 'radio', before = await input.isChecked();
+        await choices.nth(index).click();
+        assert.equal(await input.isChecked(), radio || !before, `Choice ${index} on ${project.slug}`);
+        assert(await page.locator('.case-example [aria-live=polite]').first().textContent());
       }
       const cover = page.locator('.case-player-cover');
       if (!await cover.count()) continue;
@@ -177,20 +177,19 @@ try {
   assert.equal(await noJsPage.locator('[data-theme-toggle]').isVisible(), false);
   for (const project of projects) {
     await noJsPage.goto(origin + `/work/${project.slug}/`);
-    if (!await noJsPage.locator('.scenario-options').count()) continue;
-    await noJsPage.locator('.scenario-options label').nth(2).click();
-    const answer = noJsPage.locator('.scenario-answer[data-samples="2"]');
-    assert.equal(await answer.isVisible(), true);
-    assert.equal(await answer.getAttribute('aria-hidden'), null);
+    assert.equal(await noJsPage.locator('.case-example h2').isVisible(), true);
+    assert.equal(await noJsPage.locator('.case-example [aria-live=polite]').first().isVisible(), true);
   }
   await noJs.close();
   await visit('/work/ai-gtm-engine/');
-  await page.locator('.scenario-options label').nth(2).click();
+  await page.locator('.gate-list label').nth(2).click();
+  assert.equal(await page.locator('.account-grid [data-in]').count(), 32);
   await page.goto(origin + '/about/');
   await page.goBack();
-  await page.locator('.scenario-choices.has-indicator').waitFor();
-  const restored = await page.locator('.scenario-options input:checked').inputValue();
-  assert.equal(await page.locator(`.scenario-answer[data-samples="${restored}"]`).getAttribute('aria-hidden'), 'false');
+  await page.waitForLoadState('networkidle');
+  // Whatever the browser restores, the switches and the accounts they let through must agree.
+  const emailOn = await page.locator('.gate-list input').nth(2).isChecked();
+  assert.equal(await page.locator('.account-grid [data-in]').count(), emailOn ? 30 : 32);
   report.push('Blocked storage, JavaScript-disabled content and case samples, and browser-history restoration pass.');
 
   assert.deepEqual(errors, [], 'Browser errors or missing local assets');

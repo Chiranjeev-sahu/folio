@@ -28,17 +28,17 @@ export const searchPages: Record<string,{title:string;description:string;modifie
   "/work/ai-gtm-engine/": {
     "title": "AI Lead Research & Qualification | Chiranjeev Sahu",
     "description": "Chiranjeev Sahu’s Python and SQLite research engine qualified 30 leads from 36 accounts using sourced buying signals and independent email verification.",
-    "modified": "2026-12-03"
+    "modified": "2026-12-28"
   },
   "/work/ai-powered-outbound/": {
     "title": "Apollo, Clay & HubSpot Outbound Automation | Chiranjeev Sahu",
     "description": "How Chiranjeev Sahu connected Apollo, Clay and HubSpot to deliver 32 verified founder contacts with email drafts grounded in company research.",
-    "modified": "2026-12-03"
+    "modified": "2026-12-28"
   },
   "/work/speed-to-lead/": {
     "title": "n8n Lead Routing & CRM Automation | Chiranjeev Sahu",
     "description": "Inside Chiranjeev Sahu’s 49-node n8n workflow for scoring inbound leads, matching HubSpot records and acting on qualification decisions from Slack.",
-    "modified": "2026-12-03"
+    "modified": "2026-12-28"
   },
   "/work/reverse-icp/": {
     "title": "Reverse ICP & Account Targeting | Chiranjeev Sahu",
@@ -48,6 +48,6 @@ export const searchPages: Record<string,{title:string;description:string;modifie
   "/work/buying-signal-engine/": {
     "title": "Buying Signal Intelligence Engine | Chiranjeev Sahu",
     "description": "A Codex and Python workflow that tracks account changes, saves open questions, and revisits outreach decisions as new evidence arrives.",
-    "modified": "2026-12-10"
+    "modified": "2026-12-28"
   }
 };

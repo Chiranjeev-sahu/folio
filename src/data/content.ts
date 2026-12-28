@@ -157,7 +157,7 @@ export const projects = [
       ],
       [
         "Make routing explainable.",
-        "Fixed weights produce a fit score from 0 to 100. Region and company size determine territory, which maps to a HubSpot owner. One submission scored 25 and went to manual review. All seven scoring tests passed."
+        "Fixed weights produce a fit score from 0 to 100. The country sets the territory, which maps to a HubSpot owner. One submission scored 25 and went to manual review. All seven scoring tests passed."
       ],
       [
         "Match the CRM records before writing.",

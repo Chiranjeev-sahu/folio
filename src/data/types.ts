@@ -24,10 +24,3 @@ export interface Project {
   source: string;
   video: string;
 }
-
-export type CaseScenario = [label: string, checks: string[], state: 'pass' | 'hold' | 'stop', decision: string, explanation: string];
-export interface CaseExample {
-  title: string;
-  checks: string[];
-  scenarios: CaseScenario[];
-}
