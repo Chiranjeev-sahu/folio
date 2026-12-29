@@ -20,8 +20,9 @@ interface Entry {
 const FRAME = 1000 / 30, DEVELOP = 1500, SWAP = 620;
 let gl: WebGL2RenderingContext | null | undefined, surface: HTMLCanvasElement, parallel: { COMPLETION_STATUS_KHR: number } | null;
 const programs = new Map<string, Program | WebGLProgram>();
+const images = new Map<string, ImageBitmap | HTMLImageElement | null>(), waiting: Entry[] = [];
 const entries = new Set<Entry>();
-let raf = 0, last = 0;
+let raf = 0, last = 0, cost = 0;
 const reduced = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 
 function start() {
@@ -38,7 +39,8 @@ function start() {
   surface.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); raf = 0; gl = null; });
   new MutationObserver(() => { for (const entry of entries) { entry.palette = readPalette(entry.canvas); entry.dirty = true; } schedule(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  document.addEventListener('visibilitychange', schedule);
+  /* A browser may drop the canvases of a page in the background, so a still frame is drawn again on return. */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) for (const entry of entries) entry.dirty = true; schedule(); });
   return gl;
 }
 
@@ -80,6 +82,32 @@ function readPalette(canvas: HTMLCanvasElement) {
   return values;
 }
 
+/* Decodes an engraving away from the main thread, once for every view that shows it. */
+function decoded(image: HTMLImageElement) {
+  const key = image.currentSrc;
+  if (!images.has(key)) {
+    images.set(key, null);
+    createImageBitmap(image).catch(() => image).then(pixels => { images.set(key, pixels); schedule(); });
+  }
+  return images.get(key);
+}
+
+/* Compiles, uploads and draws a scene once, unseen, while the page is idle, so scrolling to it never has to wait. */
+const whenIdle = (work: () => void) => 'requestIdleCallback' in window ? requestIdleCallback(work, { timeout: 4000 }) : setTimeout(work, 300);
+function prepare() {
+  const entry = waiting[0];
+  if (gl && entry && entries.has(entry) && !entry.drawn) {
+    if (!program(entry.source) && gl) { setTimeout(() => whenIdle(prepare), 120); return; }
+    fit(entry); paint(entry, entry.source, 0, 1);
+  }
+  waiting.shift();
+  if (waiting.length) whenIdle(prepare);
+}
+function fit({ canvas: { width, height } }: Entry) {
+  if (surface.width < width) surface.width = width;
+  if (surface.height < height) surface.height = height;
+}
+
 /* A dither cell always covers a whole number of device pixels, at any display scale. */
 function measure(entry: Entry) {
   const box = entry.canvas.parentElement!.getBoundingClientRect(), ratio = devicePixelRatio || 1;
@@ -95,13 +123,14 @@ function texture(entry: Entry, source: Source) {
   const g = gl!;
   if (source.kind === 'object') return true;
   const key = source.kind === 'engraving' ? source.image.currentSrc : `${source.text}/${entry.canvas.width}x${entry.canvas.height}`;
-  if (source.kind === 'engraving' && !(source.image.complete && source.image.naturalWidth)) return false;
+  const bitmap = source.kind === 'engraving' && source.image.complete && source.image.naturalWidth ? decoded(source.image) : null;
+  if (source.kind === 'engraving' && !bitmap) return false;
   g.activeTexture(g.TEXTURE0);
   if (entry.textureKey === key) { g.bindTexture(g.TEXTURE_2D, entry.texture!); return true; }
   entry.texture ??= g.createTexture()!;
   g.bindTexture(g.TEXTURE_2D, entry.texture);
   let pixels: TexImageSource;
-  if (source.kind === 'engraving') { pixels = source.image; entry.textureSize = [source.image.naturalWidth, source.image.naturalHeight]; }
+  if (source.kind === 'engraving') { pixels = bitmap!; entry.textureSize = [source.image.naturalWidth, source.image.naturalHeight]; }
   else {
     const scale = 3, sheet = document.createElement('canvas');
     sheet.width = entry.canvas.width * scale; sheet.height = entry.canvas.height * scale;
@@ -148,14 +177,16 @@ function paint(entry: Entry, source: Source, now: number, mix: number) {
 function frame(now: number) {
   raf = 0;
   if (!gl) return;
-  if (now - last >= FRAME - 2) {
+  /* A slow machine draws fewer frames, so the art never competes with scrolling. */
+  if (now - last >= Math.max(FRAME, Math.min(400, cost * 4)) - 2) {
     last = now;
+    const from = performance.now();
     for (const entry of entries) {
       if (!entry.visible || (reduced?.matches && !entry.dirty)) continue;
       const p = entry.pointer;
       p.x += (p.tx - p.x) * .14; p.y += (p.ty - p.y) * .14; p.z += (p.tz - p.z) * .09;
       const { width, height } = entry.canvas;
-      if (surface.width < width || surface.height < height) { surface.width = Math.max(surface.width, width); surface.height = Math.max(surface.height, height); }
+      fit(entry);
       if (!entry.drawn) entry.born = now;
       const t = entry.previous && !reduced?.matches ? Math.min(1, (now - entry.changed) / SWAP) : 1;
       if (t < 1 && entry.previous) paint(entry, entry.previous, now, 1);
@@ -165,6 +196,7 @@ function frame(now: number) {
       entry.dirty = false;
       if (!entry.drawn) { entry.drawn = true; entry.onReady?.(); }
     }
+    cost += (performance.now() - from - cost) * .2;
   }
   schedule();
 }
@@ -183,8 +215,10 @@ export function mount(canvas: HTMLCanvasElement, source: Source, options: { cell
   };
   entries.add(entry);
   measure(entry);
+  if (waiting.push(entry) === 1) whenIdle(prepare);
   const sizes = new ResizeObserver(() => { measure(entry); schedule(); });
   sizes.observe(canvas.parentElement!);
+  canvas.addEventListener('contextrestored', () => { entry.dirty = true; schedule(); });
   const seen = new IntersectionObserver(([item]) => { entry.visible = item.isIntersecting; schedule(); }, { rootMargin: '80px' });
   seen.observe(canvas);
   const target = options.pointerTarget ?? canvas.parentElement!;
