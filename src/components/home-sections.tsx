@@ -38,7 +38,11 @@ export function HomeServices() {
       <span className="service-wash" aria-hidden="true"><span><ServiceLine {...service} /></span></span></a>)}</div>
   </section>;
 }
+const tools = ['claude.svg', 'clay.png', 'n8n.svg', 'hubspot.svg', 'apollo.svg', 'python.svg'];
+export function ToolRow() {
+  return <ul className="tool-row" aria-hidden="true">{tools.map(file => <li className="tool-tile" key={file}><img src={`/assets/tools/${file}`} width="26" height="26" alt="" loading="lazy" /></li>)}</ul>;
+}
 export function AboutStrip() {
   return <section className="about-strip"><div className="about-art field"><Engraving focus={[.955, .3]} zoom={2.5} cell={3} /></div>
-    <div className="about-copy rise"><h2 data-words=""><Words>A builder, from problem to handoff.</Words></h2><p>I’m Chiranjeev Kumar Sahu, a freelance go-to-market (GTM) engineer. I build research tools, outbound systems, and custom applications around the work your team needs to get done.</p><p>Mostly with Claude Code, Clay, n8n, HubSpot, Apollo and Python. The stack follows the problem.</p><ul className="tool-row" aria-hidden="true">{['claude.svg', 'clay.png', 'n8n.svg', 'hubspot.svg', 'apollo.svg', 'python.svg'].map(file => <li className="tool-tile" key={file}><img src={`/assets/tools/${file}`} width="26" height="26" alt="" loading="lazy" /></li>)}</ul><SiteLink href="/about/">A bit about me</SiteLink></div></section>;
+    <div className="about-copy rise"><h2 data-words=""><Words>A builder, from problem to handoff.</Words></h2><p>I’m Chiranjeev Kumar Sahu, a freelance go-to-market (GTM) engineer. I build research tools, outbound systems, and custom applications around the work your team needs to get done.</p><p>Mostly with Claude Code, Clay, n8n, HubSpot, Apollo and Python. The stack follows the problem.</p><ToolRow /><SiteLink href="/about/">A bit about me</SiteLink></div></section>;
 }

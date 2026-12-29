@@ -13,6 +13,6 @@ const lists = [
 ];
 
 export function Shortlists() {
-  return <div className="shortlists">{lists.map(list => <section key={list.title}><h3>{list.title}</h3><p className="shortlist-score"><strong>{list.score}</strong> {list.label}</p>
+  return <div className="shortlists">{lists.map((list, index) => <section className={index ? 'panel rise field' : 'panel rise'} key={list.title}><h3>{list.title}</h3><p className="shortlist-score"><strong>{list.score}</strong> {list.label}</p>
     <ol>{list.picks.map(([name, finding, source]) => <li key={name}><a href={source} target="_blank" rel="noreferrer">{name}</a><p>{finding}</p></li>)}</ol></section>)}</div>;
 }

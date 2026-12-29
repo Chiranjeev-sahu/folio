@@ -69,17 +69,71 @@ document.querySelectorAll('#main-nav a').forEach(link=>link.addEventListener('cl
 mobileNavigation.addEventListener('change',closeMenu);
 addEventListener('pageshow',closeMenu);
 setMenu(false);
-document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
-  const selected=button.dataset.filter;let count=0;
-  document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-  document.querySelectorAll('[data-category]').forEach(card=>{card.hidden=selected!=='all'&&card.dataset.category!==selected;if(!card.hidden)count++;});
-  document.querySelector('[data-filter-status]').textContent=`Showing ${count} ${count===1?'project':'projects'}`;
-}));
-document.querySelector('[data-copy-email]')?.addEventListener('click',async event=>{
-  const button=event.currentTarget,status=document.querySelector('[data-copy-status]'),label=text=>button.querySelectorAll('[data-copy-label]').forEach(node=>{node.textContent=text;});
-  try{await navigator.clipboard.writeText(button.dataset.copyEmail);status.textContent='Email copied';label('Copied');setTimeout(()=>label('Copy email'),2200);}
-  catch{status.textContent='Copy unavailable. Use the email link to open your mail app.';}
+// Work page: a kind of work and a tool narrow the list together. The choice is kept in the address.
+const projectGrid=document.querySelector('[data-project-grid]');
+if(projectGrid){
+  const cards=[...projectGrid.children],kinds=[...document.querySelectorAll('[data-filter]')],tools=[...document.querySelectorAll('[data-tool]')];
+  const thumb=document.querySelector('.filter-bar .segments-thumb'),status=document.querySelector('[data-filter-status]'),empty=document.querySelector('[data-filter-empty]');
+  const asked=new URLSearchParams(location.search),known=(list,key,value)=>list.some(el=>el.dataset[key]===value);
+  let kind=known(kinds,'filter',asked.get('type'))?asked.get('type'):'all',tool=known(tools,'tool',asked.get('tool'))?asked.get('tool'):'';
+  const show=()=>{
+    const shown=cards.filter(card=>(kind==='all'||card.dataset.category===kind)&&(!tool||card.dataset.tools.split(' ').includes(tool)));
+    cards.forEach(card=>{card.hidden=!shown.includes(card);card.toggleAttribute('data-wide',shown.length%2===1&&card===shown[0]);if(!card.hidden)card.classList.add('is-visible');});
+    kinds.forEach((el,index)=>{const on=el.dataset.filter===kind;el.setAttribute('aria-pressed',String(on));if(on)thumb.style.transform=`translateX(${index*100}%)`;});
+    tools.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tool===tool)));
+    const toolName=tools.find(el=>el.dataset.tool===tool)?.textContent;
+    empty.hidden=shown.length>0;
+    if(!shown.length)empty.querySelector('[data-filter-reason]').textContent=`No ${kind==='all'?'':kind+' '}project with ${toolName} yet.`;
+    status.textContent=shown.length?`Showing ${shown.length} ${shown.length===1?'project':'projects'}`:'No projects match';
+  };
+  const change=(nextKind,nextTool)=>{
+    if(nextKind===kind&&nextTool===tool)return;
+    kind=nextKind;tool=nextTool;
+    const query=new URLSearchParams();if(kind!=='all')query.set('type',kind);if(tool)query.set('tool',tool);
+    history.replaceState(history.state,'',location.pathname+(query.size?`?${query}`:'')+location.hash);
+    // Cards that stay glide to their new place. The names exist only while they move, so the theme change is unaffected.
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute('data-theme-transition')){show();return;}
+    document.documentElement.setAttribute('data-filtering','');
+    cards.forEach((card,index)=>{card.style.viewTransitionName=`card-${index}`;});
+    const moving=document.startViewTransition(show);
+    show.latest=moving;
+    moving.finished.finally(()=>{if(show.latest!==moving)return;document.documentElement.removeAttribute('data-filtering');cards.forEach(card=>{card.style.viewTransitionName='';});});
+  };
+  kinds.forEach(el=>el.addEventListener('click',()=>change(el.dataset.filter,tool)));
+  tools.forEach(el=>el.addEventListener('click',()=>change(kind,el.dataset.tool===tool?'':el.dataset.tool)));
+  document.querySelector('[data-filter-reset]').addEventListener('click',()=>{change('all','');kinds[0].focus();});
+  if(kind!=='all'||tool)show();
+}
+// The address is copied, the icon turns into a tick, and on the contact page the bell rings.
+document.querySelectorAll('[data-copy-email]').forEach(button=>{
+  const contact=button.closest('.contact-main,.footer-contact'),status=contact.querySelector('[data-copy-status],[data-copy-live]'),bell=document.querySelector('[data-bell]');
+  let timer;
+  const label=text=>button.querySelectorAll('[data-copy-label]').forEach(node=>{node.textContent=text;});
+  button.addEventListener('click',async()=>{
+    clearTimeout(timer);
+    try{
+      await navigator.clipboard.writeText(button.dataset.copyEmail);
+      status.textContent='Email copied';label('Copied');button.setAttribute('data-copied','');
+      if(contact.matches('.contact-main')&&bell){bell.classList.remove('ringing');void bell.offsetWidth;bell.classList.add('ringing');}
+      timer=setTimeout(()=>{label('Copy email');button.removeAttribute('data-copied');},2200);
+    }catch{
+      status.textContent='Copy unavailable. Use the email link to open your mail app.';status.classList.remove('sr-only');
+    }
+  });
 });
+// The edge of a raised surface catches the light nearest the pointer.
+if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  let lit,frame,x,y;
+  document.addEventListener('pointermove',event=>{
+    lit=event.target.closest?.('.panel');x=event.clientX;y=event.clientY;
+    if(!lit||frame)return;
+    frame=requestAnimationFrame(()=>{
+      frame=undefined;if(!lit)return;
+      const box=lit.getBoundingClientRect();
+      lit.style.setProperty('--mx',`${x-box.left}px`);lit.style.setProperty('--my',`${y-box.top}px`);
+    });
+  },{passive:true});
+}
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const observer=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries)if(isIntersecting){target.classList.add('is-visible');observer.unobserve(target);}
@@ -98,6 +152,14 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
     if(el.getBoundingClientRect().top<innerHeight)return;
     el.classList.add('words-wait');words.observe(el);
   });
+  // Grids and charts inside a visual fill in once, the first time they are reached.
+  const grids=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)if(isIntersecting){target.classList.replace('enter-wait','enter-in');grids.unobserve(target);}
+  },{threshold:.2});
+  document.querySelectorAll('[data-enter]').forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight)return;
+    el.classList.add('enter-wait');grids.observe(el);
+  });
 }
 
 for (const cover of document.querySelectorAll('.case-player-cover')) {
@@ -109,34 +171,38 @@ for (const cover of document.querySelectorAll('.case-player-cover')) {
     player.title = cover.dataset.videoTitle;
     player.allow = 'autoplay; fullscreen; picture-in-picture';
     player.allowFullscreen = true;
+    cover.closest('.case-player').classList.add('playing');
     cover.replaceWith(player);
     player.focus();
   });
 }
 
-const caseStudy = document.querySelector('.case-study');
-if (caseStudy) {
-  const toc = caseStudy.querySelector('.case-toc');
-  const caseNav = toc.querySelector('nav');
-  const sections = [...caseNav.querySelectorAll('a')].map(link => ({
+// Mark the part of a long page being read, and slide the highlight to it.
+const sideNav = document.querySelector('.side-nav nav');
+if (sideNav) {
+  const sections = [...sideNav.querySelectorAll('a')].map(link => ({
     link, section: document.getElementById(link.hash.slice(1)),
   }));
   let activeLink, spyFrame;
-  function updateCaseLocation() {
+  function updateLocation() {
     spyFrame = undefined;
-    const guide = Math.max(104, Math.min(200, innerHeight * 0.23));
-    const current = sections.findLast(({section}) => section.getBoundingClientRect().top <= guide)?.link;
+    const guide = Math.max(140, Math.min(260, innerHeight * 0.3));
+    // The last section can be too short to reach the guide, so the end of the page counts as reaching it.
+    const current = (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2 ? sections.at(-1) : sections.findLast(({section}) => section.getBoundingClientRect().top <= guide))?.link;
     if (current === activeLink) return;
     activeLink?.removeAttribute('aria-current');
     activeLink = current;
+    sideNav.toggleAttribute('data-active', Boolean(current));
     if (!current) return;
     current.setAttribute('aria-current', 'location');
+    sideNav.style.setProperty('--y', `${current.offsetTop}px`);
+    sideNav.style.setProperty('--h', `${current.offsetHeight}px`);
   }
   const scheduleSpy = () => {
-    if (spyFrame === undefined) spyFrame = requestAnimationFrame(updateCaseLocation);
+    if (spyFrame === undefined) spyFrame = requestAnimationFrame(updateLocation);
   };
   addEventListener('scroll', scheduleSpy, {passive: true});
   addEventListener('resize', scheduleSpy);
   addEventListener('pageshow', scheduleSpy);
-  updateCaseLocation();
+  updateLocation();
 }

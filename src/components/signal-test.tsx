@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { deals, type Deal } from '@/data/icp-deals';
+import { Rolling } from './live/rolling';
+import { Heading } from './words';
 
 interface Signal { id: string; name: string; test: (deal: Deal) => boolean; example: string; verdict: string; why: string }
 const has = (tag: Deal['tags'][number]) => (deal: Deal) => deal.tags.includes(tag);
@@ -31,12 +33,12 @@ const average = results[0], groups = [true, false].map(won => ({ won, deals: dea
 export function SignalTest() {
   const [active, setActive] = useState(5), [picked, setPicked] = useState(results[5].example);
   const signal = results[active], deal = deals.find(item => item.id === picked)!;
-  return <div className="signal-test">
-    <div className="signal-intro"><h2>Which signal tells a win from a loss?</h2>
+  return <div className="lab signal-test panel rise">
+    <div className="signal-intro side"><Heading>Which signal tells a win from a loss?</Heading>
       <p className="lede">Here are 28 closed deals, coded from their sales notes, and the signals people usually prospect on. Pick a signal to see which deals it catches. The deals are simulated. The method is the one I’d run on your CRM.</p></div>
-    <fieldset className="signal-list"><legend className="sr-only">Signal to test</legend>
+    <fieldset className="signal-list" data-enter=""><legend className="sr-only">Signal to test</legend>
       <p className="signal-axis" aria-hidden="true"><span>Signal</span><span className="signal-plot"><span style={{ left: `${average.rate}%` }}>average</span></span><span>Won</span></p>
-      {results.map((item, index) => <label key={item.id}>
+      {results.map((item, index) => <label key={item.id} style={{ '--i': index }}>
         <input className="sr-only" type="radio" name="signal" value={item.id} checked={index === active} onChange={() => { setActive(index); setPicked(item.example); }} />
         <span className="signal-name">{item.name}</span>
         <span className="signal-plot" aria-hidden="true"><i className="signal-average" style={{ left: `${average.rate}%` }} /><i className="signal-range" style={{ left: `${item.range[0]}%`, right: `${100 - item.range[1]}%` }} /><i className="signal-point" style={{ left: `${item.rate}%` }} /></span>
@@ -44,15 +46,15 @@ export function SignalTest() {
       </label>)}
       <p className="meta signal-note">Squares are win rates. The lines show the 95% range, which is wide because the samples are small. Only the last two signals clear the average.</p>
     </fieldset>
-    <div className="signal-result field">
-      <div className="signal-answer" aria-live="polite"><p className="signal-rate">{signal.rate}%</p><h3>{signal.verdict}</h3><p>{signal.why}</p></div>
+    <div className="signal-result board field">
+      <div className="signal-answer" aria-live="polite"><p className="signal-rate"><Rolling value={signal.rate} />%</p><h3>{signal.verdict}</h3><p>{signal.why}</p></div>
       <fieldset className="deal-map"><legend className="sr-only">Read the notes on a deal</legend>
         {groups.map(group => <div key={String(group.won)}><p><strong>{group.won ? 'Won' : 'Lost'}</strong> {group.deals.filter(signal.test).length} of {group.deals.length} caught</p>
-          <div className="deal-squares">{group.deals.map(item => <label key={item.id} data-won={item.won || undefined} data-caught={signal.test(item) || undefined}>
+          <div className="deal-squares" data-enter="">{group.deals.map((item, index) => <label key={item.id} style={{ '--i': index }} data-won={item.won || undefined} data-caught={signal.test(item) || undefined}>
             <input className="sr-only" type="radio" name="deal" value={item.id} checked={item.id === picked} onChange={() => setPicked(item.id)} aria-label={`Deal ${item.id}, ${item.won ? 'won' : 'lost'}, ${signal.test(item) ? 'caught' : 'not caught'} by this signal`} /><span aria-hidden="true">{item.id.slice(1)}</span></label>)}</div></div>)}
       </fieldset>
       <div className="deal-note"><h4>Deal {deal.id.slice(1)}, {deal.won ? 'won' : 'lost'} in {deal.days} days</h4><p className="deal-segment">{deal.segment}</p><p>{deal.note}</p></div>
     </div>
-    <p className="signal-source"><a href="/demos/reverse-icp/deals-coded.csv" download>Download the 28 deals and how each was coded (CSV)</a></p>
+    <p className="signal-source side"><a href="/demos/reverse-icp/deals-coded.csv" download>Download the 28 deals and how each was coded (CSV)</a></p>
   </div>;
 }

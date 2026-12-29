@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { accounts, signalKinds, type Held } from '@/data/engine-run';
+import { Rolling } from './live/rolling';
+import { Heading } from './words';
 
 const gates = [
   { name: 'Company', asks: 'It fits the brief and hasn’t just bought a rival system.' },
@@ -40,21 +42,21 @@ export function EvidenceGates() {
     account.passed[2] ? 'Found and verified by two providers' : account.held === 'email' ? 'Failed verification' : 'No address to check',
     `${signal.name}, ${account.age} days old`,
   ];
-  return <div className="gates">
-    <div className="gates-intro"><h2>What would you let through?</h2>
+  return <div className="lab gates panel rise">
+    <div className="gates-intro side"><Heading>What would you let through?</Heading>
       <p className="lede">These are the 36 accounts from the saved run, looking for people who’d buy drug-safety software. Each square is one account. Each quarter is one piece of evidence.</p></div>
     <fieldset className="gate-list"><legend className="sr-only">Checks to apply</legend>{gates.map((gate, index) => <label key={gate.name}>
       <input className="sr-only" type="checkbox" autoComplete="off" checked={on[index]} onChange={() => setOn(on.map((value, item) => item === index ? !value : value))} />
       <span className="gate-key" aria-hidden="true">{gates.map((_, quarter) => <i key={quarter} data-this={quarter === index || undefined} />)}</span>
-      <span><strong>{gate.name}</strong><span>{gate.asks}</span></span><span className="gate-state" aria-hidden="true">{on[index] ? 'On' : 'Off'}</span></label>)}
+      <span><strong>{gate.name}</strong><span>{gate.asks}</span></span><span className="switch" aria-hidden="true"><i /></span></label>)}
       <p className="lab-live" aria-hidden="true"><strong>{inside.length}</strong><span>{title}</span></p></fieldset>
-    <div className="gates-board field">
-      <div className="gates-answer" aria-live="polite"><p className="lab-number">{inside.length}<span className="sr-only"> of 36 accounts get through.</span></p><div><h3>{title}</h3><p>{why}</p></div></div>
-      <fieldset className="account-grid"><legend className="sr-only">Read one account’s evidence</legend>{accounts.map(item => <label key={item.id} data-in={through(item.passed) || undefined}>
+    <div className="gates-board board field">
+      <div className="gates-answer" aria-live="polite"><p className="lab-number"><Rolling value={inside.length} /><span className="sr-only"> of 36 accounts get through.</span></p><div><h3>{title}</h3><p>{why}</p></div></div>
+      <fieldset className="account-grid" data-enter=""><legend className="sr-only">Read one account’s evidence</legend>{accounts.map((item, index) => <label key={item.id} data-in={through(item.passed) || undefined} style={{ '--i': index }}>
         <input className="sr-only" type="radio" name="account" autoComplete="off" value={item.id} checked={item.id === picked} onChange={() => setPicked(item.id)} aria-label={`Account ${item.id}, ${item.held ? 'held back in the run' : 'qualified in the run'}`} />
         {item.passed.map((pass, index) => <i key={index} aria-hidden="true" data-pass={pass || undefined} data-off={!on[index] || undefined} />)}</label>)}</fieldset>
     </div>
-    <div className="gates-side"><div className="account-note" aria-live="polite"><h4>Account {account.id}, {account.held === 'excluded' ? 'ruled out' : account.held ? 'on hold' : `score ${signal.score}, tier ${signal.tier}`}</h4>
+    <div className="gates-side side"><div className="account-note" aria-live="polite"><h4>Account {account.id}, {account.held === 'excluded' ? 'ruled out' : account.held ? 'on hold' : `score ${signal.score}, tier ${signal.tier}`}</h4>
         <dl>{gates.map((gate, index) => <div key={gate.name} data-missing={!account.passed[index] || undefined}><dt>{gate.name}</dt><dd>{facts[index]}</dd></div>)}</dl></div>
     <p className="meta gates-note">Real run, 2 November 2026. Accounts are numbered because the research is confidential. In this run, 25 of the 30 signals were job posts, so the next one needs a wider mix.</p></div>
   </div>;
