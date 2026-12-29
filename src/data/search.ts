@@ -2,7 +2,7 @@
 export const searchPages: Record<string,{title:string;description:string;modified:string}> = {
   "/": {
     "title": "Chiranjeev Kumar Sahu | Freelance GTM Engineer",
-    "description": "Freelance GTM engineer building custom applications, outbound automation and AI research tools for startup founders. Explore documented builds by Chiranjeev Kumar Sahu.",
+    "description": "Chiranjeev Kumar Sahu is a freelance GTM engineer who builds custom applications, outbound automation and AI research tools for startup founders.",
     "modified": "2026-12-29"
   },
   "/work/": {
