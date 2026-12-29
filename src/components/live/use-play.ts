@@ -31,9 +31,9 @@ export function useCount(value: number, duration = 520) {
     const from = shown.current, began = performance.now();
     let frame = 0;
     const write = (next: number) => { shown.current = next; if (ref.current) ref.current.textContent = String(Math.round(next)); };
-    if (from === value || still()) { write(value); return; }
+    if (from === value || !duration || still()) { write(value); return; }
     const step = (now: number) => {
-      const t = Math.min(1, (now - began) / duration);
+      const t = Math.min(1, Math.max(0, now - began) / duration); // a frame can be stamped before the effect ran
       write(from + (value - from) * (1 - Math.pow(1 - t, 3)));
       if (t < 1) frame = requestAnimationFrame(step);
     };
