@@ -26,7 +26,7 @@ if(navSignature&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     shouldWrite=reloaded||!sessionStorage.getItem('portfolio-wordmark-written-v5');
     sessionStorage.setItem('portfolio-wordmark-written-v5','1');
   }catch{}
-  if(shouldWrite)navSignature.classList.add('signature-writing');
+  if(shouldWrite&&!document.documentElement.classList.contains('intro'))navSignature.classList.add('signature-writing');
 }
 
 // Pages that open on a blue field start with a transparent header, which turns solid once the field has scrolled away.
@@ -89,6 +89,14 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
     if(el.getBoundingClientRect().top<innerHeight)return;
     el.classList.add('reveal');observer.observe(el);
     el.addEventListener('focusin',()=>el.classList.add('is-visible'),{once:true});
+  });
+  // Headings below the fold come into focus word by word when they arrive.
+  const words=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)if(isIntersecting){target.classList.replace('words-wait','words-in');words.unobserve(target);}
+  },{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('[data-words]').forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight)return;
+    el.classList.add('words-wait');words.observe(el);
   });
 }
 

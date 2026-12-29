@@ -349,8 +349,6 @@ export const projects = [
 }
 ] satisfies Project[];
 
-export const featuredProjects = projects.filter(project => ['ai-gtm-engine', 'ai-powered-outbound', 'reverse-icp'].includes(project.slug));
-
 export const library = [
   ['Waterfall Enrichment', 'Email enrichment with a strict CRM gateway.', '3efe6193e43981e49b59d93198feec9b'],
   ['Job Posting Intent Engine', 'Turn hiring signals into sourced contact research.', '3d0e6193e43981bd8c01e52c7655931c'],

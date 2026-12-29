@@ -1,7 +1,7 @@
 /* One ink.
    The site is printed in a single ultramarine on white, or on the same hue taken almost to black.
    There are no greys: every neutral below is that blue, thinned or deepened. Corners are square,
-   because a dither cell is. Depth comes from dithered fields, never from shadows or tinted panels. */
+   because a dither cell is. Raised surfaces and controls are the exception, and live in finish.css. */
 
 @font-face { font-family: 'Mona Sans'; font-weight: 200 900; font-display: swap; src: url(/fonts/mona-sans.woff2) format('woff2'); }
 @font-face { font-family: 'Departure Mono'; font-weight: 400; font-display: swap; src: url(/fonts/departure-mono.woff2) format('woff2'); }
@@ -86,7 +86,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 20; height: var(--header); background: var(--paper); color: var(--ink); transition: background-color .3s, color .3s; view-transition-name: site-header; }
+.site-header { position: sticky; top: 0; z-index: 20; height: var(--header); background: var(--paper); color: var(--ink); transition: background-color .3s, color .3s; }
 .site-header > .wrap { display: flex; align-items: center; gap: 28px; height: 100%; }
 html:has([data-field-top]) .site-header { margin-bottom: calc(var(--header) * -1); }
 .site-header.over-field { background: transparent; color: #fff; }
@@ -105,27 +105,17 @@ html:not(.js) .site-header.over-field { position: absolute; inset: 0 0 auto; mar
 .menu-toggle { display: none; padding: 0 12px; font-weight: 500; }
 
 /* Hero */
-.hero { position: relative; display: flex; min-height: 100svh; overflow: hidden; }
+.hero { position: relative; display: flex; min-height: 100svh; overflow: clip; }
 .hero-copy { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; padding-top: calc(var(--header) + 40px); padding-bottom: clamp(28px, 3.4vw, 52px); pointer-events: none; }
 .hero-copy a { pointer-events: auto; }
 .hero h1 { font-size: clamp(46px, min(7.4vw, 13.4svh), 124px); line-height: .96; }
 .hero-line { display: block; overflow: hidden; padding: .06em 0 .13em; margin-bottom: -.19em; }
-.hero-line > span { display: block; }
 .hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; margin-top: clamp(28px, 3.4vw, 52px); }
 .hero-foot p { max-width: 31em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
 .actions { display: flex; gap: 10px; }
 
-html:not(.js) .hero-line > span { animation: none; }
-
 /* Selected work */
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: clamp(72px, 8vw, 128px) clamp(32px, 4vw, 60px); }
-.stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
-.stage-art { position: sticky; top: var(--header); height: calc(100svh - var(--header)); }
-.stage-caption { position: absolute; left: var(--gutter); right: 32px; bottom: clamp(24px, 2.6vw, 40px); font-size: 17px; font-weight: 500; animation: rise .6s var(--out) both; }
-.stage-list article { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: calc(100svh - var(--header)); padding: 64px var(--gutter) 64px clamp(32px, 5vw, 88px); }
-.stage-list h3 { font-size: clamp(32px, 3.5vw, 56px); line-height: 1.04; letter-spacing: -.042em; }
-.stage-copy { max-width: 27em; margin-top: 20px; font-size: 19px; line-height: 1.5; color: var(--ink-2); }
-.stage-inline { display: none; }
 .figures { display: flex; flex-wrap: wrap; gap: 28px clamp(28px, 3.4vw, 56px); margin: clamp(32px, 4vw, 56px) 0; }
 .figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 9.5em; }
 .figures dd { font: 400 44px/1 var(--pixel); letter-spacing: -.04em; color: var(--link); }
@@ -475,9 +465,7 @@ main:has(.contact-page) + .site-footer { margin-top: 0; }
 
 /* Motion */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-@keyframes line-in { from { transform: translateY(108%); } }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-line > span { animation: line-in 1s calc(var(--i) * 90ms + 120ms) var(--out) both; }
   .hero-foot, .case-hero > .wrap > p { animation: rise .8s .5s var(--out) both; }
   .js .reveal:not(.is-visible) { opacity: 0; transform: translateY(18px); }
   .reveal { transition: opacity .7s var(--out), transform .8s var(--out); }
@@ -487,7 +475,6 @@ main:has(.contact-page) + .site-footer { margin-top: 0; }
 /* Pages crossfade; the theme change keeps its diamond reveal. */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
-html[data-theme-transition] .site-header { view-transition-name: none; }
 html[data-theme-transition]::view-transition-group(root) { animation-duration: .4s; }
 html[data-theme-transition]::view-transition-old(root), html[data-theme-transition]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: var(--theme-clip-from); }
@@ -499,10 +486,8 @@ html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: 
   .approach-step { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
-  .stage, .about-strip, .footer-top, .service-detail, .about-story, .project-library, .contact-page, .case-layout, .case-demos, .next-project { grid-template-columns: minmax(0, 1fr); }
-  .stage-art, .case-toc { display: none; }
-  .stage-inline { display: block; align-self: stretch; aspect-ratio: 1; margin: 0 calc(var(--gutter) * -1) 28px; }
-  .stage-list article { min-height: 0; padding: 0 var(--gutter) 72px; }
+  .about-strip, .footer-top, .service-detail, .about-story, .project-library, .contact-page, .case-layout, .case-demos, .next-project { grid-template-columns: minmax(0, 1fr); }
+  .case-toc { display: none; }
   .about-art { min-height: 0; height: 72vw; }
   .about-copy { padding: 48px var(--gutter) 0; }
   .contact-page { padding-right: var(--gutter); } .contact-art { min-height: 0; height: 90vw; margin-inline: calc(var(--gutter) * -1); } .contact-main { padding-bottom: 0; }

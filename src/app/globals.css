@@ -2,4 +2,5 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./site.css";
-/* The whole look of the site lives in site.css. */
+@import "./finish.css";
+/* site.css holds the layout, type and case studies. finish.css adds the depth, the home page panels and the opening. */
