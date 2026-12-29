@@ -36,6 +36,9 @@ body { overflow-wrap: break-word; } :is(.figures, .segments, .drop-checks, .time
   :is(.panel, .panel.field) { --pad: 20px; border-radius: 8px; } .panel::after { display: none; }
   .field :is(.link, .button, .chip, a), .process li p { background: none; box-shadow: none; color: #000; } .field .chip, .field .button { box-shadow: inset 0 0 0 1px #bbb; } .field .button::after { display: none; }
   :is(.panel, .approach-step, .job-rows li, figure) { break-inside: avoid; } .lab.panel { break-inside: auto; } h2, h3 { break-after: avoid; }
+  /* The blue tint would hide the screenshots, so paper gets the originals. */
+  .proof-ink { display: none; } .proof-plate { background: none; }
+  .lab .chip[aria-pressed=true] { background: none; box-shadow: inset 0 0 0 2px #1515c9; color: #1515c9; } .site-header::before { display: none; }
   .case-hero, .hero, .lost { min-height: 0; } :is(.case-hero, .lost, .hero) > .wrap { padding-top: 0; }
   /* The boards are the evidence, so they keep their colour. */
   :is(.board, .timeline-answers label, .signal-list label, .gate-list label, .scorer-form label, .mini-cells i) { print-color-adjust: exact; }
