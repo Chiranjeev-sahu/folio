@@ -7,6 +7,7 @@
 @import "./tabs.css";
 @import "./flows.css";
 @import "./details.css";
+@import "./green.css";
 /* site.css holds the type, header, footer and home page layout. finish.css adds the depth, the home page panels
    and the opening. pages.css carries both through to every other page.
    details.css is selection, focus, taps, high contrast and print. */

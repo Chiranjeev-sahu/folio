@@ -151,7 +151,8 @@ main:has(> .about-strip:last-child) + .site-footer { margin-top: var(--space); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding-block: 22px; border-top: 1px solid var(--field-line); font-size: 15px; }
 .footer-bottom nav { display: flex; gap: 28px; }
 @media (hover: hover) { .footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; } }
-.footer-name::before { content: attr(data-name); } .footer-name { height: .78em; margin: 12px var(--gutter) 0; overflow: hidden; font-size: 18.8vw; font-weight: 600; line-height: .82; letter-spacing: -.055em; white-space: nowrap; color: var(--field-line); opacity: .55; }
+/* The picture has a little room round the letters for their shadow, so it is set slightly wider than the text column. */
+.footer-name { margin: 8px var(--gutter) 0; padding-bottom: clamp(10px, 1.6vw, 28px); } .footer-name img { display: block; width: 104.09%; max-width: none; height: auto; margin-left: -2.045%; }
 
 /* Signature, written once per visit */
 .signature-stroke { stroke-dasharray: 1; stroke-dashoffset: 0; }
