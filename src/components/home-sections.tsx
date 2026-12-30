@@ -4,7 +4,7 @@ import { Arrow, SiteLink } from './primitives';
 import { ProjectPanels } from './project-panels';
 import { Words } from './words';
 
-export { Hero } from './hero';
+export { HeroTabs as Hero } from './hero-tabs';
 
 export function SelectedWork() {
   return <section className="selected-work" id="work"><div className="wrap section-head"><h2 data-words=""><Words>Selected work</Words></h2><SiteLink href="/work/">{`All ${projects.length} projects`}</SiteLink></div>
