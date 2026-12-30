@@ -253,15 +253,15 @@ export const projects = [
     "links": [
       {
         "label": "Open the Reonic investigation",
-        "href": "/demos/reverse-icp/index.html"
+        "href": "/demos/reverse-icp/"
       },
       {
         "label": "Open the Vanta investigation",
-        "href": "/demos/reverse-icp/index.html?case=vanta"
+        "href": "/demos/reverse-icp/?case=vanta"
       },
       {
         "label": "Open the Gorgias investigation",
-        "href": "/demos/reverse-icp/index.html?case=gorgias"
+        "href": "/demos/reverse-icp/?case=gorgias"
       }
     ]
   },
