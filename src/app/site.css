@@ -152,7 +152,7 @@ main:has(> .about-strip:last-child) + .site-footer { margin-top: var(--space); }
 .footer-bottom nav { display: flex; gap: 28px; }
 @media (hover: hover) { .footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 /* The picture has a little room round the letters for their shadow, so it is set slightly wider than the text column. */
-.footer-name { margin: 8px var(--gutter) 0; padding-bottom: clamp(10px, 1.6vw, 28px); } .footer-name img { display: block; width: 104.09%; max-width: none; height: auto; margin-left: -2.045%; }
+.footer-name { margin: 8px var(--gutter) 0; } .footer-name img { display: block; width: 104.09%; max-width: none; height: auto; margin-left: -2.045%; }
 
 /* Signature, written once per visit */
 .signature-stroke { stroke-dasharray: 1; stroke-dashoffset: 0; }
