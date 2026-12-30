@@ -1,6 +1,6 @@
 # Chiranjeev Kumar Sahu · GTM portfolio
 
-Next.js App Router, React, strict TypeScript, Tailwind CSS and Motion. The eight public pages are generated as complete static HTML, preserving the approved artwork, typography, layouts, themes and animations. This migration is isolated on `codex/nextjs-port`; it has not been merged or deployed. See [MIGRATION.md](MIGRATION.md) for evidence, rollback details and performance tradeoffs.
+Next.js App Router, React, strict TypeScript, Tailwind CSS and Motion. The eleven public pages are generated as complete static HTML, preserving the approved artwork, typography, layouts, themes and animations. This migration is isolated on `codex/nextjs-port`; it has not been merged or deployed. See [MIGRATION.md](MIGRATION.md) for evidence, rollback details and performance tradeoffs.
 
 ## Run
 

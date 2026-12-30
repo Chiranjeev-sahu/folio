@@ -28,7 +28,7 @@ body { overflow-wrap: break-word; } :is(.figures, .segments, .drop-checks, .time
 
 @media print {
   :root, :root[data-theme=dark] { --paper: #fff; --raise: #fff; --tint: #fff; --hover: #f8f7f6; --ink: #000; --ink-2: #333; --link: #000; --mark: #000; --key: #161513; --on-key: #fff; --line: #ccc; --edge: #bbb; --on-field-2: #333; --field-line: #bbb; --hollow: #d6d3cd; }
-  :is(.site-header, .skip-link, .side-nav, .filter-bar, .blocks-picks, .crumbs, .key, .next-wrap, .lab-live, .footer-actions, .footer-name, .contact-art, .band, .about-art, .packet, .lost-art, .case-walkthrough .case-player, .process-art, .replay) { display: none !important; }
+  :is(.site-header, .skip-link, .side-nav, .filter-bar, .blocks-picks, .crumbs, .key, .next-wrap, .lab-live, .footer-actions, .footer-name, .contact-art, .hire-art, .band, .about-art, .packet, .lost-art, .case-walkthrough .case-player, .process-art, .replay) { display: none !important; }
   :is(.word, .rise, .reveal, .circuit-stage, .part, .untangle-out, .wire, .enter-wait *) { opacity: 1 !important; transform: none !important; animation: none !important; }
   .with-nav, .contact-page, .about-strip { display: block; }
   .field, .panel, .panel.field, .process li { background: none; box-shadow: 0 0 0 1px var(--edge); color: #000; } .site-footer, .case-hero, .lost, .hero { box-shadow: none; }

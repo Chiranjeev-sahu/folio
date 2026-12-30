@@ -41,3 +41,10 @@ After publication, request indexing once for each of the eight intended public U
 The highest remaining growth work is useful first-hand proof and genuine references: publish real implementation notes when there is new evidence worth sharing, link the portfolio from profiles/repositories the owner controls, and earn relevant references from actual work. No ranking deadline or top-position promise is justified. Evaluate branded and non-branded landing-page impressions over comparable periods once data exists. Do not buy links or generate filler articles to increase page count.
 
 Sources: [Google title guidance](https://developers.google.com/search/docs/appearance/title-link), [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [sitemap dates](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), [recrawl requests](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
+## Update, 30 December 2026
+
+- Search Console: 140 impressions and no clicks since 30 November. Fifteen URLs are indexed. None of the six queries it lists is about hiring a GTM engineer.
+- The profile page warning was `Invalid datetime value for dateModified`. The date had no time or offset. `src/data/search.ts` now stores both, and `check-seo.mjs` rejects a date without them.
+- Added `/hire-gtm-engineer/` for people deciding whether to hire one. Its copy is in `src/data/hiring.ts`, and every figure in it comes from the linked case study. It is linked from the home page, About and every footer.
+- FAQ markup was left out. The page answers questions in visible text, and the markup would add nothing for a visitor.

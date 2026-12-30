@@ -30,6 +30,6 @@ export default function AboutPage() {
       <Panel as="div" className="job-rows"><ul>{builds.map(({ need, what, href, label }) => <li key={href}><a href={href}><h3>{need}</h3><p>{what}</p><span className="job-build">{label}<Arrow /></span></a></li>)}</ul></Panel></section>
     <section className="wrap principles"><Heading>How I like to work</Heading><div className="principle-grid">{principles.map(({ Icon, name, copy }) => <Panel key={name}><span className="tool-tile" aria-hidden="true"><Icon weight="fill" /></span><h3>{name}</h3><p>{copy}</p></Panel>)}</div></section>
     <section className="wrap about-tools"><Panel as="div"><div><Heading>The stack follows the problem</Heading><p>Mostly Claude Code, Clay, n8n, HubSpot, Apollo and Python.</p></div><ToolRow /></Panel>
-      <p className="about-elsewhere"><SiteLink href="/services/">See what I can build for you</SiteLink><SiteLink href={person.linkedin}>Find me on LinkedIn</SiteLink></p></section>
+      <p className="about-elsewhere"><SiteLink href="/services/">See what I can build for you</SiteLink><SiteLink href="/hire-gtm-engineer/">Thinking of hiring a GTM engineer?</SiteLink><SiteLink href={person.linkedin}>Find me on LinkedIn</SiteLink></p></section>
   </PageShell><StructuredData route="/about/" title={title} description={description} /></>;
 }

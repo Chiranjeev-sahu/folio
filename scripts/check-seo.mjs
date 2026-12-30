@@ -18,6 +18,8 @@ for(const route of publicRoutes){
   assert(graph.some(node=>node['@type']==='Person'&&node.name==='Chiranjeev Kumar Sahu'));
   assert(graph.some(node=>node.dateModified===searchPages[route].modified));
   assert(!graph.some(node=>['AggregateRating','Review','VideoObject','LocalBusiness'].includes(node['@type'])),'Unsupported claims or video schema');
+  assert(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(searchPages[route].modified),`Google needs a full date, time and offset: ${route}`);
+  assert(html.includes('href="/hire-gtm-engineer/"'),`Missing link to the hiring page: ${route}`);
   if(route==='/services/')assert.equal(graph.filter(node=>node['@type']==='Service').length,6);
   if(route==='/work/')assert.equal(graph.find(node=>node['@type']==='ItemList').itemListElement.length,projects.length);
   if(projects.some(project=>route===`/work/${project.slug}/`)){

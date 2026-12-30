@@ -131,6 +131,22 @@ html[data-filtering]::view-transition-old(*), html[data-filtering]::view-transit
 .principle-grid .panel { --pad: clamp(22px, 2.2vw, 36px); } .principle-grid .tool-tile { width: 46px; height: 46px; border-radius: 12px; } .principle-grid .tool-tile svg { width: 22px; height: 22px; }
 .principle-grid h3 { margin-top: clamp(36px, 5vw, 80px); font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; letter-spacing: -.03em; } .principle-grid p { margin-top: 10px; line-height: 1.5; color: var(--ink-2); }
 .about-tools .panel { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; } .about-tools h2 { font-size: clamp(27px, 2.5vw, 40px); line-height: 1.08; letter-spacing: -.038em; } .about-tools p { margin-top: 10px; color: var(--ink-2); } .about-tools .tool-row { margin-top: 0; }
+/* Hiring */
+.hire-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 40px clamp(28px, 4vw, 72px); padding-top: clamp(20px, 2.6vw, 44px); } .hire-intro h1 { max-width: 7.2em; font-size: clamp(44px, 6vw, 98px); } .hire-intro .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+.hire-art { position: relative; aspect-ratio: 6 / 5; overflow: hidden; border-radius: var(--r-panel); } .hire-art::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px var(--edge); }
+.hire-section { padding-top: var(--space); }
+.hire-options { display: table; width: 100%; margin-top: clamp(32px, 4vw, 56px); border-collapse: collapse; text-align: left; line-height: 1.5; } .hire-options :is(th, td) { padding: clamp(18px, 1.9vw, 30px) clamp(24px, 3vw, 48px) clamp(18px, 1.9vw, 30px) 0; vertical-align: top; font-weight: 400; } .hire-options thead th { padding-block: 0 14px; font-size: 15px; color: var(--ink-2); } .hire-options tbody tr { border-top: 1px solid var(--line); }
+.hire-options tbody th { width: 30%; font-size: clamp(20px, 1.7vw, 27px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; } .hire-options td { width: 35%; } .hire-options td:last-child { padding-right: 0; color: var(--ink-2); } .hire-options td b { display: none; }
+.hire-asks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 1.3vw, 22px); margin-top: clamp(32px, 4vw, 56px); } .hire-asks > * { grid-column: span 7; } .hire-asks > :nth-child(4n + 2), .hire-asks > :nth-child(4n + 3) { grid-column: span 5; }
+.hire-asks .panel { --pad: clamp(22px, 2.6vw, 42px); align-items: flex-start; } .hire-asks h3 { max-width: 13em; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.1; letter-spacing: -.035em; } .hire-asks p { max-width: 34em; margin: 16px 0 clamp(28px, 3vw, 48px); line-height: 1.55; color: var(--ink-2); } .hire-asks .field p { color: var(--on-field-2); } .hire-asks .link { margin-top: auto; }
+.hire-answers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 64px; } .hire-answers div + div { margin-top: 32px; } .hire-answers dt { font-size: clamp(20px, 1.7vw, 25px); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; } .hire-answers dd { max-width: 38em; margin-top: 8px; color: var(--ink-2); }
+.text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } @media (hover: hover) { .text-link:hover { color: var(--link); text-decoration-thickness: 2px; } }
+@media (max-width: 1000px) { .hire-intro, .hire-answers { grid-template-columns: minmax(0, 1fr); } .hire-art { aspect-ratio: 4 / 3; } .hire-asks > :nth-child(n) { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .hire-intro .actions .button { flex: 1 0 100%; }
+  .hire-options :is(tbody, tr, th, td) { display: block; } .hire-options thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hire-options tbody tr { padding-block: 22px; } .hire-options tbody :is(th, td) { width: auto; padding: 0; } .hire-options tbody td { margin-top: 14px; } .hire-options td b { display: block; font-size: 15px; font-weight: 500; color: var(--ink); }
+}
 .about-elsewhere { display: flex; flex-wrap: wrap; gap: 14px 32px; } .about-tools .about-elsewhere { margin-top: 32px; }
 
 /* Contact */

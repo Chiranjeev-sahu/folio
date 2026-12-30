@@ -16,6 +16,7 @@ const cards = {
   'share-work.jpg': ['Systems with something to show.', 'GTM engineering projects', 'arch'],
   'share-services.jpg': ['GTM systems, built around your work.', 'Freelance GTM engineering services', 'pyramid'],
   'share-about.jpg': ['I like making the pieces work.', 'About Chiranjeev Kumar Sahu', 'tower'],
+  'share-hire.jpg': ['Hire a freelance GTM engineer.', 'Chiranjeev Kumar Sahu', 'arch'],
   'share-contact.jpg': ['What are you building?', 'Contact Chiranjeev Kumar Sahu', 'your-piece'],
   'share-ai-gtm-engine.jpg': ['AI GTM Engine', 'A case study by Chiranjeev Kumar Sahu', 'pyramid'],
   'share-ai-powered-outbound.jpg': ['AI-Powered Outbound System', 'A case study by Chiranjeev Kumar Sahu', 'stairs'],
