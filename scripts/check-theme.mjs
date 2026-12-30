@@ -28,7 +28,7 @@ async function visit(route) {
 async function assertTheme(expected) {
   await page.waitForFunction(value => document.documentElement.dataset.theme === value, expected);
   assert.equal(await toggle().getAttribute('aria-pressed'), String(expected === 'dark'));
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), expected === 'dark' ? '#0a0c10' : '#ffffff');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), expected === 'dark' ? '#121110' : '#ffffff');
 }
 async function capture(name) {
   // Exercise lazy assets through normal scrolling before capturing the whole page.

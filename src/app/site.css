@@ -1,16 +1,15 @@
 /* One ink.
-   The site is printed in a single ultramarine on white, or on the same hue taken almost to black.
-   There are no greys: every neutral below is that blue, thinned or deepened. Corners are square,
-   because a dither cell is. Raised surfaces and controls are the exception, and live in finish.css. */
+   Black type on white, flat fills and no gradients. One warm yellow marks the large fields; every other
+   colour belongs to the blocks. Corners, surfaces and controls live in finish.css. */
 
 @font-face { font-family: 'Mona Sans'; font-weight: 200 900; font-display: swap; src: url(/fonts/mona-sans.woff2) format('woff2'); }
 @font-face { font-family: 'Departure Mono'; font-weight: 400; font-display: swap; src: url(/fonts/departure-mono.woff2) format('woff2'); }
 
 :root {
   color-scheme: light;
-  --paper: #ffffff; --ink: #0d1118; --ink-2: #525966; --line: #dde2ea; --link: #1a66ff;
-  --field: #1a66ff; --on-field: #ffffff; --on-field-2: #d3e2ff; --field-line: #6d9cff;
-  --d0: #1a66ff; --d1: #3f7bff; --d2: #8db4ff; --d3: #f0f5ff;
+  --paper: #ffffff; --ink: #161513; --ink-2: #5c5954; --line: #e3e1dd; --link: #161513; --mark: #161513;
+  --field: #f9c22e; --on-field: #161513; --on-field-2: #4a3d17; --field-line: #cf9a12;
+  --d2: #b4b0a8;
   --gutter: max(clamp(20px, 3.4vw, 52px), calc((100vw - 1560px) / 2));
   --header: 72px;
   --sans: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -20,7 +19,7 @@
 }
 :root[data-theme=dark] {
   color-scheme: dark;
-  --paper: #0a0c10; --ink: #eef2f8; --ink-2: #a9b1bf; --line: #262b35; --link: #8fb5ff;
+  --paper: #121110; --ink: #f5f3ef; --ink-2: #b0aca4; --line: #302e2b; --link: #f5f3ef; --mark: #f5f3ef; --d2: #6d6962;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -38,7 +37,7 @@ img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip-link { position: fixed; z-index: 30; top: 12px; left: 12px; padding: 12px 18px; background: var(--field); color: #fff; transform: translateY(-200%); }
+.skip-link { position: fixed; z-index: 30; top: 12px; left: 12px; padding: 12px 18px; background: #161513; color: #fff; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 .wrap { padding-inline: var(--gutter); }
 .field { background: var(--field); color: var(--on-field); }
@@ -51,21 +50,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .arrow { flex: none; width: 16px; height: 16px; transition: transform .25s var(--out); }
 .link { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--link); }
 .link > span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--out); }
-.field .link { color: #fff; }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; position: relative; overflow: hidden; min-height: 52px; padding: 0; border: 0; border-radius: 0; background: var(--field); color: #fff; font-size: 16px; font-weight: 500; white-space: nowrap; transition: transform .16s var(--out); }
+.field .link { color: inherit; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; position: relative; overflow: hidden; min-height: 52px; padding: 0; border: 0; border-radius: 0; background: var(--key); color: var(--on-key); font-size: 16px; font-weight: 500; white-space: nowrap; transition: transform .16s var(--out); }
 .button-face { display: flex; flex: 1; align-items: center; justify-content: center; gap: 12px; padding: 0 22px; }
 .button-wash { display: none; }
 .button svg:not(.arrow) { width: 14px; height: 14px; }
 .button:active { transform: scale(.975); }
-.field .button { background: #fff; color: var(--field); }
-.field .button.quiet { background: none; color: #fff; box-shadow: inset 0 0 0 1px #ffffff8c; }
+.field .button { background: #161513; color: #fff; }
+.field .button.quiet { background: none; color: #161513; box-shadow: inset 0 0 0 1.5px #161513; }
 @media (hover: hover) and (pointer: fine) {
   a:hover > .arrow, a:hover .service-name .arrow { transform: translateX(4px); }
   .link:hover > span { background-size: 0 1px; background-position: 100% 100%; }
   /* The same dithered sweep as the service rows, with a finer edge and a quicker pace. */
   .button { --wash: var(--ink); --on-wash: var(--paper); }
-  .field .button { --wash: #0d1118; --on-wash: #fff; }
-  .field .button.quiet { --wash: #fff; --on-wash: var(--field); }
+  .field .button { --wash: #fff; --on-wash: #161513; }
+  .field .button.quiet { --wash: #161513; --on-wash: #fff; }
   .button-wash { position: absolute; inset: 0 -128px 0 0; display: block; overflow: hidden; color: var(--on-wash); mask: url(/assets/dither-edge.png) 100% 0 / 128px 16px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 128px) 100% no-repeat; image-rendering: pixelated; transform: translateX(-100%); }
   .button-wash > .button-face { height: 100%; padding-right: 150px; background: var(--wash); transform: translateX(100%); }
   .button-wash, .button-wash > .button-face { transition: transform .4s var(--sweep); }
@@ -78,10 +77,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-header { position: sticky; top: 0; z-index: 20; height: var(--header); background: var(--paper); color: var(--ink); transition: background-color .3s, color .3s; }
 .site-header > .wrap { display: flex; align-items: center; gap: 28px; height: 100%; }
 html:has([data-field-top]) .site-header { margin-bottom: calc(var(--header) * -1); }
-.site-header.over-field { background: transparent; color: #fff; }
+.site-header.over-field { background: transparent; color: var(--on-field); }
 html:not(.js) .site-header.over-field { position: absolute; inset: 0 0 auto; margin: 0; } /* nothing would turn it solid */
 .wordmark { display: block; width: 124px; color: var(--link); }
-.over-field .wordmark { color: #fff; }
+.over-field .wordmark { color: inherit; }
 .wordmark svg { display: block; width: 100%; height: auto; overflow: visible; }
 #main-nav { display: flex; align-items: center; gap: 32px; margin-left: auto; font-size: 16px; font-weight: 500; }
 #main-nav a { padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat; transition: background-size .3s var(--out); }
@@ -116,11 +115,11 @@ html:not(.js) .site-header.over-field { position: absolute; inset: 0 0 auto; mar
 .service-line { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: baseline; gap: 24px; padding-block: clamp(22px, 2.1vw, 34px); }
 .service-problem { font-size: clamp(21px, 2.1vw, 34px); font-weight: 500; line-height: 1.2; letter-spacing: -.028em; }
 .service-name { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 17px; color: var(--link); }
-/* On hover a blue copy of the row is uncovered by the dithered edge. The copy counter-moves, so its
+/* On hover a yellow copy of the row is uncovered by the dithered edge. The copy counter-moves, so its
    text stays put and every letter turns white exactly where the edge crosses it. */
 .service-wash { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .service-wash { position: absolute; inset: 0 -192px 0 0; display: block; overflow: hidden; color: #fff; mask: url(/assets/dither-edge.png) 100% 0 / 192px 24px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 192px) 100% no-repeat; image-rendering: pixelated; transform: translateX(-100%); }
+  .service-wash { position: absolute; inset: 0 -192px 0 0; display: block; overflow: hidden; color: var(--on-field); mask: url(/assets/dither-edge.png) 100% 0 / 192px 24px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 192px) 100% no-repeat; image-rendering: pixelated; transform: translateX(-100%); }
   .service-wash > span { display: block; height: 100%; padding-right: 192px; background: var(--field); transform: translateX(100%); }
   .service-wash, .service-wash > span { transition: transform .5s var(--sweep); }
   .service-wash .service-name { color: inherit; }
@@ -191,9 +190,9 @@ html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: 
   :root { --header: 64px; }
   .menu-toggle { display: block; }
   .header-controls { margin-left: auto; }
-  #main-nav { position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; margin: 0; padding: 96px var(--gutter) 40px; background: var(--field); color: #fff; font-size: 52px; line-height: 1.1; letter-spacing: -.045em; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+  #main-nav { position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; margin: 0; padding: 96px var(--gutter) 40px; background: var(--field); color: var(--on-field); font-size: 52px; line-height: 1.1; letter-spacing: -.045em; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
   .menu-open #main-nav { visibility: visible; opacity: 1; transition: opacity .2s; }
-  .site-header.menu-open { color: #fff; background: var(--field); } .menu-open .wordmark { color: #fff; }
+  .site-header.menu-open { color: var(--on-field); background: var(--field); } .menu-open .wordmark { color: inherit; }
   .menu-is-open { overflow: hidden; }
   .section-head { align-items: flex-start; flex-direction: column; }
   .service-line { grid-template-columns: minmax(0, 1fr); }

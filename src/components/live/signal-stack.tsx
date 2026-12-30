@@ -20,7 +20,7 @@ export function SignalStack() {
     <div className="signals-tabs" role="group" aria-label="What I decided">{answers.map(({ id: answer, name }, index) => <button type="button" key={answer} aria-pressed={index === active} onClick={() => { setActive(index); setFront(0); }}><strong>{count(answer)}</strong><span>{name}</span></button>)}</div>
     <div className="signals-stack" key={id} aria-live="polite">{show.map((name, index) => {
       const item = decisions.find(decision => decision.name === name)!, depth = (index - front + show.length) % show.length;
-      return <div className="signal-card" key={name} data-depth={depth} aria-hidden={depth > 0} style={{ '--depth': depth }}><h4>{item.name}</h4><p>{item.change}</p><p>{item.why}</p></div>;
+      return <div className="signal-card" key={name} data-depth={depth} aria-hidden={depth > 0} style={{ '--depth': depth }}><h3>{item.name}</h3><p>{item.change}</p><p>{item.why}</p></div>;
     })}</div>
     <button type="button" className="replay" onClick={() => setFront((front + 1) % show.length)}>Next company<ArrowRight weight="bold" aria-hidden="true" /></button>
   </div>;

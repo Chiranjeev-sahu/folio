@@ -25,6 +25,6 @@ export function ToolRow() {
   return <ul className="tool-row" aria-hidden="true">{tools.map(file => <li className="tool-tile" key={file}><img src={`/assets/tools/${file}`} width="26" height="26" alt="" loading="lazy" /></li>)}</ul>;
 }
 export function AboutStrip() {
-  return <section className="about-strip"><div className="about-art"><img src="/assets/board/detail.webp" width="1400" height="1400" alt="" loading="lazy" /></div>
+  return <section className="about-strip"><div className="about-art"><img src="/assets/blocks/close.webp" width="1400" height="1400" alt="" loading="lazy" /></div>
     <div className="about-copy rise"><h2 data-words=""><Words>A builder, from problem to handoff.</Words></h2><p>I’m Chiranjeev Kumar Sahu, a freelance go-to-market (GTM) engineer. I build research tools, outbound systems, and custom applications around the work your team needs to get done.</p><p>Mostly with Claude Code, Clay, n8n, HubSpot, Apollo and Python. The stack follows the problem.</p><ToolRow /><SiteLink href="/about/">A bit about me</SiteLink></div></section>;
 }

@@ -25,5 +25,5 @@ const robots = await fs.readFile('out/robots.txt', 'utf8');
 assert(robots.includes('Disallow: /explore/') && robots.includes(`Sitemap: ${siteOrigin}/sitemap.xml`));
 assert((await fs.readFile('out/explore/index.html', 'utf8')).includes('noindex'));
 assert((await fs.readFile('out/404.html', 'utf8')).includes('noindex'));
-for (const asset of ['theme-toggle.wav', 'ultramarine-engraving-960.webp', 'ultramarine-engraving-1440.webp', 'footer-engraving-dark.svg', 'board/outbound.webp', 'board/outbound-small.webp', 'board/empty.webp', 'board/detail.webp', 'board/your-stack.webp', 'board/loose.webp']) await fs.access(`out/assets/${asset}`);
+for (const asset of ['theme-toggle.wav', 'ultramarine-engraving-960.webp', 'ultramarine-engraving-1440.webp', 'footer-engraving-dark.svg', 'blocks/stairs.webp', 'blocks/stairs-small.webp', 'blocks/cube.webp', 'blocks/close.webp', 'blocks/your-piece.webp', 'blocks/loose-piece.webp']) await fs.access(`out/assets/${asset}`);
 console.log(`${routes.length} prerendered pages verified; ${references} local references resolve; metadata, sitemap, robots, archives, and 404 checks pass.`);

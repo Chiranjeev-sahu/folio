@@ -1,4 +1,4 @@
-import { PatchBoard } from './live/patch-board';
+import { Blocks } from './live/blocks';
 import { ButtonFace, SiteLink } from './primitives';
 import { Words } from './words';
 
@@ -11,6 +11,6 @@ export function Hero() {
       <div className="hero-foot"><p>I’m Chiranjeev, an independent GTM engineer. I build the research tools, outbound workflows, and custom applications that connect the dots for startup founders.</p>
         <div className="actions"><SiteLink href="#work" className="button">See the work</SiteLink><a className="button quiet" href="/contact/"><ButtonFace>Let’s talk</ButtonFace></a></div></div>
     </div>
-    <PatchBoard />
+    <Blocks />
   </section>;
 }
