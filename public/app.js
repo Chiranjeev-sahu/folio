@@ -213,3 +213,6 @@ if (sideNav) {
   addEventListener('pageshow', scheduleSpy);
   updateLocation();
 }
+
+// Phones and tablets get their own swipes and presses.
+if (matchMedia('(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)').matches) import('/touch.js');

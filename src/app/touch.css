@@ -1,0 +1,48 @@
+/* Phones and tablets, where nothing can hover. The layout is untouched: this is only how things answer a finger.
+   public/touch.js does the dragging, and marks what is pressed ([data-press]) or being dragged ([data-drag]). */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .js :is(.signals-stack, .segments, .winrate, .timeline-board, .service-row, .next-project) { touch-action: pan-y pinch-zoom; }
+  :is(.folders a, .service-row, .link, .panel a, #main-nav a) { -webkit-tap-highlight-color: transparent; }
+
+  /* Company cards */
+  .signals-stack { --pull: 0; user-select: none; -webkit-user-select: none; }
+  .signals-stack[data-drag] .signal-card { transition: none; } .signals-stack[data-drag=settling] .signal-card { transition: translate .42s cubic-bezier(.3, 1.4, .5, 1), rotate .42s cubic-bezier(.3, 1.4, .5, 1), transform .26s var(--out); }
+  .signals-stack[data-drag] .signal-card:not([data-depth='0']) { transform: translateY(calc((var(--depth) - var(--pull)) * -14px)) scale(calc(1 - (var(--depth) - var(--pull)) * .045)); }
+  .signals-stack[data-drag] .signal-card[data-depth='1'] { background: #fff; } .signals-stack[data-drag] .signal-card[data-depth='1'] > * { visibility: visible; }
+  .panel:has(> :is(.signals, .winrate)), .timeline-board { overflow: clip; }
+
+  /* Switches */
+  .segments-thumb { transition: transform .42s var(--out), translate .42s var(--out); } .segments[data-drag] .segments-thumb { transition: none; }
+  .segments[data-drag] button { color: var(--ink-2); transition-duration: .12s; } .segments[data-drag] [data-under] { color: var(--on-key); }
+
+  /* The dotted sweep, which a mouse gets by hovering. --at is how far across it has come. */
+  .service-wash { position: absolute; inset: 0 -192px 0 0; display: block; overflow: hidden; color: var(--on-field); mask: url(/assets/dither-edge.png) 100% 0 / 192px 24px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 192px) 100% no-repeat; image-rendering: pixelated; }
+  .service-wash > span { display: block; height: 100%; padding-right: 192px; background: var(--field); } .service-wash .service-name { color: inherit; }
+  .service-wash { transform: translateX(calc((var(--at, 0) - 1) * 100%)); } .service-wash > span { transform: translateX(calc((1 - var(--at, 0)) * 100%)); }
+  .service-wash, .service-wash > span { transition: transform .38s var(--sweep); } .service-row[data-drag] :is(.service-wash, .service-wash > span) { transition: transform .09s linear; }
+  .service-row[data-press]:not([data-drag]) { --at: 1; }
+  .service-row .arrow { transition: transform .3s var(--out); } .service-row:is([data-press], [data-drag]) .arrow { transform: translateX(4px); }
+  .service-row.peek .service-wash { animation: peek .95s var(--wait, 0s) both; } .service-row.peek .service-wash > span { animation: peek-back .95s var(--wait, 0s) both; }
+  .button { --wash: var(--ink); --on-wash: var(--paper); } .field .button:not(.quiet), .field .button.quiet { --wash: linear-gradient(#fbd46d, #f9c22e 54%); --on-wash: #161513; }
+  .button-wash { position: absolute; inset: 0 -128px 0 0; display: block; overflow: hidden; color: var(--on-wash); mask: url(/assets/dither-edge.png) 100% 0 / 128px 16px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 128px) 100% no-repeat; image-rendering: pixelated; transform: translateX(-100%); }
+  .button-wash > .button-face { height: 100%; padding-right: 150px; background: var(--wash); transform: translateX(100%); }
+  .button-wash, .button-wash > .button-face { transition: transform .34s var(--sweep); } [data-press] :is(.button-wash, .button-wash > .button-face) { transform: none; }
+
+  /* Pressed */
+  .folders a { transition: translate .4s cubic-bezier(.3, 1.6, .5, 1); } .folders a[data-press] { translate: 0 -14px; transition-duration: .16s; }
+  :is(.folders a, .link, .link-rows a, .job-rows a, .library-grid a, .service-proof) .arrow { transition: transform .3s var(--out); } :is(.folders a, .link, .link-rows a, .job-rows a, .library-grid a, .service-proof)[data-press] .arrow { transform: translateX(6px); }
+
+  /* Next project */
+  .next-project { transition: translate .42s cubic-bezier(.3, 1.4, .5, 1), opacity .7s var(--out), transform .8s var(--out); } .next-project[data-drag] { transition: none; }
+  .next-project .key .arrow { translate: calc(var(--pull, 0) * 9px); }
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  /* The menu drops like a curtain, its links following one after another. */
+  .js #main-nav { opacity: 1; translate: 0 calc(-100% + var(--lift-by, 0px)); touch-action: none; transition: translate .3s cubic-bezier(.5, 0, .75, .3), visibility 0s .3s; }
+  .js .menu-open #main-nav { translate: 0 var(--lift-by, 0px); transition: translate .46s var(--out); } .js .menu-open #main-nav[data-drag] { transition: none; }
+  .js #main-nav a { opacity: 0; transform: translateY(-26px); transition: opacity .2s, transform .2s, background-size .3s var(--out); }
+  .js .menu-open #main-nav a { opacity: 1; transform: none; transition: opacity .4s calc(80ms + var(--n) * 45ms), transform .55s calc(80ms + var(--n) * 45ms) var(--out), background-size .3s var(--out); }
+  #main-nav a { --n: 0; } #main-nav a:nth-last-child(2) { --n: 1; } #main-nav a:nth-last-child(3) { --n: 2; } #main-nav a:nth-last-child(4) { --n: 3; }
+}
+@keyframes peek { from, to { transform: translateX(-100%); } 45% { transform: translateX(-66%); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } }
+@keyframes peek-back { from, to { transform: translateX(100%); } 45% { transform: translateX(66%); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } }
