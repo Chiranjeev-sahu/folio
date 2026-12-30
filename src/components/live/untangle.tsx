@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { AddressBook } from '@phosphor-icons/react/dist/ssr/AddressBook';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { Browsers } from '@phosphor-icons/react/dist/ssr/Browsers';
@@ -63,7 +64,9 @@ export function Untangle() {
     let timer: ReturnType<typeof setTimeout>;
     const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { observer.disconnect(); timer = setTimeout(() => go(1), 900); } }, { threshold: .5 });
     observer.observe(stage.current!);
-    return () => { observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame.current); };
+    const finish = () => { observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame.current); draw(1); flushSync(() => setState('tidy')); };
+    addEventListener('beforeprint', finish);
+    return () => { removeEventListener('beforeprint', finish); observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame.current); };
   }, [draw, go]);
   const sorted = state === 'tidy' || state === 'done' || state === 'sorting';
   return <figure className="circuit untangle" data-state={state} data-phase={state === 'done' ? 'done' : 'play'}>

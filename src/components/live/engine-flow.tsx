@@ -34,7 +34,7 @@ const move = (x: number, y: number) => `translate(${x}cqw, ${y}cqw)`;
 export function EngineFlow() {
   const { ref, phase, replay } = usePlay<HTMLDivElement>(.55), items = useRef<HTMLDivElement>(null), [count, setCount] = useState(listed);
   useEffect(() => {
-    if (phase === 'wait') setCount(0);
+    if (phase !== 'play') setCount(phase === 'done' ? listed : 0);
     if (phase !== 'play') return;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const fades: Animation[] = [];

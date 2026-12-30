@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 /* `done` is the finished picture: what the server renders, and all that reduced motion ever shows.
    Otherwise a visual waits until it is properly in view, then plays once. */
@@ -14,7 +15,10 @@ export function usePlay<T extends HTMLElement>(amount = .45) {
     setPhase('wait');
     const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setPhase('play'); observer.disconnect(); } }, { threshold: amount });
     observer.observe(ref.current!);
-    return () => observer.disconnect();
+    // Paper gets the finished picture, even of a part nobody has scrolled to yet.
+    const finish = () => flushSync(() => setPhase('done'));
+    addEventListener('beforeprint', finish);
+    return () => { observer.disconnect(); removeEventListener('beforeprint', finish); };
   }, [amount]);
   const replay = useCallback(() => {
     if (still()) return;
