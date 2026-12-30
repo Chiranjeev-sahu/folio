@@ -1,8 +1,8 @@
 import type { Project } from '@/data/types';
-import { evidence, instruments, slackCard } from '@/data/scenes';
+import { patchFor } from '@/data/patches';
+import { evidence, slackCard } from '@/data/scenes';
 import { serviceOfferings } from '@/data/services';
 import { tools } from '@/data/tools';
-import { Dither } from '@/dither/dither';
 import { Play } from '@phosphor-icons/react/dist/ssr/Play';
 import { Circuit } from './live/circuit';
 import { Arrow, ButtonFace, Proof, SideNav, SiteLink } from './primitives';
@@ -23,7 +23,7 @@ function Walkthrough({ project }: { project: Project }) {
   const recording = project.video.match(/^https:\/\/www\.loom\.com\/share\/([a-f0-9]{32})$/);
   if (!recording) return null;
   return <section className="case-walkthrough" id="walkthrough"><Heading>Watch the walkthrough</Heading>
-    <Panel as="div" className="media"><div className="case-player paper-art"><Dither scene={instruments[project.theme].scene} cell={2} /><a className="case-player-cover" href={project.video} data-loom-id={recording[1]} data-video-title={`${project.title} walkthrough`} aria-label={`Play video: ${project.title} walkthrough`}><span className="button"><ButtonFace><Play weight="fill" aria-hidden="true" />Play video</ButtonFace></span></a></div>
+    <Panel as="div" className="media"><div className="case-player"><img className="case-player-art" src={`/assets/board/${patchFor(project.theme)}.webp`} width="2200" height="1206" alt="" loading="lazy" /><a className="case-player-cover" href={project.video} data-loom-id={recording[1]} data-video-title={`${project.title} walkthrough`} aria-label={`Play video: ${project.title} walkthrough`}><span className="button"><ButtonFace><Play weight="fill" aria-hidden="true" />Play video</ButtonFace></span></a></div>
       <p className="media-foot"><SiteLink href={project.video}>{`Open ${project.title} video on Loom`}</SiteLink></p></Panel></section>;
 }
 export function CaseStudy({ project, next }: { project: Project; next: Project }) {

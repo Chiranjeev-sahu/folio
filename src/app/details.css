@@ -1,14 +1,14 @@
 /* The small things: selected text, focus, taps, scrollbars, high-contrast mode and paper. */
 
 /* Selected text is blue on paper and white on blue. White cards that sit on blue go back to blue. */
-::selection { background: #1515c9; color: #fff; }
-:is(.field, .button, .over-field, [data-look=core], .lab label:has(:checked)) ::selection { background: #fff; color: #1515c9; }
-:is(.signal-card, .field .button) ::selection { background: #1515c9; color: #fff; }
+::selection { background: #1a66ff; color: #fff; }
+:is(.field, .button, .over-field, [data-look=core], .lab label:has(:checked)) ::selection { background: #fff; color: #1a66ff; }
+:is(.signal-card, .field .button) ::selection { background: #1a66ff; color: #fff; }
 /* Quick repeated taps on a control should press it, not select its label. */
 :is(button, .button, .chip, .lab label, .side-nav a) { user-select: none; -webkit-user-select: none; }
 
-html { caret-color: var(--link); accent-color: #1515c9; scrollbar-color: #8f98fc var(--paper); -webkit-tap-highlight-color: rgb(80 90 240 / .18); }
-html[data-theme=dark] { scrollbar-color: #40438c var(--paper); }
+html { caret-color: var(--link); accent-color: #1a66ff; scrollbar-color: #8db4ff var(--paper); -webkit-tap-highlight-color: rgb(80 136 240 / .18); }
+html[data-theme=dark] { scrollbar-color: #405b8c var(--paper); }
 :is(button, .button, .chip, .next-project, .lab label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 body { overflow-wrap: break-word; } :is(.figures, .segments, .drop-checks, .timeline-answers) { overflow-wrap: normal; } .figures dd { white-space: nowrap; }
 :disabled { opacity: .5; cursor: not-allowed; }
@@ -28,15 +28,15 @@ body { overflow-wrap: break-word; } :is(.figures, .segments, .drop-checks, .time
 }
 
 @media print {
-  :root, :root[data-theme=dark] { --paper: #fff; --raise: #fff; --tint: #fff; --hover: #f3f3fb; --ink: #000; --ink-2: #333; --link: #1515c9; --line: #ccc; --edge: #bbb; --on-field-2: #333; --field-line: #bbb; --hollow: #a9affa; }
-  :is(.site-header, .dither, .engraving, .skip-link, .side-nav, .filter-bar, .crumbs, .key, .next-wrap, .lab-live, .footer-actions, .footer-name, .contact-art, .band, .about-art, .packet, .lost-art, .case-walkthrough .case-player, .process-art, .replay) { display: none !important; }
+  :root, :root[data-theme=dark] { --paper: #fff; --raise: #fff; --tint: #fff; --hover: #f3f6fb; --ink: #000; --ink-2: #333; --link: #1a66ff; --line: #ccc; --edge: #bbb; --on-field-2: #333; --field-line: #bbb; --hollow: #a9c5fa; }
+  :is(.site-header, .skip-link, .side-nav, .filter-bar, .patch-picks, .crumbs, .key, .next-wrap, .lab-live, .footer-actions, .footer-name, .contact-art, .band, .about-art, .packet, .lost-art, .case-walkthrough .case-player, .process-art, .replay) { display: none !important; }
   :is(.word, .rise, .reveal, .circuit-stage, .part, .untangle-out, .wire, .enter-wait *) { opacity: 1 !important; transform: none !important; animation: none !important; }
   .with-nav, .contact-page, .about-strip { display: block; }
   .field, .panel, .panel.field, .process li { background: none; box-shadow: 0 0 0 1px var(--edge); color: #000; } .site-footer, .case-hero, .lost, .hero { box-shadow: none; }
   :is(.panel, .panel.field) { --pad: 20px; border-radius: 8px; } .panel::after { display: none; }
   .field :is(.link, .button, .chip, a), .process li p { background: none; box-shadow: none; color: #000; } .field .chip, .field .button { box-shadow: inset 0 0 0 1px #bbb; } .field .button::after { display: none; }
   :is(.panel, .approach-step, .job-rows li, figure) { break-inside: avoid; } .lab.panel { break-inside: auto; } h2, h3 { break-after: avoid; }
-  .lab .chip[aria-pressed=true] { background: none; box-shadow: inset 0 0 0 2px #1515c9; color: #1515c9; } .site-header::before { display: none; }
+  .lab .chip[aria-pressed=true] { background: none; box-shadow: inset 0 0 0 2px #1a66ff; color: #1a66ff; } .site-header::before { display: none; }
   .case-hero, .hero, .lost { min-height: 0; } :is(.case-hero, .lost, .hero) > .wrap { padding-top: 0; }
   /* The boards are the evidence, so they keep their colour. */
   :is(.board, .timeline-answers label, .signal-list label, .gate-list label, .scorer-form label, .part, .fig-key, .button, .winrate, .segments, .lead-tick) { print-color-adjust: exact; }

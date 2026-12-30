@@ -47,5 +47,5 @@
     color.name = 'theme-color';
     document.head.append(color);
   }
-  color.content = theme === 'dark' ? '#07071c' : '#ffffff';
+  color.content = theme === 'dark' ? '#0a0c10' : '#ffffff';
 })();

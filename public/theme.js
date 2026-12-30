@@ -5,7 +5,7 @@ try { preference = localStorage.getItem('portfolio-theme'); } catch {}
 
 function applyTheme(theme) {
   root.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#07071c' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a0c10' : '#ffffff';
   toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
   if (toggle) {
     toggle.title = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;

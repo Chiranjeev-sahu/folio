@@ -111,9 +111,9 @@ if(projectGrid){
   document.querySelector('[data-filter-reset]').addEventListener('click',()=>{change('all','');kinds[0].focus();});
   if(kind!=='all'||tool)show();
 }
-// The address is copied, the icon turns into a tick, and on the contact page the bell rings.
+// The address is copied, the icon turns into a tick, and on the contact page the picture nudges towards its socket.
 document.querySelectorAll('[data-copy-email]').forEach(button=>{
-  const contact=button.closest('.contact-main,.footer-contact'),status=contact.querySelector('[data-copy-status],[data-copy-live]'),bell=document.querySelector('[data-bell]');
+  const contact=button.closest('.contact-main,.footer-contact'),status=contact.querySelector('[data-copy-status],[data-copy-live]'),plug=document.querySelector('[data-plug]');
   let timer;
   const label=text=>button.querySelectorAll('[data-copy-label]').forEach(node=>{node.textContent=text;});
   button.addEventListener('click',async()=>{
@@ -121,7 +121,7 @@ document.querySelectorAll('[data-copy-email]').forEach(button=>{
     try{
       await navigator.clipboard.writeText(button.dataset.copyEmail);
       status.textContent='Email copied';label('Copied');button.setAttribute('data-copied','');
-      if(contact.matches('.contact-main')&&bell){bell.classList.remove('ringing');void bell.offsetWidth;bell.classList.add('ringing');}
+      if(contact.matches('.contact-main')&&plug){plug.classList.remove('plugging');void plug.offsetWidth;plug.classList.add('plugging');}
       timer=setTimeout(()=>{label('Copy email');button.removeAttribute('data-copied');},2200);
     }catch{
       status.textContent='Copy unavailable. Use the email link to open your mail app.';status.classList.remove('sr-only');

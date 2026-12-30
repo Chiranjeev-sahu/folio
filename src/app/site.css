@@ -8,9 +8,9 @@
 
 :root {
   color-scheme: light;
-  --paper: #ffffff; --ink: #0c0c2e; --ink-2: #4b4c72; --line: #d9daf0; --link: #1515c9;
-  --field: #1515c9; --on-field: #ffffff; --on-field-2: #d3d6ff; --field-line: #5a60ec;
-  --d0: #1515c9; --d1: #3138e8; --d2: #8f98fc; --d3: #f0f1ff;
+  --paper: #ffffff; --ink: #0d1118; --ink-2: #525966; --line: #dde2ea; --link: #1a66ff;
+  --field: #1a66ff; --on-field: #ffffff; --on-field-2: #d3e2ff; --field-line: #6d9cff;
+  --d0: #1a66ff; --d1: #3f7bff; --d2: #8db4ff; --d3: #f0f5ff;
   --gutter: max(clamp(20px, 3.4vw, 52px), calc((100vw - 1560px) / 2));
   --header: 72px;
   --sans: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -20,7 +20,7 @@
 }
 :root[data-theme=dark] {
   color-scheme: dark;
-  --paper: #07071c; --ink: #eeefff; --ink-2: #a9acd8; --line: #24254f; --link: #a3a9ff;
+  --paper: #0a0c10; --ink: #eef2f8; --ink-2: #a9b1bf; --line: #262b35; --link: #8fb5ff;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -46,13 +46,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .meta { font-size: 15px; color: var(--ink-2); }
 
 /* Dither */
-.dither { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--d0); }
-.dither canvas { position: absolute; top: 0; left: 0; display: block; image-rendering: pixelated; }
-.engraving, .engraving picture { position: absolute; inset: 0; }
-.engraving img { width: 100%; height: 100%; object-fit: cover; }
-.engraving .dither { position: absolute; inset: 0; background: none; opacity: 0; }
-.engraving[data-live] .dither { opacity: 1; }
-.js .engraving:not([data-flat]) img { opacity: 0; }
 
 /* Links and buttons */
 .arrow { flex: none; width: 16px; height: 16px; transition: transform .25s var(--out); }
@@ -71,7 +64,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .link:hover > span { background-size: 0 1px; background-position: 100% 100%; }
   /* The same dithered sweep as the service rows, with a finer edge and a quicker pace. */
   .button { --wash: var(--ink); --on-wash: var(--paper); }
-  .field .button { --wash: #0c0c2e; --on-wash: #fff; }
+  .field .button { --wash: #0d1118; --on-wash: #fff; }
   .field .button.quiet { --wash: #fff; --on-wash: var(--field); }
   .button-wash { position: absolute; inset: 0 -128px 0 0; display: block; overflow: hidden; color: var(--on-wash); mask: url(/assets/dither-edge.png) 100% 0 / 128px 16px repeat-y, linear-gradient(#000, #000) 0 0 / calc(100% - 128px) 100% no-repeat; image-rendering: pixelated; transform: translateX(-100%); }
   .button-wash > .button-face { height: 100%; padding-right: 150px; background: var(--wash); transform: translateX(100%); }
@@ -101,12 +94,11 @@ html:not(.js) .site-header.over-field { position: absolute; inset: 0 0 auto; mar
 .menu-toggle { display: none; padding: 0 12px; font-weight: 500; }
 
 /* Hero */
-.hero { position: relative; display: flex; min-height: 100svh; overflow: clip; }
-.hero-copy { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; padding-top: calc(var(--header) + 40px); padding-bottom: clamp(28px, 3.4vw, 52px); pointer-events: none; }
-.hero-copy a { pointer-events: auto; }
-.hero h1 { font-size: clamp(46px, min(7.4vw, 13.4svh), 124px); line-height: .96; }
+.hero { position: relative; overflow: clip; }
+.hero-copy { padding-top: clamp(20px, 3vw, 46px); }
+.hero h1 { font-size: clamp(42px, min(5vw, 10.4svh), 96px); line-height: .96; }
 .hero-line { display: block; overflow: hidden; padding: .06em 0 .13em; margin-bottom: -.19em; }
-.hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; margin-top: clamp(28px, 3.4vw, 52px); }
+.hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; margin-top: clamp(20px, 2vw, 32px); }
 .hero-foot p { max-width: 31em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
 .actions { display: flex; gap: 10px; }
 
@@ -160,7 +152,7 @@ main:has(> .about-strip:last-child) + .site-footer { margin-top: var(--space); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding-block: 22px; border-top: 1px solid var(--field-line); font-size: 15px; }
 .footer-bottom nav { display: flex; gap: 28px; }
 @media (hover: hover) { .footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; } }
-.footer-name { height: 21.5vw; margin: 12px var(--gutter) 0; }
+.footer-name::before { content: attr(data-name); } .footer-name { height: .78em; margin: 12px var(--gutter) 0; overflow: hidden; font-size: 18.8vw; font-weight: 600; line-height: .82; letter-spacing: -.055em; white-space: nowrap; color: var(--field-line); opacity: .55; }
 
 /* Signature, written once per visit */
 .signature-stroke { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -208,7 +200,6 @@ html[data-theme-transition]::view-transition-new(root) { z-index: 2; clip-path: 
   .service-line { gap: 8px; }
   .figures { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px; } .figures dd { font-size: 33px; } .figures dt { font-size: 14px; }
   .footer-bottom { font-size: 14px; flex-flow: column; align-items: flex-start; gap: 14px; } .footer-bottom nav { flex-wrap: wrap; gap: 10px 22px; }
-  .footer-name { height: 23vw; }
   .site-footer .email { font-size: clamp(15px, 4.6vw, 20px); }
   .actions, .actions .button:first-child { flex: 1; } .hero-foot, .actions { align-self: stretch; }
 }

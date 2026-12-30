@@ -1,14 +1,4 @@
-import type { SceneName } from '@/dither/shaders';
 import type { ProjectTheme } from './types';
-
-/* Each project has one instrument, chosen for what the system does. */
-export const instruments: Record<ProjectTheme, { scene: SceneName; caption: string }> = {
-  engine: { scene: 'gates', caption: 'Four checks before a lead makes the list.' },
-  outbound: { scene: 'envelope', caption: 'Nothing is drafted without a verified address.' },
-  'reverse-icp': { scene: 'hourglass', caption: 'Turn the pipeline over and start from the outcome.' },
-  'buying-signals': { scene: 'dish', caption: 'Listening for the change that matters.' },
-  inbound: { scene: 'bell', caption: 'Someone rings. Someone who knows why answers.' },
-};
 
 export interface Evidence { src: string; small?: string; width: number; height: number; alt: string; caption: string; href?: string }
 /* Screenshots of the working builds, not mock-ups. */

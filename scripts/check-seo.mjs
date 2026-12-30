@@ -31,6 +31,6 @@ const urls=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match=>match[1])
 assert.equal(urls.length,publicRoutes.length);
 for(const route of publicRoutes)assert(urls.some(url=>url.includes(`<loc>${siteOrigin}${route}</loc>`)&&url.includes(`<lastmod>${searchPages[route].modified}</lastmod>`)));
 const home=await fs.readFile('out/index.html','utf8');
-assert(home.includes('Your GTM has')&&home.includes('bp-original-art'));
+assert(home.includes('Your GTM has')&&home.includes('/assets/board/outbound.webp'));
 assert(!home.includes('hero-switcher'));
 console.log(`All ${publicRoutes.length} pages: unique search titles, canonicals, indexability, truthful schema/date fields, service-to-project connections, and stable sitemap dates pass.`);
