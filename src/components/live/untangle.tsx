@@ -38,10 +38,9 @@ const last = `M${core.x + core.w / 2 - 1} ${core.y}H${78}`;
 
 /* A tangle of the places work hides in, sorted into one system. */
 export function Untangle() {
-  const stage = useRef<HTMLDivElement>(null), at = useRef(1), frame = useRef(0);
-  const [state, setState] = useState<'done' | 'messy' | 'sorting' | 'tangling' | 'tidy'>('done');
+  const stage = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<'done' | 'messy' | 'sorting' | 'tidy'>('done');
   const draw = useCallback((whole: number) => {
-    at.current = whole;
     const items = stage.current!.querySelectorAll<HTMLElement>('[data-place]'), wires = stage.current!.querySelectorAll('[data-line]');
     parts.forEach(({ messy }, index) => {
       const t = settle(Math.min(1, Math.max(0, whole * 1.4 - index * .1))), item = items[index].style;
@@ -49,26 +48,22 @@ export function Untangle() {
       wires[index].setAttribute('d', spline(lines[index].straight.map(([x, y], step): Point => [mix(lines[index].knotted[step][0], x, t), mix(lines[index].knotted[step][1], y, t)])));
     });
   }, []);
-  const go = useCallback((to: number) => {
-    cancelAnimationFrame(frame.current);
-    const end = () => setState(to ? 'tidy' : 'messy');
-    if (still()) { draw(to); end(); return; }
-    setState(to ? 'sorting' : 'tangling');
-    const from = at.current, began = performance.now(), time = 1300 * Math.abs(to - from);
-    const step = (now: number) => { const t = Math.min(1, Math.max(0, now - began) / time); draw(mix(from, to, t)); if (t < 1) frame.current = requestAnimationFrame(step); else end(); };
-    frame.current = requestAnimationFrame(step);
-  }, [draw]);
   useEffect(() => {
     if (still()) return;
     draw(0); setState('messy');
-    let timer: ReturnType<typeof setTimeout>;
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { observer.disconnect(); timer = setTimeout(() => go(1), 900); } }, { threshold: .5 });
+    let timer: ReturnType<typeof setTimeout>, frame = 0;
+    const sort = () => {
+      setState('sorting');
+      const began = performance.now();
+      const step = (now: number) => { const t = Math.min(1, Math.max(0, now - began) / 1300); draw(t); if (t < 1) frame = requestAnimationFrame(step); else setState('tidy'); };
+      frame = requestAnimationFrame(step);
+    };
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { observer.disconnect(); timer = setTimeout(sort, 900); } }, { threshold: .5 });
     observer.observe(stage.current!);
-    const finish = () => { observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame.current); draw(1); flushSync(() => setState('tidy')); };
+    const finish = () => { observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame); draw(1); flushSync(() => setState('tidy')); };
     addEventListener('beforeprint', finish);
-    return () => { removeEventListener('beforeprint', finish); observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame.current); };
-  }, [draw, go]);
-  const sorted = state === 'tidy' || state === 'done' || state === 'sorting';
+    return () => { removeEventListener('beforeprint', finish); observer.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame); };
+  }, [draw]);
   return <figure className="circuit untangle" data-state={state} data-phase={state === 'done' ? 'done' : 'play'}>
     <p className="sr-only">Browser tabs, a spreadsheet, an inbox, a CRM and manual steps, untangled into one system with a clear next step.</p>
     <div className="circuit-stage" ref={stage} aria-hidden="true" data-running="" style={{ '--cycle': '4.4s', aspectRatio: `100 / ${HIGH}` }}>
@@ -80,6 +75,5 @@ export function Untangle() {
       <div className="part untangle-core" data-look="core" style={{ '--x': core.x, '--y': core.y / HIGH * 100, '--w': core.w, '--s': 1 }}><span className="part-icon"><SquaresFour weight="fill" /></span><span><b>One system</b><span>built around the work</span></span></div>
       <div className="part untangle-out" style={{ '--x': 88, '--y': core.y / HIGH * 100, '--w': 21, '--s': 2 }}><span className="part-icon"><ArrowRight weight="bold" /></span><span><b>A clear next step</b></span></div>
     </div>
-    <button type="button" className="chip" onClick={() => go(sorted ? 0 : 1)}>{sorted ? 'Tangle it up again' : 'Untangle it'}</button>
   </figure>;
 }

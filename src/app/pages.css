@@ -217,9 +217,8 @@ html[data-filtering]::view-transition-old(*), html[data-filtering]::view-transit
 
 /* Before the page has woken up, a diagram waits unseen. It shows itself anyway if that never happens. */
 @media (prefers-reduced-motion: no-preference) { .js .circuit[data-phase=done] .circuit-stage { animation: fade-in .3s 2.5s both; } .js .circuit[data-phase=done] :is(.part, .wire) { animation: none; } }
-.untangle > .chip { position: absolute; right: 16px; bottom: 16px; min-height: 40px; } .untangle .circuit-stage { margin-bottom: 14px; }
 .untangle .part { animation: none; } .untangle .circuit-stage g > .wire { animation: none; stroke-dasharray: none; } .untangle :is(.untangle-core, .untangle-out) { transition: opacity .4s, scale .5s cubic-bezier(.3, 1.5, .5, 1), box-shadow .4s, background-color .4s; }
-.untangle:is([data-state=messy], [data-state=sorting], [data-state=tangling]) .untangle-out, .untangle:is([data-state=messy], [data-state=tangling]) .untangle-core { opacity: 0; scale: .8; } .untangle[data-state=messy] :is(.untangle-core, .untangle-out) { transition: none; } .untangle[data-state=sorting] .untangle-core { transition-delay: .3s; }
+.untangle:is([data-state=messy], [data-state=sorting]) .untangle-out, .untangle[data-state=messy] .untangle-core { opacity: 0; scale: .8; } .untangle[data-state=messy] :is(.untangle-core, .untangle-out) { transition: none; } .untangle[data-state=sorting] .untangle-core { transition-delay: .3s; }
 .untangle[data-phase]:not([data-state=tidy]) .packet { animation: none; opacity: 0; } .untangle[data-phase]:not([data-state=tidy]) .part::after { animation: none; }
 
 

@@ -34,14 +34,9 @@
 .tab { position: relative; flex: 1 0 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 132px; margin-right: -14px; padding: 13px 14px 0 16px; border-radius: 13px 13px 0 0; background: var(--paint); box-shadow: inset 0 1.5px .5px rgb(255 255 255 / .6), 0 0 0 1px rgb(45 28 8 / .1), 5px -3px 16px -4px rgb(45 28 8 / .5); font-size: 14px; line-height: 1.3; white-space: nowrap; }
 .tab b { overflow: hidden; font-weight: 500; text-overflow: clip; } .tab i { position: relative; flex: none; width: 11px; height: 11px; margin-top: 4px; }
 .tab i::before, .tab i::after { content: ''; position: absolute; top: 5px; left: -1px; width: 13px; height: 1.5px; background: currentColor; rotate: 45deg; } .tab i::after { rotate: -45deg; }
-.tabs-again { display: block; min-height: 44px; margin: 22px auto 0; padding: 0 18px; border: 0; border-radius: var(--r); background: var(--tile); box-shadow: var(--tile-lit); color: var(--ink); font-size: 15px; font-weight: 500; transition: transform .16s var(--out); } .tabs-again:active { transform: scale(.97); }
 
-html:not(.js) .tabs-again { display: none; }
-@media (prefers-reduced-motion: reduce) { .tabs-again { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .tabs-hero:has([data-again]) { --at: 0ms; }
   .tabs-foot { animation: rise .7s calc(var(--at) + 500ms) var(--out) both; }
-  .tabs-hero:has([data-again]) .tabs-foot { animation: none; }
   .tabs-mess { animation: mess-show 2.6s var(--at) linear both; }
   .tab { animation: tab-open .32s calc(var(--at) + var(--n) * 45ms + var(--r) * 40ms) var(--out) backwards, tab-shut .26s calc(var(--at) + 1150ms + var(--n) * 52ms + var(--r) * 60ms) cubic-bezier(.5, 0, .8, .4) forwards; }
   .folders li { animation: folder-up .62s calc(var(--at) + 1500ms + var(--i) * 85ms) var(--out) both; }

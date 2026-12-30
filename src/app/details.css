@@ -39,5 +39,5 @@ body { overflow-wrap: break-word; } :is(.figures, .segments, .drop-checks, .time
   .case-hero, .hero, .lost { min-height: 0; } :is(.case-hero, .lost, .hero) > .wrap { padding-top: 0; }
   /* The boards are the evidence, so they keep their colour. */
   :is(.board, .timeline-answers label, .signal-list label, .gate-list label, .scorer-form label, .part, .fig-key, .button, .winrate, .segments, .lead-tick) { print-color-adjust: exact; }
-  .board, .circuit { background: none; box-shadow: 0 0 0 1px var(--edge); } .untangle > .chip { display: none; }
+  .board, .circuit { background: none; box-shadow: 0 0 0 1px var(--edge); }
 }
