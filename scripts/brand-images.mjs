@@ -9,7 +9,7 @@ import fs from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 
-const assets = 'public/assets/', ink = '#161513', field = '#0d4a35', onField = '#ffffff';
+const assets = 'public/assets/', ink = '#161513', yellow = '#f9c22e';
 /* File: title, line under it, picture. */
 const cards = {
   'social-card.png': ['Your GTM has enough tabs. It needs a system.', 'Chiranjeev Kumar Sahu, freelance GTM engineer', 'stairs'],
@@ -28,9 +28,9 @@ const data = async (file, type) => `data:${type};base64,${(await fs.readFile(fil
 const font = await data('public/fonts/mona-sans.woff2', 'font/woff2');
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 
-/* The mark: the signature's own C, in white on the site's green. */
+/* The mark: the signature's own C, in ink on the site's yellow. */
 const letter = artwork.match(/ d="(M[^Z]*Z)/)[1];
-const mark = radius => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${field}"/><path transform="translate(-1.2 -21.4) scale(.363)" fill="${onField}" stroke="${onField}" stroke-width="7" stroke-linejoin="round" d="${letter}"/></svg>`;
+const mark = radius => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${yellow}"/><path transform="translate(-1.2 -21.4) scale(.363)" fill="${ink}" stroke="${ink}" stroke-width="7" stroke-linejoin="round" d="${letter}"/></svg>`;
 async function icons() {
   const png = (size, radius) => sharp(Buffer.from(mark(radius)), { density: 72 * size / 64 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
   await fs.writeFile(`${assets}favicon.svg`, mark(15));

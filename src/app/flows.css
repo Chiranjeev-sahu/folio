@@ -88,7 +88,7 @@
 }
 @keyframes ff-in { from { opacity: 0; filter: blur(5px); transform: translateY(9px) scale(.97); } }
 @keyframes ff-run { 0% { stroke-dashoffset: 15px; opacity: 0; } 3% { opacity: var(--glow, 1); } 31% { opacity: var(--glow, 1); } 34%, 100% { stroke-dashoffset: -101px; opacity: 0; } }
-@keyframes ff-row { 0%, 14%, 100% { background: transparent; } 4%, 8% { background: var(--row, #fdeab4); } }
+@keyframes ff-row { 0%, 14%, 100% { background: transparent; } 4%, 8% { background: #fdeab4; } }
 @keyframes ff-pop { 0%, 11%, 100% { scale: 1; } 4% { scale: 1.24; } }
 @keyframes ff-write { 0% { transform: scaleX(0); } 9%, 100% { transform: none; } }
 @keyframes ff-line { 0%, 16%, 100% { transform: none; } 5% { transform: translateX(3px); } }
