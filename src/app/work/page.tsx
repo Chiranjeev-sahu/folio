@@ -3,7 +3,7 @@ import { tools } from '@/data/tools';
 import { Panel } from '@/components/live/panel';
 import { PageShell } from '@/components/page-shell';
 import { PageIntro, Arrow, ButtonFace, SiteLink } from '@/components/primitives';
-import { ProjectCard } from '@/components/project-card';
+import { ProjectPanels } from '@/components/project-panels';
 import { Heading } from '@/components/words';
 import { pageMetadata, StructuredData } from '@/lib/seo';
 const title = 'GTM Engineering Projects';
@@ -16,7 +16,7 @@ export default function WorkPage() {
       <div className="filter-bar"><div className="segments" role="group" aria-label="Filter projects"><span className="segments-thumb" aria-hidden="true" />{groups.map(([id, name]) => <button type="button" data-filter={id} aria-pressed={id === 'all'} key={id}>{name}</button>)}</div>
         <div className="tool-filter" role="group" aria-label="Filter by tool">{tools.map(({ id, name, file }) => <button type="button" className="chip" data-tool={id} aria-pressed="false" key={id}><img src={`/assets/tools/${file}`} width="18" height="18" alt="" />{name}</button>)}</div>
         <p className="filter-status" data-filter-status aria-live="polite">Showing {projects.length} projects</p></div>
-      <div className="project-grid" data-project-grid="">{projects.map((project, index) => <ProjectCard key={project.slug} project={project} wide={index === 0} />)}</div>
+      <ProjectPanels filterable />
       <div className="panel empty-state" data-filter-empty="" hidden><div className="empty-cells" aria-hidden="true">{Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--i': index }} />)}</div>
         <div><h2 data-filter-reason="">Nothing here matches yet.</h2><p>Try another combination, or tell me what you had in mind. It may be something I can build.</p><div className="actions"><button type="button" className="button" data-filter-reset=""><ButtonFace>Show all work</ButtonFace></button><SiteLink href="/contact/">Ask about your workflow</SiteLink></div></div></div>
     </section>

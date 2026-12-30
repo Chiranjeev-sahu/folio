@@ -21,9 +21,9 @@ export function PageIntro({ children, description }: { children: string; descrip
 export function SideNav({ label, items }: { label: string; items: [id: string, name: string][] }) {
   return <aside className="side-nav"><nav className="panel" aria-label={label}>{items.map(([id, name]) => <a href={`#${id}`} key={id}>{name}</a>)}</nav></aside>;
 }
-/* Shown in the site's ink, and in full colour when someone looks closer. */
+/* A real screenshot, in its own colours. */
 export function Proof({ item, className = '', sizes }: { item: Evidence; className?: string; sizes?: string }) {
   const source = { src: item.src, srcSet: item.small ? `${item.small} 800w, ${item.src} ${item.width}w` : undefined, sizes: item.small ? sizes ?? '(max-width: 760px) 280vw, 100vw' : undefined, width: item.width, height: item.height, loading: 'lazy', decoding: 'async' } as const;
-  const image = <span className="proof-plate" data-light={item.light || undefined} data-wide={item.small ? '' : undefined}><img {...source} alt={item.alt} /><span className="proof-ink" aria-hidden="true"><img {...source} alt="" /></span></span>;
+  const image = <span className="proof-plate" data-wide={item.small ? '' : undefined}><img {...source} alt={item.alt} /></span>;
   return <figure className={`proof panel rise ${className}`}>{item.href ? <a href={item.href} aria-label={item.caption}>{image}</a> : image}<figcaption>{item.caption}</figcaption></figure>;
 }

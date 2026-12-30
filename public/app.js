@@ -76,9 +76,16 @@ if(projectGrid){
   const thumb=document.querySelector('.filter-bar .segments-thumb'),status=document.querySelector('[data-filter-status]'),empty=document.querySelector('[data-filter-empty]');
   const asked=new URLSearchParams(location.search),known=(list,key,value)=>list.some(el=>el.dataset[key]===value);
   let kind=known(kinds,'filter',asked.get('type'))?asked.get('type'):'all',tool=known(tools,'tool',asked.get('tool'))?asked.get('tool'):'';
+  // Panels take 12, 7 or 5 columns. When the filter leaves a gap in a row, what remains widens to fill it.
+  const fill=shown=>{
+    const rows=[];
+    shown.forEach(card=>{const span=card.classList.contains('panel-wide')?12:card.classList.contains('panel-large')?7:5,row=rows.at(-1);if(row&&row.span+span<=12){row.span+=span;row.cards.push(card);}else rows.push({span,cards:[card]});});
+    rows.filter(row=>row.span<12).forEach(row=>row.cards.forEach(card=>card.setAttribute('data-fit',row.cards.length>1?'half':'row')));
+  };
   const show=()=>{
     const shown=cards.filter(card=>(kind==='all'||card.dataset.category===kind)&&(!tool||card.dataset.tools.split(' ').includes(tool)));
-    cards.forEach(card=>{card.hidden=!shown.includes(card);card.toggleAttribute('data-wide',shown.length%2===1&&card===shown[0]);if(!card.hidden)card.classList.add('is-visible');});
+    cards.forEach(card=>{card.hidden=!shown.includes(card);card.removeAttribute('data-fit');if(!card.hidden)card.classList.add('is-visible');});
+    fill(shown);
     kinds.forEach((el,index)=>{const on=el.dataset.filter===kind;el.setAttribute('aria-pressed',String(on));if(on)thumb.style.transform=`translateX(${index*100}%)`;});
     tools.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tool===tool)));
     const toolName=tools.find(el=>el.dataset.tool===tool)?.textContent;

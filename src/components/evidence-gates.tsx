@@ -50,7 +50,7 @@ export function EvidenceGates() {
       <span className="gate-key" aria-hidden="true">{gates.map((_, quarter) => <i key={quarter} data-this={quarter === index || undefined} />)}</span>
       <span><strong>{gate.name}</strong><span>{gate.asks}</span></span><span className="switch" aria-hidden="true"><i /></span></label>)}
       <p className="lab-live" aria-hidden="true"><strong>{inside.length}</strong><span>{title}</span></p></fieldset>
-    <div className="gates-board board field">
+    <div className="gates-board board">
       <div className="gates-answer" aria-live="polite"><p className="lab-number"><Rolling value={inside.length} /><span className="sr-only"> of 36 accounts get through.</span></p><div><h3>{title}</h3><p>{why}</p></div></div>
       <fieldset className="account-grid" data-enter=""><legend className="sr-only">Read one account’s evidence</legend>{accounts.map((item, index) => <label key={item.id} data-in={through(item.passed) || undefined} style={{ '--i': index }}>
         <input className="sr-only" type="radio" name="account" autoComplete="off" value={item.id} checked={item.id === picked} onChange={() => setPicked(item.id)} aria-label={`Account ${item.id}, ${item.held ? 'held back in the run' : 'qualified in the run'}`} />

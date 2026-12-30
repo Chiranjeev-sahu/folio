@@ -18,5 +18,5 @@ export default async function CaseStudyPage({ params }: Props) {
   const index = projects.findIndex(project => project.slug === slug);
   const project = projects[index];
   if (!project) notFound();
-  return <><PageShell active="Work" overField><CaseStudy project={project} next={projects[(index + 1) % projects.length]} /></PageShell><StructuredData route={`/work/${slug}/`} title={project.title} description={project.description} /></>;
+  return <><PageShell active="Work"><CaseStudy project={project} next={projects[(index + 1) % projects.length]} /></PageShell><StructuredData route={`/work/${slug}/`} title={project.title} description={project.description} /></>;
 }

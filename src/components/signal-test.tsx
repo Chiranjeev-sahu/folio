@@ -46,7 +46,7 @@ export function SignalTest() {
       </label>)}
       <p className="meta signal-note">Squares are win rates. The lines show the 95% range, which is wide because the samples are small. Only the last two signals clear the average.</p>
     </fieldset>
-    <div className="signal-result board field">
+    <div className="signal-result board">
       <div className="signal-answer" aria-live="polite"><p className="signal-rate"><Rolling value={signal.rate} />%</p><h3>{signal.verdict}</h3><p>{signal.why}</p></div>
       <fieldset className="deal-map"><legend className="sr-only">Read the notes on a deal</legend>
         {groups.map(group => <div key={String(group.won)}><p><strong>{group.won ? 'Won' : 'Lost'}</strong> {group.deals.filter(signal.test).length} of {group.deals.length} caught</p>

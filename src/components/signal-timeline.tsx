@@ -23,7 +23,7 @@ export function SignalTimeline() {
     <fieldset className="timeline-answers"><legend className="sr-only">Answer to show</legend>{answers.map(option => <label key={option.id}>
       <input className="sr-only" type="radio" name="answer" autoComplete="off" value={option.id} checked={option === answer} onChange={() => { setAnswer(option); setPicked(option.first); }} />
       <span className="answer-count">{decisions.filter(decision => decision.answer === option.id).length}</span><span>{option.name}</span></label>)}</fieldset>
-    <div className="timeline-board board field">
+    <div className="timeline-board board">
       <p className="timeline-key">{answer.note}</p>
       <p className="timeline-axis" aria-hidden="true"><span /><span className="timeline-plot">{months.map(month => <span key={month} style={{ left: `${at(month)}%` }}>{new Date(month).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }).slice(0, 3)}</span>)}</span></p>
       <fieldset className="timeline-rows" key={answer.id}><legend className="sr-only">Company</legend>

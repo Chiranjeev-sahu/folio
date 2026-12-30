@@ -137,14 +137,10 @@ html:not(.js) .site-header.over-field { position: absolute; inset: 0 0 auto; mar
 .service-row:focus-visible { outline-offset: -4px; }
 
 /* Real screens, printed in the ink. A closer look brings back their own colours. */
-.proof-plate { position: relative; display: block; overflow: hidden; background: var(--field); }
+.proof-plate { position: relative; display: block; overflow: hidden; }
 .proof img { width: 100%; }
-.proof-ink { position: absolute; inset: 0; background: var(--field); isolation: isolate; transition: opacity .35s ease; }
 .proof-plate[data-wide] { aspect-ratio: 1761 / 470; }
-.proof-ink img { filter: grayscale(1) brightness(.8) contrast(1.45); mix-blend-mode: screen; }
-[data-light] .proof-ink img { filter: grayscale(1) invert(1) contrast(1.15); }
 .proof figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
-@media (hover: hover) and (pointer: fine) { .proof-plate:hover .proof-ink { opacity: 0; } }
 
 /* About, on the home page */
 .about-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }

@@ -88,8 +88,8 @@
 .panel.field::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0), #fff, transparent); }
 @media (hover: hover) and (pointer: fine) { .panel:hover::after { opacity: 1; } }
 .panel-text { display: flex; flex-direction: column; align-items: flex-start; }
-.panel-text h3 { font-size: clamp(27px, 2.5vw, 40px); line-height: 1.06; letter-spacing: -.038em; }
-.panel-wide h3 { font-size: clamp(32px, 3.7vw, 58px); line-height: 1; }
+.panel-text :is(h2, h3) { font-size: clamp(27px, 2.5vw, 40px); line-height: 1.06; letter-spacing: -.038em; }
+.panel-wide .panel-text :is(h2, h3) { font-size: clamp(32px, 3.7vw, 58px); line-height: 1; }
 .panel-text p { max-width: 32em; margin: 14px 0 18px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
 .panel.field .panel-text p { color: var(--on-field-2); }
 .panel-wide .panel-text { justify-content: space-between; } .panel-wide .panel-text p { margin-top: auto; padding-top: 40px; }

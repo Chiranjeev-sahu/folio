@@ -15,5 +15,5 @@ export default function ContactPage() {
   return <><PageShell active="Contact"><section className="wrap contact-page"><div className="contact-main"><h1 className="opening-words"><Words>What are you building?</Words></h1><p className="lede">Have a GTM engineering project in mind? Tell me about the research, outbound, or CRM workflow you’d like to improve. A rough explanation is plenty.</p>
     <Panel as="div" className="contact-email"><SiteLink href={`mailto:${person.email}`} className="link email">{person.email}</SiteLink><div className="actions"><CopyEmail /><SiteLink href={person.linkedin}>Find me on LinkedIn</SiteLink></div><p className="copy-feedback" data-copy-status aria-live="polite" /></Panel>
     <div className="contact-prompts"><h2>Not sure what to write?</h2><ul>{prompts.map(prompt => <li key={prompt}>{prompt}</li>)}</ul><SiteLink href={outline}>Start an email with these questions</SiteLink></div></div>
-    <div className="contact-art field" data-bell=""><Dither scene="bell" /></div></section></PageShell><StructuredData route="/contact/" title={title} description={description} /></>;
+    <div className="contact-art paper-art" data-bell=""><Dither scene="bell" /></div></section></PageShell><StructuredData route="/contact/" title={title} description={description} /></>;
 }

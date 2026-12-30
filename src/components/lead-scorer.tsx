@@ -34,7 +34,7 @@ export function LeadScorer() {
         <input className="sr-only" type="radio" name={`lead-${key}`} autoComplete="off" value={name} checked={lead[key] === value} onChange={() => setLead({ ...lead, [key]: value })} /><span>{name}</span></label>)}</div></fieldset>)}
       <p className="lab-live" aria-hidden="true"><strong>{result.score}</strong><span>{title}</span></p>
     </div>
-    <div className="scorer-result board field">
+    <div className="scorer-result board">
       <div className="scorer-answer" aria-live="polite"><p className="lab-number"><Rolling value={result.score} /><span className="sr-only"> points out of 100.</span></p><h3>{title}</h3><p>{why}</p></div>
       <div className="scorer-gauge">
         <div className="score-cells" data-enter="" aria-hidden="true">{Array.from({ length: 100 }, (_, index) => <i key={index} data-part={cells[(9 - Math.floor(index / 10)) * 10 + index % 10]} style={{ '--i': 9 - Math.floor(index / 10) }} />)}<span style={{ bottom: '70%' }}>70</span><span style={{ bottom: '40%' }}>40</span></div>

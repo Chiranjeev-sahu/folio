@@ -10,7 +10,7 @@ export function DropOff() {
   return <div className="lab drop-off panel rise">
     <div className="drop-intro side"><Heading>Where did the other 18 go?</Heading>
       <p className="lede">Each line is one of the 50 companies I saved. It runs until something ruled it out. Pick a check to see what it stopped.</p></div>
-    <div className="drop-board board field">
+    <div className="drop-board board">
       <fieldset className="drop-checks"><legend className="sr-only">Check to inspect</legend>{checks.map((item, index) => <label key={item.label}>
         <input className="sr-only" type="radio" name="check" autoComplete="off" value={item.label} checked={index === active} onChange={() => setActive(index)} aria-label={`${item.label}: ${item.left} companies left`} />
         <span className="drop-count" aria-hidden="true">{item.left}</span><span className="drop-label" aria-hidden="true">{item.label}</span></label>)}

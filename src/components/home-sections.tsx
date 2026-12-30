@@ -1,32 +1,15 @@
-import type { ReactNode } from 'react';
 import { projects } from '@/data/content';
 import { serviceOfferings } from '@/data/services';
 import { Engraving } from '@/dither/dither';
-import { EngineFlow } from './live/engine-flow';
-import { LeadCard } from './live/lead-card';
-import { OutboundThreads } from './live/outbound-threads';
-import { Panel } from './live/panel';
-import { SignalStack } from './live/signal-stack';
-import { WinRate } from './live/win-rate';
 import { Arrow, SiteLink } from './primitives';
+import { ProjectPanels } from './project-panels';
 import { Words } from './words';
 
 export { Hero } from './hero';
 
-/* Every project, each shown doing its job with the numbers from its own run. */
-const panels: { slug: string; look: string; visual: ReactNode }[] = [
-  { slug: 'ai-gtm-engine', look: 'panel-wide field', visual: <EngineFlow /> },
-  { slug: 'ai-powered-outbound', look: 'panel-large', visual: <OutboundThreads /> },
-  { slug: 'reverse-icp', look: 'panel-small', visual: <WinRate /> },
-  { slug: 'speed-to-lead', look: 'panel-small', visual: <LeadCard /> },
-  { slug: 'buying-signal-engine', look: 'panel-large field', visual: <SignalStack /> },
-];
 export function SelectedWork() {
   return <section className="selected-work" id="work"><div className="wrap section-head"><h2 data-words=""><Words>Selected work</Words></h2><SiteLink href="/work/">{`All ${projects.length} projects`}</SiteLink></div>
-    <div className="wrap panels">{panels.map(({ slug, look, visual }) => {
-      const { title, short, description } = projects.find(project => project.slug === slug)!;
-      return <Panel key={slug} className={look}><div className="panel-text"><h3><a href={`/work/${slug}/`}>{title}</a></h3><p>{slug === 'buying-signal-engine' ? description : short}</p><SiteLink href={`/work/${slug}/`}>Read the case study</SiteLink></div>{visual}</Panel>;
-    })}</div>
+    <ProjectPanels />
   </section>;
 }
 function ServiceLine({ problem, title }: { problem: string; title: string }) {
