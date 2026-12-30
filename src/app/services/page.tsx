@@ -3,7 +3,7 @@ import { projects } from '@/data/content';
 import { serviceOfferings } from '@/data/services';
 import { Panel } from '@/components/live/panel';
 import { ProcessLine } from '@/components/live/process-line';
-import { ServiceFigure } from '@/components/live/service-figure';
+import { FlowFigure } from '@/components/live/flow-figure';
 import { PageShell } from '@/components/page-shell';
 import { Arrow, PageIntro, SideNav, SiteLink } from '@/components/primitives';
 import { Heading, Words } from '@/components/words';
@@ -18,7 +18,7 @@ export default function ServicesPage() {
         const build = projects.find(project => service.proof === `/work/${project.slug}/`)!, [figure, label] = build.facts[service.fact];
         return <Panel as="section" className="service-detail" id={service.id} key={service.id}>
           <div className="service-lead"><h2 data-words=""><Words>{service.title}</Words></h2><p className="service-problem-line">{service.problem}</p><p>{service.copy}</p><ul className="ticks">{service.items.map(item => <li key={item}><span className="lead-tick" aria-hidden="true"><Check weight="bold" /></span>{item}</li>)}</ul></div>
-          <ServiceFigure id={service.id} />
+          <FlowFigure id={service.id} />
           <a className="service-proof" href={service.proof}><strong aria-hidden="true">{figure}</strong><span><b>{service.proofLabel}</b><span>{build.title}: {figure} {label}</span></span><span className="key"><Arrow /></span></a>
         </Panel>;
       })}</div></div>

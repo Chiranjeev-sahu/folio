@@ -1,0 +1,100 @@
+/* The working pictures beside each service. One unit is a hundredth of the stage's width. */
+.flow-figure { --u: 1cqw; display: grid; align-items: center; align-self: stretch; min-width: 0; overflow: hidden; padding: clamp(9px, 1.4vw, 22px); border-radius: var(--r-inner); background: radial-gradient(circle, var(--dot) .8px, transparent 1.2px) 50% 50% / 15px 15px, var(--ground); box-shadow: var(--well); }
+.ff-fit { container-type: inline-size; width: 100%; max-width: 620px; margin: auto; }
+.ff-stage { position: relative; height: calc(68 * var(--u)); font-size: clamp(10px, 2.95cqw, 17px); line-height: 1.2; letter-spacing: -.012em; user-select: none; }
+.ff-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ff-stage :is(b, em) { font-weight: 500; font-style: normal; }
+.ff-part { position: absolute; top: calc(var(--y) * var(--u)); left: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); translate: 0 -50%; }
+
+/* The three materials: a white tile, a sheet of paper, and a small glossy mark. */
+.ff-pill, .ff-hub > p, .ff-hub > ul { background: var(--tile); box-shadow: var(--tile-lit); }
+.ff-pill { display: flex; align-items: center; gap: calc(1.7 * var(--u)); height: calc(10.4 * var(--u)); padding: 0 calc(1.7 * var(--u)); border-radius: calc(2.6 * var(--u)); white-space: nowrap; }
+.ff-tab { height: calc(10 * var(--u)); border-radius: calc(2.6 * var(--u)) calc(2.6 * var(--u)) calc(.6 * var(--u)) calc(.6 * var(--u)); }
+.chip-mark, .chip-logo { display: grid; flex: none; place-items: center; width: calc(6.4 * var(--u)); height: calc(6.4 * var(--u)); border-radius: calc(1.8 * var(--u)); }
+.chip-logo { background: #fff; box-shadow: 0 0 0 1px rgb(22 21 19 / .07), 0 2px 5px -2px rgb(40 30 18 / .3); } .chip-logo img { width: 62%; height: 62%; object-fit: contain; border-radius: 14%; }
+.chip-mark svg { width: 60%; height: 60%; }
+:is(.chip-mark, .ff-core, .ff-key, .ff-tick, .ff-answer p span) { background: var(--gloss); color: var(--on-c); box-shadow: var(--gloss-rim), 0 3px 7px -3px color-mix(in srgb, var(--c) 75%, transparent); }
+.ff-hub { padding: calc(1.5 * var(--u)); border-radius: calc(4 * var(--u)); background: #f9c22e; box-shadow: inset 0 1px .5px rgb(255 255 255 / .8), inset 0 0 0 1px rgb(150 100 0 / .16), 0 0 0 calc(1.1 * var(--u)) rgb(249 194 46 / .16), 0 calc(4 * var(--u)) calc(7 * var(--u)) calc(-2.4 * var(--u)) rgb(190 130 0 / .55); color: #161513; }
+.ff-hub > p, .ff-hub > ul { --tile: #fff; --tile-lit: inset 0 1px 0 #fff, 0 1px 2px rgb(120 80 0 / .2); border-radius: calc(2.7 * var(--u)); }
+.ff-hub > p { display: flex; align-items: center; gap: calc(1.8 * var(--u)); padding: calc(1.9 * var(--u)); }
+.ff-hub > ul { margin-top: calc(1.2 * var(--u)); padding: calc(1 * var(--u)); }
+.ff-hub li { display: flex; align-items: center; gap: calc(1.6 * var(--u)); padding: calc(1.2 * var(--u)) calc(.9 * var(--u)); border-radius: calc(1.8 * var(--u)); white-space: nowrap; }
+.ff-hub li :is(.chip-mark, .chip-logo) { width: calc(5 * var(--u)); height: calc(5 * var(--u)); border-radius: calc(1.4 * var(--u)); }
+.ff-window, .ff-sheet { border-radius: calc(3 * var(--u)); background: var(--sheet); box-shadow: var(--sheet-lit); }
+.ff-core { display: grid; place-items: center; height: calc(var(--h) * var(--u)); border-radius: calc(3.4 * var(--u)); --c: #161513; --on-c: #fff; box-shadow: var(--gloss-rim), 0 0 0 calc(1.2 * var(--u)) rgb(22 21 19 / .07), 0 calc(3 * var(--u)) calc(6 * var(--u)) calc(-2 * var(--u)) rgb(22 21 19 / .6); } .ff-core svg { width: 50%; height: 50%; }
+[data-theme=dark] .ff-core { --c: #f5f3ef; --on-c: #161513; }
+.ff-tick { display: inline-grid; flex: none; place-items: center; width: 1.65em; height: 1.65em; border-radius: .5em; --c: #0f7a55; --on-c: #fff; } .ff-tick svg { width: 62%; height: 62%; }
+
+/* Wires, and the light running through them. */
+.ff-wire { stroke: var(--wire); stroke-width: .3; } .ff-wire[data-dead] { stroke-dasharray: 1 1; }
+.ff-end { fill: var(--ground); stroke: var(--wire); stroke-width: .3; }
+.ff-light, .ff-glow { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: 16; opacity: 0; } .ff-light { stroke-width: .72; } .ff-glow { stroke-width: 2.6; }
+
+/* Custom applications: a small app, approved by hand. */
+.ff-window header { display: flex; align-items: center; gap: calc(1.1 * var(--u)); padding: calc(2.6 * var(--u)) calc(3 * var(--u)); border-bottom: 1px solid var(--edge); } .ff-window header i { width: calc(1.9 * var(--u)); height: calc(1.9 * var(--u)); border-radius: 50%; background: #f0563a; box-shadow: inset 0 1px 1px rgb(255 255 255 / .6); } .ff-window header i:nth-child(2) { background: #f9c22e; } .ff-window header i:nth-child(3) { background: #0f7a55; } .ff-window header b { margin-left: calc(1.4 * var(--u)); }
+.ff-window ul { padding: calc(1.6 * var(--u)) calc(3 * var(--u)); } .ff-window li { display: flex; align-items: center; gap: calc(2 * var(--u)); padding: calc(1.7 * var(--u)) 0; } .ff-window li + li { border-top: 1px solid var(--edge); }
+.ff-window footer { display: flex; gap: calc(1.6 * var(--u)); padding: calc(.6 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)); }
+.ff-key { flex: 1; padding: calc(2.1 * var(--u)) 0; border-radius: calc(2 * var(--u)); font-weight: 500; text-align: center; } .ff-key[data-plain] { background: var(--tile); box-shadow: var(--tile-lit); color: var(--ink); }
+.ff-cursor { position: absolute; right: calc(8 * var(--u)); bottom: calc(-2 * var(--u)); width: calc(5.4 * var(--u)); filter: drop-shadow(0 3px 4px rgb(22 21 19 / .3)); }
+
+/* Outbound: a draft that writes itself, then waits for a person. */
+.ff-mail { padding: calc(2.4 * var(--u)); } .ff-mail > b { margin-left: calc(1.4 * var(--u)); } .ff-mail > .chip-mark { display: inline-grid; vertical-align: middle; }
+.ff-mail > i, .ff-answer i { display: block; width: calc(var(--l) * 1%); height: calc(1.1 * var(--u)); min-height: 4px; margin-top: calc(1.8 * var(--u)); border-radius: 9px; background: var(--bar); transform-origin: 0 50%; }
+.ff-mail > p { display: flex; align-items: center; gap: calc(1.2 * var(--u)); margin-top: calc(2.8 * var(--u)); padding-top: calc(2 * var(--u)); border-top: 1px solid var(--edge); font-size: .92em; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
+
+/* Research: four open tabs become one answer, and each line keeps the colour of the tab it came from. */
+.ff-answer { padding: calc(3 * var(--u)); } .ff-answer p { display: flex; align-items: center; justify-content: space-between; gap: calc(1.4 * var(--u)); margin-top: calc(2.2 * var(--u)); } .ff-answer i { margin: 0; }
+.ff-answer p span { display: grid; flex: none; place-items: center; width: calc(4.6 * var(--u)); height: calc(4.6 * var(--u)); border-radius: calc(1.3 * var(--u)); font: 400 .95em/1 var(--pixel); }
+.ff-answer small { display: block; margin-top: calc(2.4 * var(--u)); padding-top: calc(2 * var(--u)); border-top: 1px solid var(--edge); font-size: .86em; color: var(--ink-2); }
+
+/* Sourcing: a sweep goes round, and the accounts that fit light up as it passes. */
+.ff-radar { position: absolute; top: 50%; left: 50%; width: calc(66 * var(--u)); aspect-ratio: 1; translate: -50% -50%; } .ff-radar > i { position: absolute; inset: calc((var(--n) * 11) * var(--u)); border: 1px solid var(--wire); border-radius: 50%; } .ff-radar > i:nth-child(1) { --n: 0; opacity: .6; } .ff-radar > i:nth-child(2) { --n: 1; } .ff-radar > i:nth-child(3) { --n: 2; }
+.ff-radar > i:nth-child(2) { background: rgb(249 194 46 / .13); border-color: rgb(190 130 0 / .5); }
+.ff-radar > span { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 292deg, rgb(249 194 46 / .75) 360deg); mask: radial-gradient(circle, #000 60%, rgb(0 0 0 / .4)); }
+.ff-dot { position: absolute; top: calc(var(--y) * var(--u)); left: calc(var(--x) * var(--u)); width: calc(2.9 * var(--u)); height: calc(2.9 * var(--u)); border-radius: calc(.95 * var(--u)); translate: -50% -50%; background: var(--sheet); box-shadow: inset 0 0 0 1.2px var(--hollow); }
+.ff-dot[data-fits] { --c: #f0563a; background: var(--gloss); box-shadow: var(--gloss-rim), 0 3px 7px -2px rgb(240 86 58 / .7); }
+
+/* Enrichment: each tool fills its own line, and the gap stays visible. */
+.ff-record header { display: flex; align-items: center; gap: calc(2 * var(--u)); padding: calc(2.6 * var(--u)) calc(3 * var(--u)); border-bottom: 1px solid var(--edge); }
+.ff-record ul { padding: calc(1 * var(--u)) calc(3 * var(--u)) calc(1.6 * var(--u)); } .ff-record li { display: flex; align-items: center; justify-content: space-between; height: calc(9 * var(--u)); } .ff-record li + li { border-top: 1px solid var(--edge); } .ff-record li > span { color: var(--ink-2); }
+.ff-record em { display: flex; align-items: center; gap: calc(1.6 * var(--u)); } .ff-record [data-gap] em { padding: .3em .7em; border-radius: .6em; box-shadow: inset 0 0 0 1.2px currentColor; color: var(--alert); }
+
+/* On a phone the words come first, so everything around them gives a little. */
+@container (max-width: 400px) {
+  .ff-pill { gap: calc(1.3 * var(--u)); padding-inline: calc(1.3 * var(--u)); } .chip-mark, .chip-logo { width: calc(5.7 * var(--u)); height: calc(5.7 * var(--u)); }
+  .ff-hub > p { padding: calc(1.6 * var(--u)) calc(1.2 * var(--u)); gap: calc(1.3 * var(--u)); } .ff-hub li { gap: calc(1.2 * var(--u)); padding-inline: calc(.4 * var(--u)); } .ff-hub li :is(.chip-mark, .chip-logo) { width: calc(4.6 * var(--u)); height: calc(4.6 * var(--u)); }
+  .ff-mail { padding-inline: calc(1.9 * var(--u)); } .ff-mail > p { gap: calc(.9 * var(--u)); } .ff-mail .ff-tick { width: 1.4em; height: 1.4em; } .ff-answer { padding-inline: calc(2.4 * var(--u)); }
+}
+
+@container (max-width: 270px) { .ff-pill { justify-content: center; } .ff-pill > :first-child, .ff-hub > p > :first-child, .ff-mail .ff-tick { display: none; } .ff-hub > p { justify-content: center; } .ff-hub li { font-size: 9.5px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .flow-figure:not([data-seen]) :is(.ff-part, .ff-stage > svg, .ff-dot, .ff-radar) { opacity: 0; }
+  .flow-figure[data-seen] .ff-part { animation: ff-in .6s calc(var(--s) * 70ms) var(--focus) backwards; }
+  .flow-figure[data-seen] .ff-stage > svg { animation: fade-in .7s .4s backwards; } .flow-figure[data-seen] :is(.ff-radar) { animation: fade-in .7s backwards; }
+  .flow-figure[data-seen] .ff-dot { animation: fade-in .5s .3s backwards; }
+  /* Round and round, for as long as it is on screen. */
+  .flow-figure[data-running] { --loop: 3.2s; }
+  .flow-figure[data-running] .ff-light { animation: ff-run var(--loop) calc(var(--t) * 1s + .8s) cubic-bezier(.45, .05, .55, .95) infinite; }
+  .flow-figure[data-running] .ff-glow { --glow: .2; animation: ff-run var(--loop) calc(var(--t) * 1s + .8s) cubic-bezier(.45, .05, .55, .95) infinite; }
+  .flow-figure[data-running] .ff-hub li { animation: ff-row var(--loop) calc(var(--t) * 1s + .8s) infinite; }
+  .flow-figure[data-running] :is(.ff-tick, .ff-pill[data-hit] > :first-child) { animation: ff-pop var(--loop) calc(var(--t) * 1s + .8s) infinite; }
+  .flow-figure[data-running] .ff-mail > i { animation: ff-write var(--loop) calc(var(--t) * 1s + .8s) infinite; }
+  .flow-figure[data-running] .ff-answer p { animation: ff-line var(--loop) calc(var(--t) * 1s + .8s) infinite; }
+  .flow-figure[data-running] .ff-cursor { animation: ff-reach var(--loop) .8s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .flow-figure[data-running] .ff-key:not([data-plain]) { animation: ff-press var(--loop) .8s infinite; }
+  .flow-figure[data-running] .ff-radar > span { animation: spin 4.8s linear infinite; }
+  .flow-figure[data-running] .ff-dot[data-fits] { animation: ff-ping 4.8s calc(var(--t) * 1s) infinite; }
+  .flow-figure[data-running] [data-scene=ai-research] .ff-core { animation: ff-in .6s .2s var(--focus) backwards, ff-think var(--loop) .8s 1.2s infinite; }
+}
+@keyframes ff-in { from { opacity: 0; filter: blur(5px); transform: translateY(9px) scale(.97); } }
+@keyframes ff-run { 0% { stroke-dashoffset: 15px; opacity: 0; } 3% { opacity: var(--glow, 1); } 31% { opacity: var(--glow, 1); } 34%, 100% { stroke-dashoffset: -101px; opacity: 0; } }
+@keyframes ff-row { 0%, 14%, 100% { background: transparent; } 4%, 8% { background: #fdeab4; } }
+@keyframes ff-pop { 0%, 11%, 100% { scale: 1; } 4% { scale: 1.24; } }
+@keyframes ff-write { 0% { transform: scaleX(0); } 9%, 100% { transform: none; } }
+@keyframes ff-line { 0%, 16%, 100% { transform: none; } 5% { transform: translateX(3px); } }
+@keyframes ff-reach { 0%, 42% { transform: none; } 58%, 74% { transform: translate(calc(-19 * var(--u)), calc(-2.6 * var(--u))); } 63% { transform: translate(calc(-19 * var(--u)), calc(-2.6 * var(--u))) scale(.86); } 90%, 100% { transform: none; } }
+@keyframes ff-press { 0%, 60%, 70%, 100% { transform: none; } 63% { transform: scale(.94); filter: brightness(.94); } }
+@keyframes ff-ping { 0%, 16%, 100% { scale: 1; } 4% { scale: 1.5; } }
+@keyframes ff-think { 0%, 24%, 100% { scale: 1; } 10% { scale: 1.09; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media print { .flow-figure * { opacity: 1 !important; animation: none !important; } }

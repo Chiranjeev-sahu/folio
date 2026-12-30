@@ -1,9 +1,10 @@
-/* The tabs opening. Flat paper colours, one shape used at two sizes: a browser tab, and the tab of a folder. */
+/* The tabs opening. Flat paper colours, each casting a soft shadow on the one behind. One shape used at two sizes: a browser tab, and the tab of a folder. */
 :where(.tab, .folders li) { --paint: #fff; --on: #161513; } .tab { color: var(--on); }
-[data-tint=yellow] { --paint: #f9c22e; } [data-tint=clay] { --paint: #f3c9b2; } [data-tint=red] { --paint: #f0563a; } [data-tint=steel] { --paint: #d9d8d5; }
+[data-tint] { --c: var(--paint); --on-c: #fff; } g[data-tint=yellow] { --paint: #e8a600; }
+:where([data-tint=yellow]) { --paint: #f9c22e; --on-c: #161513; } [data-tint=yellow] { --on-c: #161513; } [data-tint=clay] { --paint: #f3c9b2; --on-c: #161513; } [data-tint=red] { --paint: #f0563a; } [data-tint=steel] { --paint: #d9d8d5; --on-c: #161513; } [data-tint=ink] { --paint: #161513; }
 [data-tint=green] { --paint: #0d4a35; --on: #fff; } [data-tint=walnut] { --paint: #5b3a26; --on: #fff; } [data-tint=white] { --paint: #fff; }
 .tabs-hero { --step: clamp(82px, 11.4svh, 112px); --lip: 34px; --at: var(--open, 100ms); }
-.tabs-hero { padding-bottom: 8px; }
+.tabs-hero { padding-bottom: 28px; }
 .tabs-copy { padding-top: clamp(20px, 4svh, 52px); }
 .tabs-copy h1 { font-size: clamp(42px, min(6vw, 10.4svh), 116px); }
 .tabs-foot { margin-top: clamp(22px, 2.4vw, 34px); }
@@ -11,15 +12,17 @@
 .tabs-stage { position: relative; margin-top: clamp(24px, 3.4svh, 44px); }
 
 /* Folders: each one stands in front of the last, with its tab one place further along. */
-.folders { position: relative; }
+.folders { position: relative; --fold-lit: inset 0 1.5px .5px rgb(255 255 255 / .55); --cast: rgb(45 28 8 / .4); } .folders [data-tint=green] { --fold-lit: inset 0 1.5px .5px rgb(255 255 255 / .34); }
 .folders li { position: relative; z-index: var(--i); height: var(--step); }
 .folders li:last-child { height: calc(var(--step) + var(--lip) + 26px); }
 .folders a { position: absolute; inset: 0 0 calc(var(--lip) * -1 - 40px); display: block; color: var(--on); transition: translate .35s var(--out); }
 .folders li:last-child a { bottom: 0; }
-.folder-tab { position: absolute; top: 0; left: calc(var(--gutter) + var(--i) * (100% - var(--gutter) * 2 - 168px) / 4); display: grid; place-items: center; width: 168px; height: calc(var(--lip) + 1px); border-radius: 12px 12px 0 0; background: var(--paint); font-size: 16px; font-weight: 500; }
-.folder-tab::before, .folder-tab::after { content: ''; position: absolute; bottom: 1px; width: 12px; height: 12px; background: var(--paint); mask: radial-gradient(circle at 0 0, transparent 11.5px, #000 12px); }
+.folder-tab { position: absolute; z-index: 1; top: 0; left: calc(var(--gutter) + var(--i) * (100% - var(--gutter) * 2 - 168px) / 4); display: grid; place-items: center; width: 168px; height: calc(var(--lip) + 2px); border-radius: 12px 12px 0 0; background: var(--paint); box-shadow: var(--fold-lit), 0 -1px 2px rgb(45 28 8 / .12), 0 -6px 14px -7px var(--cast); font-size: 16px; font-weight: 500; }
+.folder-tab::before, .folder-tab::after { content: ''; position: absolute; bottom: 0; width: 12px; height: 14px; background: var(--paint); mask: radial-gradient(circle at 0 0, transparent 11.5px, #000 12px); clip-path: inset(0 0 2px); }
 .folder-tab::before { right: 100%; } .folder-tab::after { left: 100%; mask-image: radial-gradient(circle at 100% 0, transparent 11.5px, #000 12px); }
-.folder-body { position: absolute; inset: var(--lip) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: baseline; align-content: start; gap: 24px; padding-top: calc((var(--step) - var(--lip) - 48px) / 2 + 3px); background: var(--paint); font-size: clamp(16px, 1.3vw, 19px); }
+.folder-body { position: absolute; inset: var(--lip) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: baseline; align-content: start; gap: 24px; padding-top: calc((var(--step) - var(--lip) - 48px) / 2 + 3px); background: var(--paint); box-shadow: var(--fold-lit); font-size: clamp(16px, 1.3vw, 19px); }
+/* The shadow it throws up onto the folder behind, all the way to both edges of the screen. */
+.folder-body::before { content: ''; position: absolute; bottom: 100%; left: 0; right: 0; height: 13px; background: linear-gradient(to top, rgb(45 28 8 / .26), rgb(45 28 8 / .09) 35%, transparent); pointer-events: none; }
 .folder-body strong { font-size: clamp(26px, min(3vw, 5svh), 46px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
 .folder-body .arrow { align-self: center; width: 22px; height: 22px; }
 @media (hover: hover) { .folders a:hover { translate: 0 -16px; } .folders a:hover .arrow { transform: translateX(6px); } }
@@ -28,10 +31,10 @@
 /* The open tabs, five strips of them, one where each folder will stand. */
 .tabs-mess { position: absolute; z-index: 9; inset: 0; pointer-events: none; opacity: 0; }
 .tabs-row { position: absolute; top: calc(var(--r) * var(--step)); left: -40px; right: -40px; display: flex; overflow: clip; height: calc(var(--step) + 14px); }
-.tab { position: relative; flex: 1 0 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 132px; margin-right: -14px; padding: 13px 14px 0 16px; border: 1.5px solid #161513; border-bottom: 0; border-radius: 13px 13px 0 0; background: var(--paint); font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.tab { position: relative; flex: 1 0 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 132px; margin-right: -14px; padding: 13px 14px 0 16px; border-radius: 13px 13px 0 0; background: var(--paint); box-shadow: inset 0 1.5px .5px rgb(255 255 255 / .6), 0 0 0 1px rgb(45 28 8 / .1), 5px -3px 16px -4px rgb(45 28 8 / .5); font-size: 14px; line-height: 1.3; white-space: nowrap; }
 .tab b { overflow: hidden; font-weight: 500; text-overflow: clip; } .tab i { position: relative; flex: none; width: 11px; height: 11px; margin-top: 4px; }
 .tab i::before, .tab i::after { content: ''; position: absolute; top: 5px; left: -1px; width: 13px; height: 1.5px; background: currentColor; rotate: 45deg; } .tab i::after { rotate: -45deg; }
-.tabs-again { display: block; min-height: 44px; margin: 18px auto 0; padding: 0 14px; border: 0; background: none; color: var(--ink-2); font-size: 15px; font-weight: 500; text-decoration: underline 1px; text-underline-offset: 4px; }
+.tabs-again { display: block; min-height: 44px; margin: 22px auto 0; padding: 0 18px; border: 0; border-radius: var(--r); background: var(--tile); box-shadow: var(--tile-lit); color: var(--ink); font-size: 15px; font-weight: 500; transition: transform .16s var(--out); } .tabs-again:active { transform: scale(.97); }
 
 html:not(.js) .tabs-again { display: none; }
 @media (prefers-reduced-motion: reduce) { .tabs-again { display: none; } }
@@ -45,8 +48,8 @@ html:not(.js) .tabs-again { display: none; }
   .tabs-copy .hero-line + .hero-line .word { animation-delay: calc(var(--at) + 1550ms + var(--i) * 70ms); }
 }
 @keyframes mess-show { from, 99% { opacity: 1; } to { opacity: 0; } }
-@keyframes tab-open { from { transform: translateY(105%); } }
-@keyframes tab-shut { 30% { transform: translateY(-10px); } to { transform: translateY(115%); opacity: 1; } }
+@keyframes tab-open { from { transform: translateY(calc(100% + 24px)); } }
+@keyframes tab-shut { 30% { transform: translateY(-10px); } to { transform: translateY(calc(100% + 24px)); opacity: 1; } }
 @keyframes folder-up { from { transform: translateY(calc(var(--step) * 1.6)); opacity: 0; } 30% { opacity: 1; } }
 
 @media (min-width: 1100px) {

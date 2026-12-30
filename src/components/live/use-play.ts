@@ -15,10 +15,13 @@ export function usePlay<T extends HTMLElement>(amount = .45) {
     setPhase('wait');
     const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setPhase('play'); observer.disconnect(); } }, { threshold: amount });
     observer.observe(ref.current!);
+    // While it is on screen, lights may keep running through it.
+    const awake = new IntersectionObserver(([entry]) => ref.current?.toggleAttribute('data-running', entry.isIntersecting));
+    awake.observe(ref.current!);
     // Paper gets the finished picture, even of a part nobody has scrolled to yet.
     const finish = () => flushSync(() => setPhase('done'));
     addEventListener('beforeprint', finish);
-    return () => { observer.disconnect(); removeEventListener('beforeprint', finish); };
+    return () => { observer.disconnect(); awake.disconnect(); removeEventListener('beforeprint', finish); };
   }, [amount]);
   const replay = useCallback(() => {
     if (still()) return;
