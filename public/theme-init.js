@@ -5,13 +5,15 @@
   const theme = preference === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
   document.documentElement.classList.add('js');
-  // The signature opens the home page once per visit.
+  // The signature opens the home page on a first visit, and again when it is reloaded from the top.
   try {
-    if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('portfolio-opening')) {
+    const again = performance.getEntriesByType('navigation')[0]?.type === 'reload' && sessionStorage.getItem('portfolio-top') === '1';
+    if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && (again || !sessionStorage.getItem('portfolio-opening'))) {
       document.documentElement.classList.add('intro');
       sessionStorage.setItem('portfolio-opening', '1');
       sessionStorage.setItem('portfolio-wordmark-written-v5', '1');
     }
+    addEventListener('pagehide', () => sessionStorage.setItem('portfolio-top', scrollY < 40 ? '1' : '0'));
   } catch {}
   // Opening a project from its artwork grows that artwork into the project's own opening.
   addEventListener('pageswap', event => {

@@ -49,15 +49,19 @@
 }
 .hero-line { overflow: visible; }
 
-/* The opening, once per visit: the signature is written at the centre, takes its place in the menu,
-   and the page develops around it. */
+/* The opening, on a first visit: the name is signed at the centre letter by letter, then its two dots
+   and the full stop. It takes its place in the menu and the page develops around it. */
 @media (prefers-reduced-motion: no-preference) {
-  .intro { --open: 1080ms; }
-  .intro .signature-stroke { stroke-dashoffset: 1; animation: signature-write calc(var(--ink-duration) * .36) linear calc(var(--ink-delay) * .36 + 80ms) forwards; }
-  .intro .signature-wordmark { animation: take-place .8s .98s cubic-bezier(.6, 0, .1, 1) backwards; }
-  .intro .hero-art { animation: fade-in 1s 1.05s both; }
-  .intro :is(#main-nav, .header-controls) { animation: fade-in .5s 1.45s both; }
-  .intro .hero-foot { animation-delay: 1.4s; }
+  .intro { --open: 1480ms; }
+  .intro .signature-complete { opacity: 0; animation: signature-finish .1s 1340ms linear forwards; }
+  .intro .signature-stroke { stroke-dashoffset: 1; animation: signature-write calc(var(--ink-duration) * .85) linear calc(var(--ink-delay) * .85) forwards; }
+  .intro .signature-stroke:nth-last-of-type(3) { animation-duration: 90ms; animation-delay: 1020ms; }
+  .intro .signature-stroke:nth-last-of-type(2) { animation-duration: 90ms; animation-delay: 1130ms; }
+  .intro .signature-stroke:nth-last-of-type(1) { animation-duration: 80ms; animation-delay: 1250ms; }
+  .intro .signature-wordmark { animation: take-place .7s 1.4s cubic-bezier(.6, 0, .1, 1) backwards; }
+  .intro .hero-art { animation: fade-in .9s 1.45s both; }
+  .intro :is(#main-nav, .header-controls) { animation: fade-in .5s 1.8s both; }
+  .intro .hero-foot { animation-delay: 1.8s; }
 }
 @keyframes take-place { from { transform: translate(calc(50vw - var(--gutter) - 50%), calc(50svh - var(--header) / 2)) scale(var(--signature, 4.2)); } }
 @keyframes fade-in { from { opacity: 0; } }
@@ -67,7 +71,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero-copy { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 78%; }
     .hero-art { translate: 0 0; animation: lag linear both; animation-timeline: view(); animation-range: exit; }
-    .intro .hero-art { animation: fade-in 1s 1.05s both, lag linear both; animation-timeline: auto, view(); animation-range: normal, exit; }
+    .intro .hero-art { animation: fade-in .9s 1.45s both, lag linear both; animation-timeline: auto, view(); animation-range: normal, exit; }
   }
 }
 @keyframes recede { to { opacity: 0; transform: translateY(12vh) scale(.965); } }
