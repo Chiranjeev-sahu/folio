@@ -172,7 +172,7 @@ html[data-filtering]::view-transition-old(*), html[data-filtering]::view-transit
 .contact-page + *, main:has(.contact-page) + .site-footer { margin-top: clamp(64px, 7vw, 112px); }
 
 /* Page not found */
-.lost .actions { flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 32px; } .lost-art { position: relative; height: clamp(280px, 40vw, 620px); overflow: hidden; border-radius: var(--r-panel); }
+.lost .actions { flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 32px; } .lost .button { flex: none; } .lost-art { position: relative; height: clamp(280px, 40vw, 620px); overflow: hidden; border-radius: var(--r-panel); }
 .lost-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px 48px; padding-top: clamp(64px, 8vw, 128px); } .lost-links h2 { max-width: 9em; font-size: clamp(30px, 3.2vw, 50px); }
 
 /* A diagram of a system: parts, the wires between them, and packets running through. One unit is 1cqw. */
@@ -203,8 +203,8 @@ html[data-filtering]::view-transition-old(*), html[data-filtering]::view-transit
 }
 /* On a phone the words matter more than the small icons. */
 @container (max-width: 480px) {
-  .part { justify-content: center; padding: 5px 6px; border-radius: 7px; font-size: 11.5px; line-height: 1.16; } .part:not([data-figure], [data-look=core]) .part-icon { display: none; } .part:not([data-figure], [data-look=core]) > span:last-child { text-align: center; } .part[data-look=core] { gap: 5px; }
-  .part[data-figure] { justify-content: flex-start; } .part[data-figure] .part-icon { top: 5px; right: 5px; width: 15px; height: 15px; } .part[data-look=core] .part-icon { width: 18px; height: 18px; border-radius: 5px; }
+  .part { justify-content: center; padding: 5px 2px; border-radius: 7px; font-size: clamp(10px, 3.35cqw, 11.5px); line-height: 1.16; } .part:not([data-figure], [data-look=core]) .part-icon { display: none; } .part:not([data-figure], [data-look=core]) > span:last-child { text-align: center; } .part[data-look=core] { gap: 5px; }
+  .part[data-figure] { justify-content: flex-start; padding-inline: 6px; } .part[data-look=core] { padding-inline: 5px; } .part[data-figure] .part-icon { top: 5px; right: 5px; width: 15px; height: 15px; } .part[data-look=core] .part-icon { width: 18px; height: 18px; border-radius: 5px; }
   .wire { stroke-width: .36; } .packet { stroke-width: 1.1; --dash: 3.6; }
 }
 @keyframes part-in { from { opacity: 0; transform: translateY(1.6cqw) scale(.94); } }
@@ -470,7 +470,7 @@ html[data-filtering]::view-transition-old(*), html[data-filtering]::view-transit
   .case-layout .side-nav { display: none; }
   .side-nav nav { position: relative; top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; } .side-nav nav::before { display: none; } .side-nav a, .side-nav a[aria-current] { color: var(--link); }
   .with-nav { gap: 22px; }
-  .case-hero, .intro-split { grid-template-columns: minmax(0, 1fr); } .intro-split .page-intro { padding-bottom: 0; }
+  .case-hero, .intro-split { grid-template-columns: minmax(0, 1fr); } .lost-art { height: auto; aspect-ratio: 6 / 5; } .intro-split .page-intro { padding-bottom: 0; }
   .contact-main { padding-bottom: 0; } .contact-art { position: relative; top: 0; height: 74vw; min-height: 0; margin-top: 0; }
   .job-rows a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .job-build { grid-column: 2; justify-content: flex-start; }
   .gates { grid-template: 'intro' 'list' 'board' 'side' / minmax(0, 1fr); } .signal-test { grid-template: 'intro' 'list' 'result' 'source' / minmax(0, 1fr); } .scorer { grid-template: 'intro' 'form' 'result' / minmax(0, 1fr); } .timeline { grid-template: 'intro' 'answers' 'board' 'note' / minmax(0, 1fr); }

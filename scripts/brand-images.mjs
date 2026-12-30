@@ -1,8 +1,8 @@
-/* Draws the site's icon, project avatar and link preview images from the site itself, so they
+/* Draws the site's icon, project avatar and home page link preview from the site itself, so they
    always share its lettering and dithered art.
 
    Run a preview of the site first, then:  node scripts/brand-images.mjs
-   Name icons, cards, demos or video to draw just those. The video, the homepage share animation, is only
+   Name icons, cards or video to draw just those. The video, the homepage share animation, is only
    drawn when named and needs FFmpeg. PREVIEW_URL sets the address. */
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -12,30 +12,20 @@ import sharp from 'sharp';
 import { object, scenes, vertex } from '../src/dither/shaders.ts';
 
 const base = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4323', assets = 'public/assets/';
-/* File: page, line under the title, title width, and a title when it differs from the page's own. The plain
-   pages have no blue opening, so each borrows the scene of the page named here. */
+/* File: page, line under the title. The inner pages now open on paper. Their share images (share-*.jpg) and the
+   demo pages' stills were drawn from their earlier blue openings and are kept; commit 9cb5280 can redraw them. */
 const cards = {
-  'share-ai-gtm-engine.jpg': ['/work/ai-gtm-engine/', 'Evidence before export', '4em'],
-  'share-ai-powered-outbound.jpg': ['/work/ai-powered-outbound/', 'From account list to verified drafts'],
-  'share-speed-to-lead.jpg': ['/work/speed-to-lead/', 'From form submission to Slack review', '4em'],
-  'share-reverse-icp.jpg': ['/work/reverse-icp/', 'From deal history to targeting plays'],
-  'share-buying-signal-engine.jpg': ['/work/buying-signal-engine/', 'Find signals and follow the evidence'],
-  'share-work.jpg': ['/work/ai-gtm-engine/', 'Five GTM engineering case studies', '6.4em', 'Systems with something to show.'],
-  'share-services.jpg': ['/work/ai-powered-outbound/', 'Services from a freelance GTM engineer', '6.6em', 'GTM systems, built around your work.'],
-  'share-about.jpg': ['/', 'Chiranjeev Kumar Sahu, freelance GTM engineer', '8em', 'I like making the pieces work.'],
-  'share-contact.jpg': ['/work/speed-to-lead/', 'Tell me about your GTM workflow', '5.4em', 'What are you building?'],
   'social-card.png': ['/', 'Chiranjeev Kumar Sahu, freelance GTM engineer'],
 };
 const layout = `
   html { scrollbar-width: none; }
-  nextjs-portal, #main-nav, .header-controls, .hero .actions, .case-stack, .crumbs, .skip-link { display: none !important; }
+  nextjs-portal, #main-nav, .header-controls, .hero .actions, .skip-link { display: none !important; }
   .wrap { padding-inline: 44px !important; }
   .site-header > .wrap { height: 104px; } .wordmark { width: 156px; }
-  .case-hero, .hero { height: 420px !important; min-height: 0 !important; }
-  .case-hero .case-art { inset: 0 -60px 0 0 !important; mask: none !important; }
-  .case-hero > .wrap, .hero-copy { padding: 0 44px 38px !important; }
-  .case-hero h1 { font-size: 76px !important; line-height: .95; } .hero h1 { font-size: 68px !important; }
-  .case-hero .case-deck, .hero-foot p { max-width: none !important; margin: 18px 0 0 !important; font-size: 23px !important; line-height: 1.3 !important; letter-spacing: -.01em; color: #fff !important; }
+  .hero { height: 420px !important; min-height: 0 !important; }
+  .hero-copy { padding: 0 44px 38px !important; }
+  .hero h1 { font-size: 68px !important; }
+  .hero-foot p { max-width: none !important; margin: 18px 0 0 !important; font-size: 23px !important; line-height: 1.3 !important; letter-spacing: -.01em; color: #fff !important; }
   .hero-foot { margin: 0 !important; }`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
@@ -111,18 +101,17 @@ async function icons() {
   await page.close();
 }
 
-async function open([route, line, width, title]) {
+async function open([route, line]) {
   /* 800 × 420 at 1.5 gives the 1200 × 630 that link previews expect. */
   const context = await browser.newContext({ viewport: { width: 800, height: 420 }, deviceScaleFactor: 1.5, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(base + route, { waitUntil: 'load' });
-  await page.addStyleTag({ content: layout + (title ? '.case-hero h1, .hero h1 { font-size: 62px !important; line-height: 1 !important; }' : '') + (width ? `.case-hero h1, .hero h1 { max-width: ${width} !important; }` : '') });
+  await page.addStyleTag({ content: layout });
   await page.waitForFunction(() => document.querySelector('.field [data-live], .field[data-live]'));
-  await page.evaluate(async ([text, title]) => {
-    if (title) document.querySelector('h1').textContent = title;
-    document.querySelector('.case-deck, .hero-foot p').textContent = text;
+  await page.evaluate(async text => {
+    document.querySelector('.hero-foot p').textContent = text;
     await document.fonts.ready; scrollTo(0, 0);
-  }, [line, title]);
+  }, line);
   await page.waitForTimeout(900); // the art redraws once at the card's size
   return page;
 }
@@ -131,23 +120,6 @@ async function card([file, details]) {
   const page = await open(details), image = sharp(await page.screenshot());
   await (file.endsWith('.png') ? image.png({ palette: true, colours: 64, dither: 0 }) : image.jpeg({ quality: 88, chromaSubsampling: '4:4:4', mozjpeg: true })).toFile(assets + file);
   await page.context().close();
-}
-
-/* The demo pages are plain HTML, so they carry a still of their project's scene at one pixel per
-   dither cell, which CSS enlarges, and the logo as a file. */
-async function demos() {
-  const lettering = artwork.match(/id="signature-lettering" d="([^"]+)"/)[1];
-  await fs.writeFile(`${assets}signature.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 72 766 209"><path d="${lettering}" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`);
-  await Promise.all([['hourglass', '/work/reverse-icp/'], ['dish', '/work/buying-signal-engine/']].map(async ([name, route]) => {
-    const page = await browser.newPage({ viewport: { width: 1920, height: 900 }, reducedMotion: 'reduce' });
-    await page.goto(base + route, { waitUntil: 'load' });
-    await page.addStyleTag({ content: '.case-hero { height: 720px !important; min-height: 0 !important; }' });
-    await page.waitForFunction(() => { const canvas = document.querySelector('.case-art canvas'); return canvas?.parentElement.hasAttribute('data-live') && canvas.height === 240; });
-    await page.waitForTimeout(400);
-    const image = await page.evaluate(() => document.querySelector('.case-art canvas').toDataURL());
-    await sharp(Buffer.from(image.split(',')[1], 'base64')).png({ palette: true, colours: 4, dither: 0, compressionLevel: 9 }).toFile(`${assets}scene-${name}.png`);
-    await page.close();
-  }));
 }
 
 /* The homepage card again, with the logo writing itself as it does in the header. */
@@ -175,7 +147,6 @@ const parts = process.argv.slice(2), wants = part => parts.includes(part) || (!p
 try {
   if (wants('icons')) await icons();
   if (wants('cards')) await Promise.all(Object.entries(cards).map(card));
-  if (wants('demos')) await demos();
   if (wants('video')) await video();
 } finally { await browser.close(); }
-console.log(`Drawn: ${parts.join(', ') || 'icons, cards, demos'}.`);
+console.log(`Drawn: ${parts.join(', ') || 'icons, cards'}.`);
