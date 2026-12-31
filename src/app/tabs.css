@@ -12,14 +12,15 @@
 .tabs-stage { position: relative; margin-top: clamp(24px, 3.4svh, 44px); }
 
 /* Folders: each one stands in front of the last, with its tab one place further along. */
-.folders { position: relative; --fold-lit: inset 0 1.5px .5px rgb(255 255 255 / .55); --cast: rgb(45 28 8 / .4); } .folders [data-tint=green] { --fold-lit: inset 0 1.5px .5px rgb(255 255 255 / .34); }
+.folders { position: relative; --edge: rgb(255 255 255 / .55); --fold-lit: inset 0 1.5px .5px rgb(255 255 255 / .55); --cast: rgb(45 28 8 / .4); } .folders [data-tint=green] { --edge: rgb(255 255 255 / .34); --fold-lit: inset 0 1.5px .5px rgb(255 255 255 / .34); }
 .folders li { position: relative; z-index: var(--i); height: var(--step); }
 .folders li:last-child { height: calc(var(--step) + var(--lip) + 26px); }
 .folders a { position: absolute; inset: 0 0 calc(var(--lip) * -1 - 40px); display: block; color: var(--on); transition: translate .35s var(--out); }
 .folders li:last-child a { bottom: 0; }
-.folder-tab { position: absolute; z-index: 1; top: 0; left: calc(var(--gutter) + var(--i) * (100% - var(--gutter) * 2 - 168px) / 4); display: grid; place-items: center; width: 168px; height: calc(var(--lip) + 2px); border-radius: 12px 12px 0 0; background: var(--paint); box-shadow: var(--fold-lit), 0 -1px 2px rgb(45 28 8 / .12), 0 -6px 14px -7px var(--cast); font-size: 16px; font-weight: 500; }
-.folder-tab::before, .folder-tab::after { content: ''; position: absolute; bottom: 0; width: 12px; height: 14px; background: var(--paint); mask: radial-gradient(circle at 0 0, transparent 11.5px, #000 12px); clip-path: inset(0 0 2px); }
-.folder-tab::before { right: calc(100% - .5px); } .folder-tab::after { left: calc(100% - .5px); mask-image: radial-gradient(circle at 100% 0, transparent 11.5px, #000 12px); }
+.folder-tab { position: absolute; z-index: 1; top: 0; left: calc(var(--gutter) + var(--i) * (100% - var(--gutter) * 2 - 168px) / 4); display: grid; place-items: center; width: 168px; height: calc(var(--lip) + 2px); border-radius: 12px 12px 0 0; background: var(--paint); box-shadow: var(--fold-lit), 0 -1px 2px rgb(45 28 8 / .12), 0 -6px 14px -7px var(--cast); clip-path: inset(-40px -40px 0); font-size: 16px; font-weight: 500; }
+/* The two curves at its foot. The light along the folder's edge turns up into them rather than running on underneath. */
+.folder-tab::before, .folder-tab::after { --from: 0; content: ''; position: absolute; bottom: 0; width: 12.5px; height: 14px; background: radial-gradient(11.3px 12px at var(--from) 1.5px, var(--edge) 97%, transparent 102%) var(--paint); mask: radial-gradient(circle at var(--from) 0, transparent 11.5px, #000 12px); }
+.folder-tab::before { right: calc(100% - 1px); } .folder-tab::after { --from: 100%; left: calc(100% - 1px); }
 .folder-body { position: absolute; inset: var(--lip) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: baseline; align-content: start; gap: 24px; padding-top: calc((var(--step) - var(--lip) - 48px) / 2 + 3px); background: var(--paint); box-shadow: var(--fold-lit); font-size: clamp(16px, 1.3vw, 19px); }
 /* The shadow it throws up onto the folder behind, all the way to both edges of the screen. */
 .folder-body::before { content: ''; position: absolute; bottom: 100%; left: 0; right: 0; height: 13px; background: linear-gradient(to top, rgb(45 28 8 / .26), rgb(45 28 8 / .09) 35%, transparent); pointer-events: none; }
