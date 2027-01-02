@@ -5,11 +5,13 @@ import { searchPages } from '@/data/search';
 
 import { siteOrigin, publicRoutes } from '@/data/site';
 export { siteOrigin, publicRoutes } from '@/data/site';
+/* Apps keep a copy of a preview by its address. Raise this number when the pictures are redrawn, so they fetch the new ones. */
+const drawn = '?v=2';
 const shareImage = (route: string) => `/assets/${{ '/work/': 'share-work.jpg', '/services/': 'share-services.jpg', '/about/': 'share-about.jpg', '/hire-gtm-engineer/': 'share-hire.jpg', '/contact/': 'share-contact.jpg' }[route] ?? 'social-card.png'}`;
 export function pageMetadata(route: string, title: string, description: string): Metadata {
   const project = projects.find(project => route === `/work/${project.slug}/`);
   const indexable = publicRoutes.includes(route);
-  const image = project ? `/assets/share-${project.slug}.jpg` : shareImage(route);
+  const image = (project ? `/assets/share-${project.slug}.jpg` : shareImage(route)) + drawn;
   const search = searchPages[route];
   const fullTitle = search?.title ?? `${title} | ${person.name}`;
   description = search?.description ?? description;
@@ -17,7 +19,7 @@ export function pageMetadata(route: string, title: string, description: string):
     metadataBase: new URL(siteOrigin), title: fullTitle, description, authors: [{ name: person.name }],
     alternates: indexable ? { canonical: route } : undefined,
     robots: indexable ? { index: true, follow: true, 'max-image-preview': 'large' } : { index: false, follow: true },
-    openGraph: { type: 'website', url: route, title: fullTitle, description, siteName: person.name, images: [{ url: image, width: 1200, height: 630, alt: project ? `${project.title}, a case study by ${person.name}` : `${title}. ${person.name}, freelance GTM engineer` }], ...(route === '/' ? { videos: [{ url: siteOrigin + '/assets/social-signature-v1.mp4', type: 'video/mp4', width: 1200, height: 630 }] } : {}) },
+    openGraph: { type: 'website', url: route, title: fullTitle, description, siteName: person.name, images: [{ url: image, width: 1200, height: 630, alt: project ? `${project.title}, a case study by ${person.name}` : `${title}. ${person.name}, freelance GTM engineer` }], ...(route === '/' ? { videos: [{ url: siteOrigin + '/assets/social-signature-v1.mp4' + drawn, type: 'video/mp4', width: 1200, height: 630 }] } : {}) },
     twitter: { card: 'summary_large_image', title: fullTitle, description, images: [image] },
     verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   };
